@@ -126,6 +126,8 @@ Example: hexagram Gui Mei (歸妹), 110100. The lower half is 110 and the upper 
 
 *Lean: `cross_eq_mul` holds for any weights and any length; `hexagram_energy` covers all 64 hexagrams.*
 
+A code corresponds to one **Slater determinant** of quantum chemistry, and Rule 4 computes its electrostatic repulsion energy. The approach is that of [Slater (1929)](https://doi.org/10.1103/PhysRev.34.1293). Here it is rewritten with a weight for each line, which reduces the part between the two halves to one multiplication.
+
 ## Rule 5: the complementary code differs by a constant
 
 Swap yin and yang everywhere, and k electrons become n−k electrons, that is, holes. The change in energy depends only on k, not on which code it is:
@@ -153,6 +155,8 @@ The number of spectral terms (L, S) is a signed sum of four coefficients. Here S
 | p² | ³P, ¹D, ¹S |
 | p³ | ⁴S, ²D, ²P |
 | d² | ³F, ³P, ¹G, ¹D, ¹S |
+
+Once the terms are known, the energies of all codes in one cell (M, S) add up to the sum of the energies of the terms in that cell, and the term energies can be solved one by one. This is the **diagonal sum rule**. It needs no matrix to be solved, and it is the method Slater used in 1929.
 
 *Lean: `coeff_eq_count` holds for any shell; `terms_p2`, `terms_p3`, `terms_d2`, `terms_d3`, `terms_f2`.*
 

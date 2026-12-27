@@ -24,6 +24,15 @@ Newtonian mechanics can be understood by imagining particles colliding. In quant
 
 The author's view is that what quantum mechanics often lacks is not equations but a concrete way of thinking. Feynman diagrams turn pictures into algorithms. This work goes the other way and **turns algorithms into pictures**: a code is where the electrons stand, an arrow is a collision of electrons, and a level is the balance of collisions.
 
+## Place in history
+
+This work uses two old roads, and both start from determinants.
+
+- **Clebsch and Gordan (1860s)** studied algebraic invariants: what stays the same however the variables are changed? The Clebsch–Gordan coefficients, later used to combine angular momenta, are named after them. Rule 3 follows this road.
+- **Slater (1929)** wrote many-electron states as determinants: what changes sign when two electrons are exchanged? The abstract of his paper [*The Theory of Complex Spectra*](https://doi.org/10.1103/PhysRev.34.1293) opens by stating that atomic spectra are treated without group theory. Rules 4, 6 and 10 follow this road, and one code corresponds to one Slater determinant.
+
+Counting out spectra with 0s and 1s is closer to the spirit of Slater: **do not begin with abstract group theory, but compute spectra from things that can be counted.** Group theory is still useful, because it explains why the rules hold. A beginner can learn to count first and learn the reasons afterwards.
+
 ## Aims
 
 To extract from an ancient combinatorial form the part that can be stated rigorously:

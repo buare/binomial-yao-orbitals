@@ -58,6 +58,12 @@ All five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-pic
 
 Commands, code examples, data sources and references are in the [Chinese README](README.md#使用).
 
+## Main references
+
+- J. C. Slater, [The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293), *Phys. Rev.* **34**, 1293 (1929)
+- Exact helium energies: [arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
+- Energy formulas for pⁿ and fⁿ: [arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
+
 ## Limits
 
 The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed, and quantum mechanics is not derived from the I Ching.
