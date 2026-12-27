@@ -1,8 +1,8 @@
 import YaoOrbitals.Path
 
-/-! # 第四部分：以最後填入殼層的卦重排週期表
+/-! # 規則八、九：以最後填入殼層的卦重排週期表
 
-填充次序（先 n+ℓ、後 n）是公理 A3；洪德規則是公理 A4。
+填充次序（先 n+ℓ、後 n）是輸入的經驗規則；洪德規則也是。
 `observed` 與 `exceptions` 是實測資料，不是推導結果。 -/
 
 namespace YaoOrbitals

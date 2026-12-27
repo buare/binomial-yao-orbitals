@@ -1,10 +1,10 @@
 import YaoOrbitals.Path
 
-/-! # 第二部分：電子互斥能的短公式
+/-! # 規則四：電子互斥能的短公式
 
 `same*` 與 `w*` 是 Slater–Condon 積分的整數係數，單位為 F₂、F₄、F₆。
-它們是輸入資料（公理 A5），由 `python/tests/test_coulomb.py` 以精確有理數從 3j 符號導出；
-Lean 證明的是「短公式等於逐對相加」。 -/
+它們不是額外的輸入：`Binomial.lean` 證明每一個都由二項式係數算出，
+`python/tests/test_coulomb.py` 再以 3j 符號核對。這一檔證明短公式等於逐對相加。 -/
 
 namespace YaoOrbitals
 

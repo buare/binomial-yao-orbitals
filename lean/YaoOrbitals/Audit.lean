@@ -1,6 +1,8 @@
 import YaoOrbitals.Energy
 import YaoOrbitals.Terms
 import YaoOrbitals.Table
+import YaoOrbitals.Binomial
+import YaoOrbitals.ClosedForm
 /-! 列出主要定理用到的公理。只應出現 propext、Quot.sound 或 Classical.choice；
 不應出現 `sorryAx` 或 `Lean.ofReduceBool`。 -/
 open YaoOrbitals
@@ -12,6 +14,12 @@ open YaoOrbitals
 #print axioms cross_eq_mul
 #print axioms hexagram_energy
 #print axioms top_weight_binomial
+#print axioms p_from_binomials
+#print axioms d_from_binomials
+#print axioms f_from_binomials
+#print axioms complement_p
+#print axioms complement_d
+#print axioms p_closed_form
 #print axioms nitrogen_ratio
 #print axioms manganese
 #print axioms europium

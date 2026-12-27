@@ -1,12 +1,12 @@
-"""電子互斥能的短公式，單位為 F2、F4、F6（Slater 參數）。"""
-import json
-from importlib.resources import files
+"""規則四、五、七：電子互斥能，單位為 F2、F4、F6（Slater 參數）。"""
 from itertools import combinations
 from math import comb
 
-_raw = json.loads(files(__package__).joinpath("coulomb.json").read_text())
-WEIGHTS = {int(l): v["W"] for l, v in _raw.items()}   # 每一階的爻權重
-SAME = {int(l): v["S"] for l, v in _raw.items()}      # 同卦內每對陽爻的值
+from .coefficients import coefficients
+
+_ALL = {l: [coefficients(l, k) for k in range(2, 2 * l + 1, 2)] for l in (1, 2, 3)}
+WEIGHTS = {l: [w for w, _ in v] for l, v in _ALL.items()}   # 每一階的爻權重
+SAME = {l: [s for _, s in v] for l, v in _ALL.items()}      # 同卦內每對陽爻的值
 
 
 def _on(w):
@@ -32,3 +32,8 @@ def hexagram_energy(w):
     lo, up = w[:3], w[3:]
     return (-5 * (comb(sum(lo), 2) + comb(sum(up), 2))
             + sum(a * b for a, b in zip(lo, W)) * sum(a * b for a, b in zip(up, W)))
+
+
+def p_term_energy(k, L, S):
+    """規則七：p 殼層有 k 個電子時，譜項 (L, S) 的能量，單位 F2。"""
+    return (20 * k - 5 * k * k - 3 * L * (L + 1) - 12 * S * (S + 1)) / 2

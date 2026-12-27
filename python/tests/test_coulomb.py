@@ -1,4 +1,4 @@
-"""公理 A5 的整數表，由 3j 符號以精確有理數重新導出。"""
+"""規則三：由二項式係數算出的整數，與 3j 符號逐一核對（精確有理數）。"""
 from sympy import Integer, Rational
 from sympy.physics.wigner import wigner_3j
 

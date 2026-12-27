@@ -2,7 +2,7 @@ from math import comb
 
 import pytest
 
-from yao_orbitals import ELEMENTS, code, energy, hexagram_energy, hund_term, ones, overlap, shell_code, terms, words
+from yao_orbitals import ELEMENTS, code, energy, hexagram_energy, hund_term, ones, overlap, p_term_energy, shell_code, terms, words
 from yao_orbitals.energy import WEIGHTS
 from yao_orbitals.gaussian import total_variation
 
@@ -59,3 +59,34 @@ def test_gaussian_limits():
     for kind in "spd":
         assert overlap(1000, kind) > 0.99999
     assert overlap(6) > 0.9997
+
+
+def test_coefficients_from_binomials():
+    assert WEIGHTS == {1: [[1, -2, 1]], 2: [[-2, 1, 2, 1, -2], [1, -4, 6, -4, 1]],
+                       3: [[-5, 0, 3, 4, 3, 0, -5], [3, -7, 1, 6, 1, -7, 3], [-1, 6, -15, 20, -15, 6, -1]]}
+
+
+def test_full_half_code_has_zero_weight():
+    assert all(sum(w) == 0 for ws in WEIGHTS.values() for w in ws)
+
+
+@pytest.mark.parametrize("l,step", [(1, (10,)), (2, (14, 126)), (3, (60, 198, 1716))])
+def test_complement(l, step):
+    h = 2 * l + 1
+    for w in words(2 * h):
+        diff = tuple(b - a for a, b in zip(energy(w), energy(tuple(1 - x for x in w))))
+        assert diff == tuple(s * (ones(w) - h) for s in step)
+
+
+def test_p_closed_form():
+    L = "SPDFGHIKLMNOQRTUV"
+    ms = [1, 0, -1] * 2
+    for k in range(7):
+        ts = [(L.index(t[-1]), int(t[:-1]) - 1, m) for t, m in terms(1, k)]
+        sums = {}
+        for w in words(6):
+            if ones(w) == k:
+                key = sum(a * b for a, b in zip(ms, w)), sum(w[:3]) - sum(w[3:])
+                sums[key] = sums.get(key, 0) + energy(w)[0]
+        for (M, S2), e in sums.items():
+            assert e == sum(m * p_term_energy(k, l, s / 2) for l, s, m in ts if l >= abs(M) and s >= abs(S2))
