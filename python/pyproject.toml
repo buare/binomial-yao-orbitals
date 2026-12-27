@@ -12,7 +12,8 @@ authors = [{name = "buare"}]
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest", "sympy>=1.12"]
+atoms = ["numpy", "scipy"]
+test = ["pytest", "sympy>=1.12", "numpy", "scipy"]
 
 [project.scripts]
 yao = "yao_orbitals.__main__:main"

@@ -50,6 +50,10 @@ coefficients(1, 2)[0]          # [1, -2, 1]，由二項式係數算出
 energy((1, 1, 0, 1, 0, 0))     # (-6,)
 terms(1, 3)                    # [('4S', 1), ('2D', 1), ('2P', 1)]
 p_term_energy(3, L=2, S=0.5)   # -6.0
+
+# 以二項式係數代替高斯函數解氦（需要 numpy、scipy）
+from yao_orbitals.atoms import SINGLET, helium
+helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 ```
 
 ## 資料來源
@@ -58,6 +62,8 @@ p_term_energy(3, L=2, S=0.5)   # -6.0
 - 能階：[NIST Atomic Spectra Database](https://physics.nist.gov/asd)
 - 103 號以後的排布：Python 套件 [mendeleev](https://pypi.org/project/mendeleev/) 1.4.0
 - 對角和規則：[MIT 5.73 講義](https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/1a8c595d7c95840fda2a6f9744bd972a_MIT5_73F18_Lec35.pdf)
+- 氦的精確能量：[arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
+- 離散諧振子與氫原子模型：[arXiv:quant-ph/0401087](https://arxiv.org/abs/quant-ph/0401087)
 - pⁿ、fⁿ 能階公式：[arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
 
 ## 引用與授權

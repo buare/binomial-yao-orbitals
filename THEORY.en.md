@@ -255,9 +255,46 @@ The same binomial coefficients have two limits, which must not be confused.
 | 50 | 0.999991 | 0.999918 |
 | 1000 | 1.000000 | 1.000000 |
 
-Rules 3 to 7 use exact binomial coefficients, not the Gaussian approximation. This section is a numerical check and has not been proved in Lean.
-
 The second limit also has a meaning in terms of spin. When n spins ½ all point in a horizontal direction, the amplitude for finding k of them up is exactly √(C(n,k)/2ⁿ).
+
+Rules 3 to 7 use exact binomial coefficients, not the Gaussian approximation.
+
+### The width of a Gaussian is set by n or q
+
+Quantum chemistry writes an orbital as a combination of Gaussians, c₁·exp(−α₁r²) + c₂·exp(−α₂r²) + …. The exponent α sets the width, and binomials can supply it. Let r = j·h, where h is the grid spacing:
+
+| Shape | Limit | Corresponding α |
+| --- | --- | --- |
+| C(2m, m+j) / C(2m, m) | exp(−j²/m) for large m | 1/(m·h²) |
+| [2m, m+j] / [2m, m], q-binomials with q > 1 | q^(−j²) for large m | ln q / h² |
+
+The width of the ordinary binomial changes with m; the width of the q-binomial is fixed by q. Each Gaussian needs its own q, so only the q-binomial coefficients are used here. This does not mean that an atom has the symmetry of a quantum group.
+
+The mixing coefficients c are **not** given by binomials. They come from the variational solution of the Schrödinger equation, and the values of n or q are likewise chosen by minimizing the energy.
+
+### Solving hydrogen and helium with binomial coefficients
+
+Replace every Gaussian by C(2m, m+j) / C(2m, m) and leave the rest of the method unchanged. Energies are in Hartree.
+
+**Hydrogen, three functions:** binomial −0.49694, Gaussian −0.49694, exact −0.5.
+
+**Helium** has two electrons and uses three ingredients at once:
+
+- **Shape:** binomial coefficients.
+- **Occupation:** two electrons of opposite spin may share one s orbital, which is code 11. With equal spins they may not, and must occupy two orbitals.
+- **Repulsion:** the full Coulomb force between the electrons.
+
+| Calculation | Binomial | Gaussian | Reference |
+| --- | --- | --- | --- |
+| Ground state, both electrons in one orbital, 5 functions | −2.85989 | −2.85990 | −2.86168 (limit of this approximation) |
+| Ground state with electron correlation, using s, p, d, f | −2.90326 | −2.90327 | −2.90372 (exact) |
+| Lowest state with equal spins, using s, p, d | −2.17509 | −2.17509 | −2.17523 (exact) |
+
+The two basis sets differ by no more than 0.00001. The ground state is 0.016% above the exact value because the partial waves stop at f; Gaussians give the same error. The resulting ionization energy is 0.90326 Hartree, about 24.58 eV, against 24.59 eV observed.
+
+Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
+
+*Python: `atoms.py`, `test_atoms.py`, `helium.py`. This section is numerical and has no Lean proof.*
 
 ## What these rules cannot determine
 
