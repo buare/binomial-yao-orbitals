@@ -1,0 +1,46 @@
+[中文](PURPOSE.md) | **English**
+
+# Purpose
+
+**Title:** From binomial expansion to Gaussian functions to the electrons of the periodic table  
+**First author:** Chi-Tsung Chen (buare)  
+**Computation and formalization assistance:** Claude (an AI model by Anthropic), not an author
+
+## Motivation
+
+The first author had long felt that the traditional hexagram-change diagram, in which twelve "waxing and waning" hexagrams (消息卦) govern the remaining ones, resembles the position of the transition elements in the periodic table. He could not find a way in.
+
+Three observations changed this:
+
+1. Gaussian functions are a basic tool for computing orbitals in quantum chemistry.
+2. The coefficients of (x+y)ⁿ approach a Gaussian distribution as n grows.
+3. If like terms are not collected, and x is written as 0 and y as 1, each path of the expansion is an n-yao code, that is, a stack of n solid or broken lines.
+
+This led to a conjecture: the ancient notation of hexagram lines may be a ready-made way to describe how electrons occupy orbitals.
+
+## Aims
+
+To extract from an ancient combinatorial form the part that can be stated rigorously:
+
+1. **Derive:** start from (x+y)ⁿ and obtain rules shared by the s, p, d and f shells.
+2. **Simplify:** make the rules as few and as short as possible, so that hand calculation replaces table lookup wherever it can.
+3. **Verify:** prove the mathematical part in Lean 4, and compare the physical part with public atomic data.
+4. **Rewrite the periodic table:** give each of the 118 elements a code, and state what a code can and cannot determine.
+
+The results are in [`THEORY.en.md`](THEORY.en.md).
+
+## On human–AI collaboration
+
+The author's view: humans have motives and make conjectures. A human proposed that hexagrams resemble the periodic table and kept asking. AI connected the two fields, carried out the bulk of the computation and checked each step. The roles differ, so AI need not be seen only in terms of replacement.
+
+The division of work in this project was as follows:
+
+| Work | Mainly done by |
+| --- | --- |
+| Original intuition, research direction, the question behind each turn | buare |
+| The idea of binomial paths and of rearranging the periodic table by outermost electrons | buare |
+| Derivation of formulas, numerical computation, Lean proofs, code | Claude |
+| Finding counterexamples and correcting claims that failed | Proposed by Claude |
+| Deciding what to adopt, and responsibility for the content | buare |
+
+This is one case of collaboration. It shows that human questions could not be left out here, but a single case is not enough to draw conclusions about the job market as a whole.

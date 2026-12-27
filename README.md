@@ -8,7 +8,7 @@
 
 把 (x+y)ⁿ 展開而不合併，每一條路徑就是一個 n 爻卦：陽爻是電子，陰爻是空位。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。由此出發，用九條規則得到電子互斥能、光譜項、基態與週期表。
 
-**完整推導見 [`THEORY.md`](THEORY.md)。**
+**完整推導見 [`THEORY.md`](THEORY.md)。** English: [theory](THEORY.en.md), [purpose](PURPOSE.en.md).
 
 ## 三個主要簡化
 
@@ -22,8 +22,8 @@
 
 | 位置 | 說明 |
 | --- | --- |
-| [`THEORY.md`](THEORY.md) | 九條規則的推導、例子與界線 |
-| [`PURPOSE.md`](PURPOSE.md) | 目的、動機、人與 AI 的分工 |
+| [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 九條規則的推導、例子與界線 |
+| [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
