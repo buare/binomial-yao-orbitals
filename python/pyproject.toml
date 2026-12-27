@@ -13,6 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 atoms = ["numpy", "scipy"]
+pictures = ["numpy", "matplotlib"]
 test = ["pytest", "sympy>=1.12", "numpy", "scipy"]
 
 [project.scripts]

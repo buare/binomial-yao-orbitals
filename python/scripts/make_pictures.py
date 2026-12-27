@@ -1,0 +1,176 @@
+"""畫出規則十的五張圖（中文與英文）。需要 matplotlib 與一套中文字型。用法：python make_pictures.py [輸出資料夾]"""
+import sys
+from math import comb
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.font_manager as fm
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.patches import Rectangle
+
+from yao_orbitals.pictures import h2, h2_ground, p_shell
+
+INK, EL, EMPTY, GREY, ARROW = "#1b1b1b", "#c2410c", "#b9b9b9", "#5f5f5f", "#1d4e89"
+names = {f.name for f in fm.fontManager.ttflist}
+CJK = next((n for n in ("Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK JP") if n in names), None)
+plt.rcParams.update({"font.family": [CJK, "DejaVu Sans"] if CJK else ["DejaVu Sans"], "axes.unicode_minus": False, "font.size": 12,
+                     "axes.titlesize": 14, "axes.titlelocation": "left", "savefig.dpi": 200, "savefig.bbox": "tight",
+                     "axes.spines.top": False, "axes.spines.right": False})
+
+
+def num(x, d=0):
+    return f"{x:.{d}f}".replace("-", "−")
+
+
+def hexagram(ax, code, x, y, w=0.62, dy=0.125):
+    for i, c in enumerate(code):
+        yy = y + i * dy + (0.07 if i >= 3 else 0)
+        for x0, ww in ([(x - w / 2, w)] if c == "1" else [(x - w / 2, w * .4), (x + w * .1, w * .4)]):
+            ax.add_patch(Rectangle((x0, yy), ww, 0.07, fc=EL if c == "1" else EMPTY, ec="none"))
+
+
+def cells(ax, code, x, y, z=0.62, share=1.0):
+    """氫分子的四格：左右是原子，下排自旋向上，上排自旋向下。"""
+    for i, c in enumerate(code):
+        cx, cy = x + (i % 2 - 1) * z, y + (0 if i // 2 else -z)
+        ax.add_patch(Rectangle((cx + .03, cy + .03), z - .06, z - .06, fc=EL if c == "1" else "white", ec=GREY, lw=1, alpha=share))
+        if c == "1":
+            ax.text(cx + z / 2, cy + z / 2, "↓" if i // 2 else "↑", color="white", ha="center", va="center", fontsize=13)
+
+
+def arrow(ax, p, q, lw=2.2, style="<->"):
+    ax.annotate("", q, p, arrowprops=dict(arrowstyle=style, color=ARROW, lw=lw, shrinkA=0, shrinkB=0))
+
+
+def canvas(w, h, xlim, ylim, title):
+    fig, ax = plt.subplots(figsize=(w, h))
+    ax.set(xlim=xlim, ylim=ylim)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(title)
+    return fig, ax
+
+
+def shape(t):
+    fig, ax = plt.subplots(figsize=(6, 4.4))
+    for j in range(-3, 4):
+        for i in range(comb(6, 3 + j)):
+            ax.add_patch(Rectangle((j - .42, i + .06), .84, .88, fc=EL, ec="none", alpha=.85))
+    x = np.linspace(-3.6, 3.6, 200)
+    ax.plot(x, 20 * np.exp(-x * x / 3), color=INK, lw=1.8)
+    ax.text(1.35, 16.6, t("曲線：高斯\n20·exp(−j²/3)", "Curve: Gaussian\n20·exp(−j²/3)"), va="center")
+    ax.set(xlim=(-3.8, 3.8), ylim=(0, 22), xticks=range(-3, 4), yticks=range(0, 21, 5), xlabel=t("位置 j", "Position j"),
+           ylabel=t("路徑數 C(6, 3+j)", "Number of paths, C(6, 3+j)"))
+    ax.set_xticklabels([num(j) for j in range(-3, 4)])
+    ax.set_title(t("64 條路徑疊成一個軌域的形狀", "64 paths stack into the shape of an orbital"))
+    return fig
+
+
+def collision(t):
+    codes, H = p_shell(3)
+    s = H[codes.index("101010"), codes.index("110001")]
+    fig, ax = canvas(7.6, 4.0, (0, 9.6), (-.75, 4.0), t("一支箭頭，就是兩個電子碰撞一次", "One arrow is one collision of two electrons"))
+    for x0, code, name in ((1.5, "110001", t("損 110001", "損 Sun 110001")), (6.0, "101010", t("既濟 101010", "既濟 Ji Ji 101010"))):
+        for i, c in enumerate(code):
+            cx, cy = x0 + (i % 3) * .85, 1.1 + (i // 3) * .95
+            ax.add_patch(Rectangle((cx, cy), .8, .8, fc=EL if c == "1" else "white", ec=GREY, lw=1.1))
+            if c == "1":
+                ax.text(cx + .4, cy + .4, "↓" if i // 3 else "↑", color="white", ha="center", va="center", fontsize=16)
+        for i, m in enumerate(("+1", "0", "−1")):
+            ax.text(x0 + i * .85 + .4, .95, m, ha="center", va="top", color=GREY)
+        ax.text(x0 + 1.25, 3.2, name, ha="center", va="bottom", fontsize=13)
+    ax.text(1.35, 1.5, t("自旋上", "spin up"), ha="right", va="center", color=GREY)
+    ax.text(1.35, 2.45, t("自旋下", "spin down"), ha="right", va="center", color=GREY)
+    ax.text(1.35, .78, t("方向 m", "direction m"), ha="right", va="center", color=GREY)
+    arrow(ax, (4.35, 1.95), (5.75, 1.95), 3)
+    ax.text(5.05, 2.12, t(f"強度 {num(s)}", f"strength {num(s)}"), ha="center", va="bottom", color=ARROW)
+    ax.text(4.9, -.05, t("自旋上的電子：0 → −1　　自旋下的電子：−1 → 0", "Spin-up electron: 0 → −1     Spin-down electron: −1 → 0"), ha="center", va="center")
+    ax.text(4.9, -.55, t("碰撞前後，總方向都是 0，總自旋不變", "Total direction is 0 before and after; total spin is unchanged"), ha="center", va="center", color=ARROW)
+    return fig
+
+
+def nitrogen(t):
+    codes, H = p_shell(3)
+    trio = ("110001", "101010", "011100")
+    i = [codes.index(c) for c in trio]
+    M = H[np.ix_(i, i)]
+    E = np.linalg.eigvalsh(M)
+    fig, ax = canvas(8.2, 4.6, (-.6, 6.9), (-.45, 4.0), t("氮：三個卦互相碰撞，得到三個能階", "Nitrogen: three hexagrams collide and give three levels"))
+    pos = ((.55, 2.55), (1.95, .35), (3.35, 2.55))
+    label = (t("損", "損 Sun"), t("既濟", "既濟 Ji Ji"), t("恆", "恆 Heng"))
+    for k, (x, y) in enumerate(pos):
+        hexagram(ax, trio[k], x, y)
+        ax.text(x, y + (1.0 if k != 1 else -.12), t(f"{label[k]}　自身 {num(M[k, k])}", f"{label[k]}, own {num(M[k, k])}"), ha="center", va="bottom" if k != 1 else "top")
+    arrow(ax, (1.02, 2.95), (2.88, 2.95), 4)
+    arrow(ax, (.68, 2.4), (1.55, 1.3), 2)
+    arrow(ax, (3.22, 2.4), (2.35, 1.3), 2)
+    ax.text(1.95, 3.05, num(M[0, 2]), ha="center", va="bottom", color=ARROW, fontsize=13)
+    ax.text(.82, 1.78, num(M[0, 1]), ha="center", va="center", color=ARROW, fontsize=13)
+    ax.text(3.08, 1.78, num(M[1, 2]), ha="center", va="center", color=ARROW, fontsize=13)
+    ax.text(4.45, 3.55, t("能階（F₂）　損：既濟：恆", "Level (F₂)     損 : 既濟 : 恆"), color=GREY, va="center")
+    for y, e, s, r in ((2.85, E[2], "²P", "1/2 : 0 : 1/2"), (1.85, E[1], "²D", "1/6 : 2/3 : 1/6"), (.4, E[0], "⁴S", "1/3 : 1/3 : 1/3")):
+        ax.plot([4.45, 6.85], [y, y], color=INK, lw=2)
+        ax.text(4.45, y + .08, f"{s}   {num(round(e) + 0)}", va="bottom")
+        ax.text(6.85, y - .08, r, va="top", ha="right", color=GREY)
+    return fig
+
+
+def bond(t):
+    e, w = h2_ground(1.4)
+    apart = h2_ground(10.0)[0]
+    codes, H = h2(1.4)
+    hop = H[codes.index("1001"), codes.index("1010")]
+    fig, ax = canvas(9, 4.2, (0, 12.4), (-.3, 5.0), t("氫分子：電子在兩個原子的格子間跳動，就是化學鍵", "H₂: electrons hopping between the cells of two atoms make the bond"))
+    for code, x, y in (("1001", 2.0, 3.75), ("0110", 2.0, 1.05), ("1010", 6.4, 3.75), ("0101", 6.4, 1.05)):
+        cells(ax, code, x, y)
+        ax.text(x + (-.8 if x < 4 else .8), y, f"{code}\n{100 * w[code]:.1f}%", ha="right" if x < 4 else "left", va="center")
+    for p, q in (((2.8, 3.75), (5.6, 3.75)), ((2.8, 1.05), (5.6, 1.05)), ((2.8, 3.2), (5.6, 1.6)), ((2.8, 1.6), (5.6, 3.2))):
+        arrow(ax, p, q, 2.4)
+    ax.text(4.2, 3.95, t(f"跳一格 {num(hop, 3)}", f"one hop {num(hop, 3)}"), color=ARROW, ha="center")
+    ax.text(2.0, -.05, t("各在一個原子", "one on each atom"), ha="center", color=GREY)
+    ax.text(6.4, -.05, t("擠在同一原子", "both on one atom"), ha="center", color=GREY)
+    ax.text(8.5, 4.0, t("能量（Hartree）", "Energy (Hartree)"), color=GREY, va="center")
+    for y, s, v in ((3.0, t("兩個分開的氫", "two separate H"), apart), (1.35, t("氫分子", "H₂ molecule"), e)):
+        ax.plot([8.5, 12.3], [y, y], color=INK, lw=2)
+        ax.text(8.5, y + .12, f"{s}  {num(v, 3)}", va="bottom")
+    arrow(ax, (12.0, 2.94), (12.0, 1.42), 2, "->")
+    ax.text(11.85, 2.45, t(f"成鍵，低 {apart - e:.3f}", f"bond, lower by {apart - e:.3f}"), color=ARROW, ha="right", va="center")
+    return fig
+
+
+def stretch(t):
+    Rs = (1.0, 1.4, 2.0, 3.0, 5.0)
+    fig, ax = canvas(9, 3.9, (-1.9, 11.6), (-.9, 4.2), t("把氫分子慢慢拉開：擠在一起的站位逐漸消失", "Pulling H₂ apart: the crowded patterns fade away"))
+    for k, R in enumerate(Rs):
+        w = h2_ground(R)[1]
+        x = 1.0 + 2.35 * k
+        for y, pair in ((2.75, ("1001", "0110")), (.55, ("1010", "0101"))):
+            s = w[pair[0]] + w[pair[1]]
+            z = 1.62 * s ** .5            # 面積與比例成正比
+            ax.add_patch(Rectangle((x - z / 2, y - z / 2), z, z, fc=EL if y > 2 else ARROW, ec="none"))
+            ax.text(x, y - 1.0, f"{100 * s:.1f}%", ha="center", va="center")
+        ax.text(x, 3.95, f"R = {R:g}", ha="center", va="center")
+    ax.text(-.15, 2.75, t("各在\n一個原子", "one on\neach atom"), ha="right", va="center", color=GREY)
+    ax.text(-.15, .55, t("擠在\n同一原子", "both on\none atom"), ha="right", va="center", color=GREY)
+    ax.text(11.6, -.85, t("R：兩原子的距離（Bohr）。方塊面積＝比例", "R: distance between the atoms (Bohr). Square area = share"), ha="right", va="center", color=GREY, fontsize=11)
+    return fig
+
+
+ALL = {"1_shape": shape, "2_collision": collision, "3_nitrogen": nitrogen, "4_bond": bond, "5_stretch": stretch}
+
+
+def main(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    for lang in ("zh", "en"):
+        t = (lambda zh, en: zh) if lang == "zh" else (lambda zh, en: en)
+        for name, f in ALL.items():
+            fig = f(t)
+            fig.savefig(out / f"{name}_{lang}.png")
+            plt.close(fig)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "docs" / "pictures")

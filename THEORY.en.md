@@ -1,6 +1,6 @@
 [中文](THEORY.md) | **English**
 
-# From (x+y)ⁿ to the periodic table: nine rules
+# From (x+y)ⁿ to the periodic table: ten rules
 
 There is one starting point: expand (x+y)ⁿ **without collecting like terms**. The rules below proceed in order, and each one states how much it simplifies the calculation.
 
@@ -17,8 +17,9 @@ Terms used here: a *yao* is one line of a hexagram, either yang (solid) or yin (
 | 7 | p-shell energies depend only on k, L, S | No summing over codes |
 | 8 | Read the ground state from one code | Count yang lines |
 | 9 | Fill in order to obtain the periodic table | 118 elements → 32 codes |
+| 10 | Draw the matrix as a picture | Solving equations → seeing how codes exchange |
 
-Rule 1 is pure combinatorics. Rule 2 uses the Pauli principle and electron spin. Rules 3 to 7 are mathematical results, given that electrons repel by the Coulomb force and only a single shell is considered. Rules 8 and 9 are empirical and have exceptions.
+Rule 1 is pure combinatorics. Rule 2 uses the Pauli principle and electron spin. Rules 3 to 7 are mathematical results, given that electrons repel by the Coulomb force and only a single shell is considered. Rules 8 and 9 are empirical and have exceptions. Rule 10 is a representation.
 
 ---
 
@@ -201,11 +202,60 @@ Comparison with the observed ground states of elements 1–102:
 
 *Lean: `codes_32`, `period_starts`, `regular_all_agree`, `exceptions_agree`. Lean proves that the comparison holds; the observed data themselves are inputs.*
 
+## Rule 10: draw the matrix as a picture
+
+Every calculation in quantum mechanics ends in a matrix, and a matrix can be drawn directly:
+
+- **A code** is one pattern of occupation, showing which cells hold electrons. The number beside it is its own energy, from Rule 4.
+- **An arrow** is one collision of two electrons, which turns one code into another. The number on it is the strength of the collision. In a molecule, an arrow can also be one electron hopping to another atom.
+- **A level** is a state in which these codes coexist in fixed shares and no longer change as a whole. The shares are the squares of the mixing coefficients.
+
+Feynman diagrams turn pictures into formulas; here formulas are turned into pictures. The reverse also works: the numbers in the picture are enough to rebuild the matrix and recover the same levels.
+
+### Shape
+
+![64 paths stack into the shape of an orbital](docs/pictures/1_shape_en.png)
+
+Stack the 64 paths of (x+y)⁶ by position and they form the shape of an orbital. With only 64 cells it is already close to a Gaussian.
+
+### Collision
+
+![One arrow is one collision of two electrons](docs/pictures/2_collision_en.png)
+
+As in Newtonian collisions there are conservation laws: **the total direction M does not change, and the total spin does not change.** When m falls by 1 for one electron, it rises by 1 for the other. Codes that would break conservation have no arrow between them, so the 20 codes of p³ split into 12 small groups with at most three codes each.
+
+### Nitrogen: three levels
+
+![Three hexagrams and three levels of nitrogen](docs/pictures/3_nitrogen_en.png)
+
+The hexagrams Sun (損), Ji Ji (既濟) and Heng (恆) all have total direction 0 and can collide with one another. Solving this triangle gives −15, −6 and 0, which are ⁴S, ²D and ²P of Rule 7. The lowest level is shared equally by all three. The highest contains only Sun and Heng, with no Ji Ji.
+
+### The hydrogen molecule: a chemical bond
+
+![Four patterns of H2 and the chemical bond](docs/pictures/4_bond_en.png)
+
+Two atoms and two spins make four cells for two electrons. Hopping between the cells lowers the energy by 0.204 Hartree, and this is the chemical bond.
+
+![Shares of the patterns as H2 is pulled apart](docs/pictures/5_stretch_en.png)
+
+As the atoms are pulled apart, the share with both electrons on one atom falls from 42.4% to 0.5%, and each electron ends up on its own atom.
+
+### How to read the pictures
+
+- A level is the result of all collisions **in balance at once**, not of electrons hitting each other one after another in time.
+- The signs of the arrows and the shares depend on the choice of orbitals. The levels do not.
+- The strengths of the arrows must be computed first. The picture does not produce numbers by itself.
+- The H₂ pictures use one orbital per atom. This is a simplified model, and its energies are not accurate.
+
+Quantum mechanics already has many pictorial languages, such as Feynman diagrams, Young diagrams and the resonance structures of chemistry. What is particular here is that one set of codes shows shape, occupation and collision together.
+
+*Python: `pictures.py`, `test_pictures.py`, `make_pictures.py`. The tests confirm that the picture gives the levels of Rule 7 for every number of electrons in the p shell. This section has no Lean proof.*
+
 ---
 
 ## Generalization: from SU(2) to SU(3)
 
-(x+y)ⁿ is itself an object of group theory. The following is known mathematics, included to show where the nine rules sit.
+(x+y)ⁿ is itself an object of group theory. The following is known mathematics, included to show where these rules sit.
 
 ### The same 2ⁿ codes can be read in two ways
 
@@ -214,7 +264,7 @@ Comparison with the observed ground states of elements 1–102:
 | Spin | the direction of one spin ½ | SU(2) acting on x and y | 4 + 2 + 2 |
 | Occupation | whether one place holds an electron | SU(3) acting on the three places | 1 + 3 + 3̄ + 1 |
 
-Rules 1 to 9 all use the **occupation** reading. The split 1 + 3 + 3̄ + 1 is the grouping 1, 3, 3, 1 by yang lines. Its total is also 8, but it is not the octet of SU(3), so it has nothing to do with the eight gluons.
+Rules 1 to 10 all use the **occupation** reading. The split 1 + 3 + 3̄ + 1 is the grouping 1, 3, 3, 1 by yang lines. Its total is also 8, but it is not the octet of SU(3), so it has nothing to do with the eight gluons.
 
 ### Spin reading: splitting by total spin
 

@@ -18,6 +18,12 @@ Three observations changed this:
 
 This led to a conjecture: the ancient notation of hexagram lines may be a ready-made way to describe how electrons occupy orbitals.
 
+## Why pictures
+
+Newtonian mechanics can be understood by imagining particles colliding. In quantum mechanics and quantum chemistry, students mostly meet matrices, functions and repeated numerical trials, and it is hard to see in the mind what is happening.
+
+The author's view is that what quantum mechanics often lacks is not equations but a concrete way of thinking. Feynman diagrams turn pictures into algorithms. This work goes the other way and **turns algorithms into pictures**: a code is where the electrons stand, an arrow is a collision of electrons, and a level is the balance of collisions.
+
 ## Aims
 
 To extract from an ancient combinatorial form the part that can be stated rigorously:
@@ -26,6 +32,7 @@ To extract from an ancient combinatorial form the part that can be stated rigoro
 2. **Simplify:** make the rules as few and as short as possible, so that hand calculation replaces table lookup wherever it can.
 3. **Verify:** prove the mathematical part in Lean 4, and compare the physical part with public atomic data.
 4. **Rewrite the periodic table:** give each of the 118 elements a code, and state what a code can and cannot determine.
+5. **Draw pictures:** let students see where energy levels and chemical bonds come from without working through matrices.
 
 The results are in [`THEORY.en.md`](THEORY.en.md).
 

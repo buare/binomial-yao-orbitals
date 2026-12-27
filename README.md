@@ -6,7 +6,7 @@
 
 作者：Chi-Tsung Chen（buare）
 
-把 (x+y)ⁿ 展開而不合併，每一條路徑就是一個 n 爻卦：陽爻是電子，陰爻是空位。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。由此出發，用九條規則得到電子互斥能、光譜項、基態與週期表。
+把 (x+y)ⁿ 展開而不合併，每一條路徑就是一個 n 爻卦：陽爻是電子，陰爻是空位。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。由此出發，用十條規則得到電子互斥能、光譜項、基態與週期表，並把計算畫成圖。
 
 **完整推導見 [`THEORY.md`](THEORY.md)。** English: [theory](THEORY.en.md), [purpose](PURPOSE.en.md).
 
@@ -18,13 +18,24 @@
 
 ![以爻卦表示的週期表](docs/periodic_table.svg)
 
+## 把算法變成圖
+
+卦是電子的站位，箭頭是兩個電子的碰撞。解方程，就是看這些卦怎麼互換。
+
+![氮的三個卦與三個能階](docs/pictures/3_nitrogen_zh.png)
+
+![氫分子的四種站位與化學鍵](docs/pictures/4_bond_zh.png)
+
+全部五張圖見 [規則 10](THEORY.md#規則-10把矩陣畫成圖)。
+
 ## 內容
 
 | 位置 | 說明 |
 | --- | --- |
-| [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 九條規則的推導、例子與界線 |
+| [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則的推導、例子與界線 |
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
+| [`docs/pictures/`](docs/pictures) | 五張圖，中文與英文各一套 |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
 
