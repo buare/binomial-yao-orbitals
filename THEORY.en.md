@@ -80,9 +80,27 @@ The constant c only scales the results to the smallest integers. When |a−b| > 
 
 All three pairs give −5.
 
-Together p, d and f have 34 weights and 86 pair values. All 120 integers come from this one formula. It is equivalent to the 3j symbols of quantum mechanics and is not new physics. Its advantage is that it needs only Pascal's triangle.
+Together p, d and f have 34 weights and 86 pair values. All 120 integers come from this one formula.
 
-*Lean: `p_from_binomials`, `d_from_binomials`, `f_from_binomials`, `top_weight_binomial`. Python also checks the values against 3j symbols.*
+### Why binomials: the coefficients come from an invariant
+
+R(a,b) was not found by trial. It is an expansion coefficient of an **algebraic invariant**.
+
+Take two pairs of variables (x₁, y₁) and (x₂, y₂), and let
+
+> [12] = x₁y₂ − x₂y₁
+
+Apply the same SU(2) rotation to both pairs and [12] does not change. It is also 01 − 10, the state in which two spins ½ combine to total spin 0.
+
+A repulsion coefficient involves three angular momenta: ℓ and ℓ for the electron before and after, and the order k of the repulsion. Up to an overall factor, there is only one invariant built from three pairs of variables with degrees 2ℓ, 2ℓ and 2k:
+
+> [12]²ˡ⁻ᵏ · [23]ᵏ · [31]ᵏ
+
+Applying the binomial theorem once to each bracket gives the three factors C(2ℓ−k, t), C(k, ·) and C(k, ·). The signs come from the minus signs inside the brackets. After like terms are collected, the coefficients are R(a,b) up to an overall sign.
+
+When the monomials in each pair of variables are normalized to unit length, the coefficients of this invariant are the **3j symbols** of quantum mechanics, the symmetric form of the Clebsch–Gordan coefficients. Rule 3 is therefore equivalent to a known result and is not new physics. Its advantage is that it needs only Pascal's triangle.
+
+*Lean: `p_from_binomials`, `d_from_binomials`, `f_from_binomials`, `top_weight_binomial`. Python also checks the values against 3j symbols, and expands the three brackets to compare them with R(a,b) term by term.*
 
 ## Rule 4: each half-code keeps two numbers
 
@@ -185,6 +203,45 @@ Comparison with the observed ground states of elements 1–102:
 
 ---
 
+## Generalization: from SU(2) to SU(3)
+
+(x+y)ⁿ is itself an object of group theory. The following is known mathematics, included to show where the nine rules sit.
+
+### The same 2ⁿ codes can be read in two ways
+
+| Reading | One line stands for | Group | The eight trigrams split into |
+| --- | --- | --- | --- |
+| Spin | the direction of one spin ½ | SU(2) acting on x and y | 4 + 2 + 2 |
+| Occupation | whether one place holds an electron | SU(3) acting on the three places | 1 + 3 + 3̄ + 1 |
+
+Rules 1 to 9 all use the **occupation** reading. The split 1 + 3 + 3̄ + 1 is the grouping 1, 3, 3, 1 by yang lines. Its total is also 8, but it is not the octet of SU(3), so it has nothing to do with the eight gluons.
+
+### Spin reading: splitting by total spin
+
+After like terms are collected, the n+1 terms of (x+y)ⁿ form one spin n/2. Without collecting, the 2ⁿ paths split into several total spins. The multiplicities are differences of neighbouring binomial coefficients:
+
+> total spin n/2 − j occurs C(n, j) − C(n, j−1) times
+
+For n = 6:
+
+| Total spin | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- |
+| States | 7 | 5 | 3 | 1 |
+| Multiplicity | 1 | 5 | 9 | 5 |
+
+The total is 7 + 25 + 27 + 5 = 64. Rule 6 reads spectral terms from a signed sum of four coefficients, which is the same method applied to L and S together.
+
+### Three variables: SU(3)
+
+Replace two variables by three, and (x+y+z)ⁿ corresponds to SU(3). Let x, y, z be the u, d, s quarks:
+
+- After collecting like terms, (x+y+z)³ has 10 terms, the baryon decuplet.
+- Without collecting there are 27 paths, which split as **27 = 10 + 8 + 8 + 1**.
+
+The invariant of SU(2) is the 2×2 determinant [12]. The invariant of SU(3) is the 3×3 determinant, which is the final 1 above. In general (x₁+…+x_d)ⁿ corresponds to SU(d).
+
+*Python: `test_invariants.py` checks the spin splitting (n = 1 to 14), the decomposition of 27, and 1, 3, 3, 1. This section has no Lean proof.*
+
 ## Where the Gaussian function appears
 
 The same binomial coefficients have two limits, which must not be confused.
@@ -199,6 +256,8 @@ The same binomial coefficients have two limits, which must not be confused.
 | 1000 | 1.000000 | 1.000000 |
 
 Rules 3 to 7 use exact binomial coefficients, not the Gaussian approximation. This section is a numerical check and has not been proved in Lean.
+
+The second limit also has a meaning in terms of spin. When n spins ½ all point in a horizontal direction, the amplitude for finding k of them up is exactly √(C(n,k)/2ⁿ).
 
 ## What these rules cannot determine
 
