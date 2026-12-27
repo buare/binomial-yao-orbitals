@@ -15,6 +15,21 @@ This work uses only the combinatorial form of the hexagrams: two states, placed 
 
 Set fortune-telling aside, and the sixty-four hexagrams leave a fact that anyone can check. Grouped by the number of yang lines, they count 1, 6, 15, 20, 15, 6, 1, which are the coefficients of (x+y)⁶. When yin and yang are equally likely, the number of yang lines follows the binomial distribution, and with more lines it approaches the normal distribution.
 
+| Yang lines | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Hexagrams | 1 | 6 | 15 | 20 | 15 | 6 | 1 |
+| Divided by 64 | 1.6% | 9.4% | 23.4% | 31.3% | 23.4% | 9.4% | 1.6% |
+| Normal distribution | 1.6% | 8.6% | 23.3% | 32.6% | 23.3% | 8.6% | 1.6% |
+
+Scaling the total to 1 is the same step as in modern probability, and the same as in the probability interpretation of quantum mechanics: when six spins ½ all point in a horizontal direction, this row gives the probability of finding k of them up. The difference is that quantum mechanics adds amplitudes before squaring, so interference is also possible. Coins and yarrow stalks have none.
+
+This row of numbers was already written down in two places in Song-dynasty China:
+
+- **In the study of the I Ching:** the [hexagram-change diagram (卦變圖)](https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BA%8F) in Zhu Xi's *Zhouyi Benyi* (Zhu Xi, 1130–1200) groups the hexagrams by their yin and yang lines and states that there are six with one, fifteen with two, and twenty with three.
+- **In mathematics:** the triangle of Jia Xian (11th century), recorded by Yang Hui in 1261, lists the [binomial coefficients from power zero to power six](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf). Its last row is 1, 6, 15, 20, 15, 6, 1, and it was used to extract higher roots.
+
+**In practice the ancients used a procedure in which yin and yang were equally likely, and the study of the I Ching and mathematics each arrived at the same row of numbers.** In the sources the author has found so far, no statement from that time connects the two. This work began from the hexagram-change diagram. What it does is join these two lines and carry them on to electrons.
+
 A form is neither right nor wrong; it only fits a use well or badly. Aristotle's physics was overturned, but his logical forms passed through Boolean algebra and became the basis of circuits and computers, and Boole knew nothing of circuits. The ancient Greeks knew nothing of electrons, but atomism left behind the habit of breaking things into basic units. In the same way, the ancients knew nothing of quantum mechanics, yet the way electrons occupy orbitals happens to be one that the form of the hexagrams can represent, compute and teach.
 
 The claim here is that **a method can be general**, not that the ancients foresaw modern physics. The formal part is checked by proof, claims about nature are tested against measurement, and the cases that fail are listed as they are.

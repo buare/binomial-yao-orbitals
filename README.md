@@ -91,6 +91,8 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 - 基態與電子排布：W. C. Martin，Review of Particle Physics 1998，[Electronic structure of the elements](https://ccwww.kek.jp/pdg/1998/elecstrpp.pdf)
 - 能階：[NIST Atomic Spectra Database](https://physics.nist.gov/asd)
 - 103 號以後的排布：Python 套件 [mendeleev](https://pypi.org/project/mendeleev/) 1.4.0
+- 卦依陰陽爻數分組：朱熹《周易本義》[〈卦變圖〉](https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BA%8F)
+- 賈憲三角：[莊國彰，〈賈憲三角及其應用〉](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf)
 - 斯萊特行列式與對角和規則：J. C. Slater，[The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293)，*Phys. Rev.* **34**, 1293 (1929)
 - 對角和規則的教學說明：[MIT 5.73 講義](https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/1a8c595d7c95840fda2a6f9744bd972a_MIT5_73F18_Lec35.pdf)
 - 氦的精確能量：[arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
