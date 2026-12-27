@@ -6,4 +6,15 @@ version: 0.1.0
 date-released: 2026-12-27
 license: MIT
 authors:
-  - name: buare
+  - family-names: Chen
+    given-names: Chi-Tsung
+    alias: buare
+doi: 10.5281/zenodo.25677315
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25677315
+    description: "所有版本（永遠指向最新版）"
+  - type: doi
+    value: 10.5281/zenodo.25677316
+    description: "0.1.0 版"
+repository-code: "https://github.com/buare/binomial-yao-orbitals"

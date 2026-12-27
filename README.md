@@ -2,6 +2,10 @@
 
 **From binomial expansion to Gaussian functions to the electrons of the periodic table**
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677315-blue)](https://doi.org/10.5281/zenodo.25677315)
+
+作者：Chi-Tsung Chen（buare）
+
 (x+y)ⁿ 的每一條展開路徑，是一個 n 爻卦，也是電子填入殼層的一種方式。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。
 
 ![以爻卦表示的週期表](docs/periodic_table.svg)
@@ -65,4 +69,6 @@ terms(1, 3)                              # [('4S', 1), ('2D', 1), ('2P', 1)]
 
 ## 引用與授權
 
-引用格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權。
+> Chen, C.-T. (2026). 從二項式的各級展開到高斯函數，再到週期表中電子的表示 (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677316
+
+上面的 DOI 指 0.1.0 版；[10.5281/zenodo.25677315](https://doi.org/10.5281/zenodo.25677315) 永遠指向最新版。機器可讀的格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權。
