@@ -1,0 +1,61 @@
+from math import comb
+
+import pytest
+
+from yao_orbitals import ELEMENTS, code, energy, hexagram_energy, hund_term, ones, overlap, shell_code, terms, words
+from yao_orbitals.energy import WEIGHTS
+from yao_orbitals.gaussian import total_variation
+
+
+@pytest.mark.parametrize("n", range(1, 15))
+def test_paths(n):
+    w = words(n)
+    assert len(set(w)) == 2 ** n
+    assert [sum(ones(x) == k for x in w) for k in range(n + 1)] == [comb(n, k) for k in range(n + 1)]
+
+
+def test_hexagram_formula():
+    assert all(energy(w) == (hexagram_energy(w),) for w in words(6))
+
+
+def test_top_weights_are_binomial():
+    for l in (1, 2, 3):
+        alt = [(-1) ** i * comb(2 * l, i) for i in range(2 * l + 1)]
+        assert WEIGHTS[l][-1] in (alt, [-x for x in alt])
+
+
+def test_nitrogen():
+    E = lambda s: energy(tuple(map(int, s)))[0]
+    assert (E("111000"), E("110100"), E("101100"), E("110010")) == (-15, -6, -3, -3)
+    assert terms(1, 3) == [("4S", 1), ("2D", 1), ("2P", 1)]
+
+
+def test_half_filled():
+    assert energy(shell_code(2, 5)) == (-35, -315)
+    assert energy(shell_code(3, 7)) == (-210, -693, -6006)
+    assert sum(m for _, m in terms(3, 7)) == 119
+
+
+def test_term_dimension():
+    L = "SPDFGHIKLMNOQRTUV"
+    for l, N in ((1, 6), (2, 10), (3, 14)):
+        for k in range(N + 1):
+            assert sum(int(t[:-1]) * (2 * L.index(t[-1]) + 1) * m for t, m in terms(l, k)) == comb(N, k)
+
+
+def test_table():
+    assert len(ELEMENTS) == 118
+    assert len({(e["l"], e["k"]) for e in ELEMENTS}) == 32
+    assert code(26) == "3d 1111110000"
+    known = [e for e in ELEMENTS if e["observed"]]
+    regular = [e for e in known if not e["exception"]]
+    assert (len(known), len(regular)) == (102, 83)
+    assert all(hund_term(e["l"], e["k"]) == e["observed"] for e in regular)
+    assert [e["symbol"] for e in known if e["exception"] and hund_term(e["l"], e["k"]) == e["observed"]] == ["Rh"]
+
+
+def test_gaussian_limits():
+    assert total_variation(6) < 0.02 and total_variation(1000) < 2e-4
+    for kind in "spd":
+        assert overlap(1000, kind) > 0.99999
+    assert overlap(6) > 0.9997

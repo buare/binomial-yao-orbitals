@@ -1,0 +1,6 @@
+name = "YaoOrbitals"
+version = "0.1.0"
+defaultTargets = ["YaoOrbitals"]
+
+[[lean_lib]]
+name = "YaoOrbitals"

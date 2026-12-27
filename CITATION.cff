@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "若使用本專案，請引用以下資訊。"
+title: "從二項式的各級展開到高斯函數，再到週期表中電子的表示"
+type: software
+version: 0.1.0
+date-released: 2026-12-27
+license: MIT
+authors:
+  - name: buare

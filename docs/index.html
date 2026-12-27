@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六十四卦週期表</title>
+<meta name="claude:search" content="An interactive periodic table that writes each of the 118 elements as a stack of broken and solid lines, one per electron place in its last filled shell, so elements in a group share a figure. Other tabs place the 64 I Ching hexagrams on the elements. Click a cell for its code, ground state and relatives. Further sections test the model on ionization energies, spectra, transition metals and heavy elements. Text is in Traditional Chinese; also called an I Ching or Yijing periodic table.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15100f);--ink:light-dark(#1d1210,#f6ebe6);--mut:light-dark(#6a5752,#bda9a2);--top:light-dark(#b3261e,#6d1511);--line:light-dark(#d9cbc6,#46352f);
+--s:light-dark(#f2b705,#e0a900);--p:light-dark(#1d7fbf,#2f8fce);--d:light-dark(#d8432f,#e05540);--f:light-dark(#7a4fa3,#9468bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;line-height:1.15;margin:0}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2))}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff}header h1{font-size:clamp(32px,6vw,48px)}header p{margin:8px 0 18px;max-width:44em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:44px;padding:6px 16px;border:2px solid #fff;background:transparent;color:#fff;border-radius:4px;font-weight:700}
+.tabs button[aria-pressed=true]{background:#fff;color:#8f1a14}.tabs :is(#swap,#su,#ie){border-style:dashed;font-weight:500}.tabs button:focus-visible{outline-color:#fff}
+</style>
+<header class="band"><h1>六十四卦週期表</h1>
+<p>「一元素一卦」用最後填入殼層的爻卦表示全部 118 個元素。其餘排法是乾坤居氫氦、62 卦繞行兩圈的原始構想。</p>
+<div class="tabs"><button id="b-yao" data-v="yao">一元素一卦</button><button id="b-loop" data-v="loop">繞兩圈</button><button id="b-block" data-v="block">依軌域繞兩圈</button><button id="b-half" data-v="half">一圈＝第 6、7 週期</button><button id="swap">乾坤對調</button><button id="su">SU(3) 調三對</button><button id="ie">顯示游離能</button></div></header>
+<style>
+main.band{padding-top:18px}#say{margin:0 0 6px;max-width:52em}#say b{font-size:22px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 12px}[hidden]{display:none!important}.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.scroll{overflow-x:auto;padding:3px}
+#tb{display:grid;grid-template-columns:repeat(18,minmax(43px,1fr));gap:3px;min-width:828px}
+#tb button{--c:var(--line);display:grid;justify-items:center;align-content:start;gap:2px;height:92px;padding:3px 1px;border:2px solid var(--c);border-radius:3px;background:color-mix(in srgb,var(--c) 14%,var(--bg));line-height:1.1;font-size:13px}
+#tb .hit{background:var(--c);color:#fff}#tb .hit.s{color:#1d1210}
+.s{--c:var(--s)!important}.p{--c:var(--p)!important}.d{--c:var(--d)!important}.f{--c:var(--f)!important}
+#tb b{font-size:16px}#tb svg{width:24px;height:24px}#tb.yv button{height:112px;font-size:13px}#tb .yy{display:flex;gap:4px;align-items:flex-end;justify-content:center;height:50px}#tb .off{opacity:.45}#tb .new{border-style:dashed}
+#tb .on{outline:3px solid var(--ink);outline-offset:0;z-index:1}#tb .gap{grid-column:1/-1;height:6px}#tb .ln{font-size:13px;color:var(--mut);align-self:center;text-align:right;padding-right:6px}
+#card{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center;margin-top:16px;padding-top:16px;border-top:2px solid var(--ink);min-height:130px}#card svg{width:96px;height:96px}#card h2{font-size:26px}#card p{margin:4px 0 0}
+</style>
+<main class="band"><p id="say" aria-live="polite"></p>
+<div class="key" id="k1"><span class="s"><i></i>s：2 爻</span><span class="p"><i></i>p：6 爻</span><span class="d"><i></i>d：10 爻</span><span class="f"><i></i>f：14 爻</span><span>虛線＝排布例外，畫實際的卦</span></div>
+<div class="key" id="k2"><span class="s"><i></i>乾坤、中孚小過（s）</span><span class="p"><i></i>復夬姤剝組（p）</span><span class="d"><i></i>泰否組（d）</span><span class="f"><i></i>臨大壯遯觀組（f）</span><span>實色＝卦組與元素軌域相合；淡色＝不合；虛線＝尚未發現</span></div>
+<div class="scroll"><div id="tb"></div></div><div id="card"></div></main>
+<style>
+#why{background:light-dark(#f7e4de,#251815)}#why h2,#lim h2{font-size:28px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row u{display:block;text-decoration:none;background:var(--c);color:#fff;font-weight:700;padding:5px 10px;white-space:nowrap;min-width:max-content}.row u.s{color:#1d1210}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+#lim p{max-width:46em;margin:0 0 12px}
+td,th{padding:6px 12px;text-align:right;border-bottom:1px solid var(--line)}
+</style>
+<style>
+.yb{margin:0 0 22px}.yb h3{margin:0 0 6px}.yg{display:grid;gap:3px}.yg .hd{display:grid;justify-items:center;align-content:end;gap:3px;font-size:13px;padding-bottom:4px;color:var(--ink)}.yg .hd svg{width:22px}.yg .ro{font-size:14px;font-weight:700;align-self:center}
+.yg button{--c:var(--line);min-height:44px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 22%,var(--bg));border-radius:3px;padding:2px 0;line-height:1.15;font-size:13px}.yg button b{display:block;font-size:16px}.yg button.ex{border-style:dashed;background:transparent}.yg button.on{outline:3px solid var(--ink)}
+#yc{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;border-block:2px solid var(--ink);padding:14px 0;margin:6px 0 22px;min-height:150px}#yc h3{font-size:26px;margin:0}#yc p{margin:2px 0}#yc figure{margin:0;text-align:center;font-size:14px}#yc figure svg{display:block;margin:0 auto 4px;width:38px}
+.ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:28px}@media(max-width:560px){.ps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ytab" class="band"><h2>用爻卦重排：118 個元素只有 32 種卦</h2>
+<p style="max-width:52em">每個元素只看最後填入的那個殼層，寫成 (0＋1)ᴺ 的一條路徑，N＝2、6、10、14。同一欄的卦完全相同，所以「同族」就是「同卦」。每往下一列，只是換到更外層。</p>
+<div id="yc" aria-live="polite"></div>
+<div class="ps"><div class="yb s"><h3>s：N＝2</h3><div class="yg" id="y0"></div></div><div class="yb p"><h3>p：N＝6</h3><div class="yg" id="y1"></div></div></div>
+<div class="yb d"><h3>d：N＝10</h3><div class="scroll"><div class="yg" id="y2" style="min-width:520px"></div></div></div>
+<div class="yb f"><h3>f：N＝14</h3><div class="scroll"><div class="yg" id="y3" style="min-width:700px"></div></div></div>
+<p>虛線框的 22 個元素，實際排布和依序填入的不同，點開可看實際的卦（鐒、鐽、錀的排布尚未確定）。</p>
+<h3>只憑一個卦，能不能說出元素的基態？</h3>
+<p>由卦讀出總自旋與總軌道，就得到基態光譜符號。拿 1 至 102 號與<a style="color:inherit" href="https://ccwww.kek.jp/pdg/1998/elecstrpp.pdf">整理自 NIST 的基態表</a>比較：</p>
+<div class="scroll"><table class="tb"><thead><tr><th>元素</th><th>個數</th><th>推對</th></tr></thead><tbody><tr><td>依序填入的元素</td><td>83</td><td><b>83</b></td></tr><tr><td>排布例外的元素</td><td>19</td><td>1（銠）</td></tr><tr><td>合計</td><td>102</td><td><b>84</b></td></tr></tbody></table></div>
+<p style="margin-top:14px">例外的元素多半要同時寫出兩到三個殼層的卦。例如鉻是 3d⁵ 加 4s¹，兩卦都半滿，得到實測的 ⁷S。</p>
+<p><b>卦決定什麼：</b>族，以及正常排布元素的基態。同卦通常化學性質相近，但氦與鈹同卦（s²），性質卻完全不同，因為氦已經填滿整個第 1 層。<b>卦不決定什麼：</b>第幾列（主量子數 n），以及何時跳到下一個殼層。完整的元素表示式因此是「n ＋ 卦」，例如鐵是 3d 1111110000。</p></section>
+<section id="why" class="band"><h2>泰否二十卦，恰是過渡元素的兩排</h2>
+<div class="row"><span>乾、坤＋中孚、小過</span><u class="s" style="width:14.3%">4＝2×2（s）</u></div>
+<div class="row"><span>復 3＋夬 3＋姤 3＋剝 3</span><u class="p" style="width:42.9%">12＝2×6（p）</u></div>
+<div class="row"><span>泰 10＋否 10</span><u class="d" style="width:71.4%">20＝2×10（d）</u></div>
+<div class="row"><span>臨 7＋大壯 7＋遯 7＋觀 7</span><u class="f" style="width:100%">28＝2×14（f）</u></div>
+<p>各組卦數含消息卦本身。合計 64＝2×32，而 32 正是第 6、第 7 週期各自的長度。</p></section>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+section h2{font-size:28px;margin-bottom:12px}section h3{margin:26px 0 8px;font-size:19px}section p{max-width:46em;margin:0 0 12px}
+#ch,#cu{width:100%;display:block}#ch{height:380px}#ch text,#cu text{fill:var(--ink);font-size:13px}
+.lv{display:grid;grid-template-columns:5em 1fr;gap:6px 12px;align-items:center;margin:12px 0;max-width:640px}.lv i{display:block;height:20px;background:var(--d);min-width:3px;font-style:normal}
+#sl{width:100%;height:44px;accent-color:var(--top)}
+#gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:680px}#gr div{border:2px solid var(--c);padding:6px 8px;min-height:92px;font-size:14px;line-height:1.5}#gr b{display:block}#gr .mv{background:var(--c);color:#fff;padding:0 3px}
+</style>
+<section id="ion" class="band"><h2>消息卦能排出游離能，繞圈的卦位不能</h2>
+<div class="two"><svg id="ch" role="img" aria-label="第 2 至 6 週期 p 區元素游離能，依復臨泰大壯夬乾排列，圓點為實測，線為公式"></svg>
+<div><p><b>調動方法。</b>下卦三爻當自旋向上的三個 p 軌域，上卦三爻當自旋向下，陽爻表示有電子。p 區六族便依序是復、臨、泰、大壯、夬、乾。</p>
+<p><b>算法。</b>q 是陽爻數，每週期三個常數由實測擬合：</p><p><b>游離能＝a＋b(q−1)−c〔q＞3〕</b></p>
+<p>c 是陽爻開始進入上卦時的落差，也就是電子開始成對。它說明氮（泰）為何高於氧（大壯）。圓點是實測，線是公式。</p></div></div>
+<div class="scroll"><table style="border-collapse:collapse;min-width:560px"><thead><tr><th>週期</th><th>a</th><th>b</th><th>c</th><th>留一誤差（eV）</th><th>不含 c 的留一誤差</th></tr></thead><tbody id="pt"></tbody></table></div>
+<p style="margin-top:14px">第 2 至 5 週期加上 c 後，誤差都降低一半左右或更多。第 6 週期反而變差，因為這條式子沒有自旋軌道耦合；補上後的結果見後面一節。</p>
+<p><b>繞圈卦位的檢驗。</b>用六爻去估 3–103 號的游離能，留一誤差 2.92 eV，比直接猜平均值的 2.87 eV 還差；隨機洗牌 5000 次，p＝0.62。相差 62 號的同卦兩元素，游離能相關只有 0.06。</p>
+<p>點選主表任一格，卡片上的估算值用卦數熵差公式：4.47×G÷n＋18.95÷n<sup>0.6</sup>，常數來自先前對實測值的擬合，1–103 號均方根誤差 0.82 eV。它用的是週期與亞層的電子數，和這格放哪一卦無關。</p></section>
+<section id="su3" class="band" style="background:light-dark(#efe6f6,#1f1826)"><h2>立體易沿對角線看，就是 SU(3) 權重圖</h2>
+<div class="two"><div><svg id="cu" viewBox="0 0 520 440" role="img" aria-label="六十四卦的四乘四乘四立方體，轉成十九點六角形權重圖"></svg>
+<label for="sl">由立方體轉到權重圖</label><input type="range" id="sl" min="0" max="100" value="0"></div>
+<div><p><b>立體易。</b>初四、二五、三上各成一對，每對是一個四象（這是本頁採用的配對，不是初二、三四、五上）。三對作三軸，64 卦排成 4×4×4。</p>
+<p><b>軸就是軌域。</b>三軸是三個 p 軌域，四象是空、↑、↓、↑↓。SU(3) 把三軸互相混合。</p>
+<p><b>投影。</b>沿體對角線看，64 卦落在 19 個點，重數是 1、2、6、10，正是 SU(3)×SU(2) 的權重：</p>
+<p>64＝2(1,1)＋2(3,2)＋2(3,3)＋2(6,1)＋(1,4)＋(8,2)</p><p>括號內是 SU(3) 維度與自旋重數，3 與 6 在另一側取共軛表示。</p></div></div>
+<h3>只要調三對，消息卦組就對齊 SU(3)</h3>
+<p>SU(3) 不會改變上、下卦各自的陽爻數。原圖的泰、否兩組已經封閉；豫↔謙、小畜↔履對調後，復、夬、姤、剝四組也封閉；升↔萃對調後，臨、觀組各自湊齊一個三重態。豫、謙、升、萃正是原圖圈起或標色的卦。按上面的「SU(3) 調三對」可看主表的結果。</p>
+<div class="scroll"><div id="gr"></div></div>
+<p style="margin-top:12px">橫向是下卦陽爻數 0 至 3，縱向是上卦陽爻數 0 至 3。實底是調動的六卦。臨觀、大壯遯四組仍不封閉，因為上下各一陽（或各二陽）的九卦被分成 4＋5。</p>
+<h3>實驗證據：氮原子顯示 SU(3) 是近似</h3>
+<div class="lv"><span>⁴S</span><i style="width:0"></i><span>²D</span><i style="width:60%;color:#fff;padding-left:8px;font-size:14px;line-height:20px">2.384 eV</i><span>²P</span><i style="width:90%;color:#fff;padding-left:8px;font-size:14px;line-height:20px">3.576 eV</i></div>
+<p>氮是 p³，二十卦就是泰、否兩組。SU(3) 把它們分成單態（⁴S）與八重態（²D＋²P）。若 SU(3) 精確成立，²D 與 ²P 應同能量；<a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/nitrogentable5_a.htm" style="color:inherit">NIST 能階</a>顯示兩者差 1.19 eV。電子互斥把 SU(3) 破壞成空間旋轉 SO(3)。</p>
+<p><b>能證明什麼。</b>可以嚴格證明：64 卦的 p 殼層承載 SU(3) 表示（矩陣交換關係已逐項驗算，誤差為 0）。不能由此證明：週期表整體具有 SU(3)，或它與夸克的色 SU(3) 是同一個對稱。d、f 區需要 10 爻與 14 爻，見下一節。</p></section>
+<style>
+#dc{width:100%;height:430px;display:block}#dz text,#s7 text,#sc text,#pc text,#dc text{fill:var(--ink);font-size:13px}
+#tg{display:grid;grid-template-columns:repeat(10,minmax(66px,1fr));gap:4px;min-width:700px}#tg div{border:2px solid var(--d);display:grid;justify-items:center;gap:4px;padding:8px 2px;font-size:14px;line-height:1.2}#tg svg{width:30px}#tg b{font-size:16px}
+.tb{border-collapse:collapse;min-width:620px}.tb td:first-child,.tb th:first-child{text-align:left}
+</style>
+<section id="ten" class="band"><h2>十爻卦把 3d 游離能算到 0.07 eV</h2>
+<div class="two"><svg id="dc" role="img" aria-label="3d 與 4d 二價離子的第三游離能，依一至十陽爻排列，圓點為資料值，線為公式，第六陽爻處下降"></svg>
+<div><p><b>排法。</b>下五爻是自旋向上的五個 d 軌域，上五爻是自旋向下。陽爻由下往上填，等於把消息卦由六爻拉長到十爻。</p>
+<p><b>要用第三游離能。</b>過渡元素的第一游離能多半拿走 s 電子。二價離子才正好是 d<sup>q</sup>，第三游離能才是拿走一個陽爻。</p>
+<p><b>第三游離能＝a＋b(q−1)−c〔q＞5〕＋e·L(q)</b></p>
+<p>c 仍是陽爻進入上卦的落差。L(q) 在 q＝2、7 是＋1，在 q＝4、9 是−1，其餘是 0。它不另外猜，由陽爻位置的軌道角動量（Racah 理論）定出；4f 用同一理論，但數值不同。</p></div></div>
+<div class="scroll"><table class="tb"><thead><tr><th>留一誤差（eV）</th><th>直線</th><th>加上卦落差 c</th><th>再加 L(q)</th></tr></thead><tbody>
+<tr><td>3d 第三游離能（Sc–Zn）</td><td>1.46</td><td>0.44</td><td><b>0.07</b></td></tr>
+<tr><td>4d 第三游離能（Y–Cd）</td><td>0.94</td><td>0.27</td><td><b>0.10</b></td></tr>
+<tr><td>4f 第四游離能（Ce–Lu，十四爻）</td><td>1.67</td><td>0.80</td><td><b>0.54</b></td></tr>
+<tr><td>5d 第三游離能（Lu–Hg）</td><td>1.57</td><td>1.20</td><td>1.25</td></tr>
+<tr><td>3d 第一游離能</td><td>0.54</td><td>0.59</td><td>0.58</td></tr></tbody></table></div>
+<p style="margin-top:14px"><b>轉折必在上下卦交界。</b>把落差改放在第 2 到第 8 爻的任何其他位置，3d 的誤差都升到 1.58 eV 以上。4d 同樣只有第 5 爻後成立，4f 只有第 7 爻後成立。</p>
+<p><b>不成立的地方。</b>第一游離能加上卦落差沒有幫助。5d 的資料多半只有整數位的估計值，檢驗不出細節。4d、4f 也有部分數值是內插估計，不全是直接量測。</p>
+<h3>十爻卦裡藏著一個六爻卦</h3>
+<p>金屬離子被六個配位原子包圍時，五個 d 軌域分成三個（t₂g）和兩個（e_g）。三個軌域乘兩種自旋是六爻，兩個軌域乘兩種自旋是四爻，所以十爻＝一個六十四卦＋四爻。下面是高自旋的填法：</p>
+<div class="scroll"><div id="tg"></div></div>
+<p style="margin-top:12px">d³（如 Cr³⁺）的六爻是泰，e_g 全空，是八面體中特別穩定的組態。原表把泰否放在過渡元素，泰在這裡有了具體位置，但只限 d³ 至 d⁵。</p>
+<h3>SU(3) 往 d、f 區的延伸</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>殼層</th><th>爻數</th><th>軌域對稱</th><th>半滿時的分解（軌域維度×自旋重數）</th></tr></thead><tbody>
+<tr><td>p</td><td>6</td><td>SU(3)</td><td>1×4＋8×2＝20</td></tr><tr><td>d</td><td>10</td><td>SU(5)</td><td>1×6＋24×4＋75×2＝252</td></tr><tr><td>f</td><td>14</td><td>SU(7)</td><td>1×8＋48×6＋392×4＋784×2＝3432</td></tr></tbody></table></div>
+<p style="margin-top:12px">8、24、48 正是 SU(3)、SU(5)、SU(7) 的伴隨表示。所以每個殼層各有自己的 SU(2ℓ＋1)，SU(3) 只屬於 p 殼層，以及 d 殼層裡的 t₂g 三軌域。</p></section>
+<section id="pred" class="band" style="background:light-dark(#e3eff8,#13202b)"><h2>3d 的常數能推出 4d，只差頭尾兩個錨點</h2>
+<div class="two"><svg id="pc" role="img" aria-label="4d 第三游離能，圓點為資料值，實線為由 3d 推出的預測，虛線為頭尾直線" style="width:100%;height:340px;display:block"></svg>
+<div><p><b>縮放規則。</b>c 與 e 都來自電子互斥，軌域越大互斥越小：</p><p><b>縮放比 s＝√(a/13.6)÷n，和 3d 的同一量相比</b></p>
+<p>n 是主量子數。3d→4d 算出 s＝0.683；實際擬合的 c 比值是 0.642，e 是 0.601。</p>
+<p><b>預測方法。</b>只給頭（Y）尾（Cd）兩個值，中間八個元素全由 3d 推出，誤差 0.085 eV。直線內插是 1.02 eV，不縮放直接套 3d 常數是 0.55 eV。</p></div></div>
+<h3>同一規則用在別的殼層</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>中間元素的誤差（eV）</th><th>頭尾直線</th><th>不縮放</th><th>縮放規則</th></tr></thead><tbody>
+<tr><td>3d→4d</td><td>1.02</td><td>0.55</td><td><b>0.09</b></td></tr><tr><td>2p→3p</td><td>0.91</td><td>0.70</td><td><b>0.39</b></td></tr><tr><td>2p→4p</td><td>0.69</td><td>0.78</td><td><b>0.20</b></td></tr><tr><td>2p→5p</td><td>0.41</td><td>1.04</td><td><b>0.17</b></td></tr><tr><td>3d 的 3 價離子</td><td>1.92</td><td>0.38</td><td><b>0.21</b></td></tr><tr><td>3d 的 4 價離子</td><td>2.20</td><td>0.72</td><td><b>0.51</b></td></tr><tr><td>2p 的 1 價離子</td><td>1.99</td><td><b>0.82</b></td><td>0.92</td></tr><tr><td>2p 的 2 價離子</td><td>2.39</td><td><b>1.09</b></td><td>1.33</td></tr></tbody></table></div>
+<p style="margin-top:14px">換殼層時規則都勝出。2p 離子的電荷升高時則縮放過頭，不如不縮放。規則由理論定出，沒有為 4d 調整；但 4d 的實際常數在訂規則前已經算過，所以 4d 不算盲測。</p>
+<h3>四個常數各能推到哪裡</h3>
+<div class="scroll"><table class="tb"><tbody>
+<tr><td><b>c、e</b></td><td style="text-align:left">可以由縮放規則推出，換殼層時大致成立。</td></tr>
+<tr><td><b>a</b></td><td style="text-align:left">同殼層換電荷時可用原子序外推：√游離能對 Z 近似直線（莫斯利式）。由 2、3 價推 4 價差 2.2%，推 5 價差 4.9%。跨殼層推不出。</td></tr>
+<tr><td><b>b</b></td><td style="text-align:left">推不出。3d 與 4d 的 b 幾乎相同（比值 1.00），不跟著縮放。只給第一個元素時，4d 誤差高達 4.2 eV，所以必須有尾端錨點。</td></tr></tbody></table></div>
+<h3>5d 的預測，等待實測檢驗</h3>
+<div class="scroll"><table class="tb" id="p5"></table></div>
+<p style="margin-top:14px">資料庫裡 Ta 到 Au 多是約整數的估計值，Hf 到 Au 和預測的均方根差是 1.35 eV，目前無法判定誰對。這組預測沒有納入 5d 很強的自旋軌道耦合（下一節補上），也假設二價離子都是 5d<sup>q</sup>。錨點是 Lu²⁺ 的 5d 能階（不是 6s 基態）與 Hg。</p></section>
+<section id="so" class="band"><h2>加入自旋軌道耦合，第 6 週期的失準消失</h2>
+<div class="two"><svg id="sc" role="img" aria-label="鉈到氡第一游離能，圓點為資料值，虛線為原公式，實線為加入自旋軌道耦合後的計算，實線重現鉍的下凹" style="width:100%;height:360px;display:block"></svg>
+<div><p><b>做法。</b>在 64 卦全部狀態上同時算電子互斥與自旋軌道耦合，取最低能量，再求游離前後的差。</p>
+<p><b>耦合強度不擬合。</b>它只取自 NIST 光譜的能階分裂，游離能完全沒有參與。可調的仍是 a、b、c 三個。</p>
+<p><b>結果。</b>留一誤差由 0.74 降到 0.09 eV。鉍比鉛低的下凹自動出現，原公式畫不出來。</p></div></div>
+<div class="scroll"><table class="tb"><thead><tr><th>留一誤差（eV）</th><th>原公式</th><th>加自旋軌道</th><th>c 原公式</th><th>c 加自旋軌道</th></tr></thead><tbody>
+<tr><td>第 4 週期（Ga–Kr）</td><td>0.23</td><td>0.25</td><td>2.07</td><td>2.51</td></tr><tr><td>第 5 週期（In–Xe）</td><td>0.19</td><td><b>0.10</b></td><td>1.17</td><td>2.12</td></tr><tr><td>第 6 週期（Tl–Rn）</td><td>0.74</td><td><b>0.09</b></td><td>0.07</td><td>2.28</td></tr></tbody></table></div>
+<p style="margin-top:14px">越重的週期改善越大，第 4 週期沒有改善。第 6 週期的 c 原本近乎 0，加入耦合後回到正常大小：落差一直都在，只是被自旋軌道效應蓋住。</p>
+<h3>重元素的卦要改切成 2＋4</h3>
+<div class="scroll"><div id="jj"></div></div>
+<p style="margin-top:12px">輕元素依自旋切成下三上三，轉折在泰。耦合很強時，六爻改依總角動量切成二爻（6p<sub>1/2</sub>）加四爻（6p<sub>3/2</sub>），轉折移到臨。只用直線加一個落差檢驗第 6 週期：落差放在第 2 爻後誤差 0.20 eV，放在第 3 爻後 0.74 eV。所以鉛（臨）像小的滿殼層，鉍（泰）反而較低。</p>
+<p>這也表示 SU(3) 在重元素不再是好的近似：自旋與軌道綁在一起，三軸的立體易不適用。</p>
+<h3>要修正前一節的兩點</h3>
+<p><b>c 的縮放規則在 p 區低估了。</b>扣除自旋軌道效應後，第 4、5、6 週期的 c 是 2.51、2.12、2.28，縮放規則只給 1.96、1.54、1.32。前一節 5p 的好成績，有一部分是兩個誤差互相抵消。</p>
+<p><b>5d 的偏差沒有因此解決。</b>加入耦合後，預測最多移動 0.8 eV，和資料庫的均方根差由 1.35 變成 1.50 eV。資料多是估計值，仍無法判定誰對。</p>
+<div class="scroll"><table class="tb" id="p6"></table></div>
+<p style="margin-top:12px">砈的能階分裂沒有查到實測值，我由第 5 週期的趨勢推估為 23,150 cm⁻¹；後來查到的<a style="color:inherit" href="https://arxiv.org/abs/2505.22895">文獻計算值</a>是 22,547，相差 2.7%。這個值上下變動 20%，留一誤差在 0.09 到 0.23 eV 之間，結論不變。氡離子的分裂取自中性氡 7s 能階的間距。</p></section>
+<section id="sev" class="band" style="background:light-dark(#fdeccb,#2a2110)"><h2>第 7 週期：下凹預測對了，數值偏低</h2>
+<div class="two"><svg id="s7" role="img" aria-label="鉨到鿫第一游離能，圓點為文獻計算值，實線為卦模型外推，虛線為不含自旋軌道的外推" style="width:100%;height:390px;display:block"></svg>
+<div><p><b>先定規則。</b>a、b 由第 4、5、6 週期直線外推，c 取三期平均。自旋軌道強度取文獻的能階分裂，沒有使用第 7 週期的游離能。</p>
+<p><b>對的部分。</b>模型說鏌（泰）會比鈇（臨）低很多，文獻計算也是如此。不含自旋軌道時，會誤以為鏌是局部高點。</p>
+<p><b>錯的部分。</b>鏌到鿫都低了 1.4 至 1.8 eV，整體誤差 1.40 eV（不含自旋軌道是 2.02 eV）。</p></div></div>
+<div class="scroll"><table class="tb" id="t7"></table></div>
+<p style="margin-top:14px">這六個元素都沒有實測游離能，所以這是模型對模型的比較。文獻值取自 <a style="color:inherit" href="https://arxiv.org/abs/2202.01294">Nh</a>、<a style="color:inherit" href="https://arxiv.org/abs/1608.03048">Fl 與 Mc</a>、<a style="color:inherit" href="https://arxiv.org/abs/2505.22895">Lv 與 Ts</a>、<a style="color:inherit" href="https://arxiv.org/abs/2107.02164">Og</a>。各家的 Fl 值由 8.28 到 8.54 eV，Lv 由 6.63 到 7.39 eV。</p>
+<h3>二爻加四爻在第 7 週期最明顯</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>直線加一個落差的留一誤差（eV）</th><th>落差在第 2 爻後</th><th>落差在第 3 爻後</th></tr></thead><tbody>
+<tr><td>第 6 週期（實測值）</td><td><b>0.20</b></td><td>0.74</td></tr><tr><td>第 7 週期（文獻計算值）</td><td><b>0.17</b></td><td>2.32</td></tr></tbody></table></div>
+<p style="margin-top:12px">臨在這裡就是滿殼層：鈇的 7p<sub>1/2</sub> 兩爻填滿，鏌的第三爻要放進高得多的 7p<sub>3/2</sub>。</p>
+<h3>為什麼數值不準</h3>
+<p>模型假設 7p<sub>1/2</sub> 與 7p<sub>3/2</sub> 的軌域大小相同，只差一個自旋軌道能量。第 7 週期的 7p<sub>1/2</sub> 會因相對論效應收縮，最可能就是這個假設失效，但我沒有單獨驗證。同一外推規則由第 4、5 週期推第 6 週期時，誤差已有 0.48 eV，而且也是偏低。頭尾用文獻值錨定後，中間四個仍差 0.74 eV，所以不只是外推常數的問題。</p></section>
+<style>#lt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#lt button{min-height:44px;padding:6px 16px;border:2px solid var(--ink);background:transparent;border-radius:4px;font-weight:700}#lt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#ld text{fill:var(--ink);font-size:13px}</style>
+<section id="uni" class="band" style="background:light-dark(#dff0ea,#12241f)"><h2>逐層鎖住立體易，能譜與游離能接上了</h2>
+<div id="lt"><button id="lN" data-a="N">氮（第 2 週期）</button><button id="lP" data-a="P">磷（第 3 週期）</button><button id="lBi" data-a="Bi">鉍（第 6 週期）</button></div>
+<div class="two"><svg id="ld" role="img" aria-label="所選元素基態組態的能階，由 U(6) 經 SU(3)、SO(3) 到 J 逐層分裂，最右為實測" style="width:100%;height:380px;display:block"></svg>
+<div><p><b>頂端是 U(6)，不是 SU(3)。</b>六爻任意互換時有 36 種獨立活動，所有同陽爻數的卦同能量。每加入一種作用力，就鎖住一部分活動，能階隨之分開。</p>
+<p><b>輕元素</b>走 36→12→7→4：SU(3) 分自旋，SO(3) 分軌道，最後自旋軌道只留總角動量。</p>
+<p><b>重元素</b>走另一條：36→20→4，中間站是二爻加四爻的 U(2)×U(4)。它不在 SU(3) 之下，所以不能說重元素是 SU(3) 的退化。</p></div></div>
+<h3>每鎖一層，能譜剩多少誤差</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>鎖到哪一層</th><th>剩餘活動數</th><th>可調數</th><th>第 2、3 週期（12 個原子與離子）</th><th>第 6 週期（Pb、Bi、Po）</th></tr></thead><tbody>
+<tr><td>U(6)：只看陽爻數</td><td>36</td><td>0</td><td>100%</td><td>100%</td></tr><tr><td>SU(3)×SU(2)：加自旋</td><td>12</td><td>1</td><td>45%</td><td>60%</td></tr><tr><td>SO(3)×SU(2)：加軌道</td><td>7</td><td>1</td><td><b>4.5%</b></td><td>50%</td></tr><tr><td>總角動量：加自旋軌道</td><td>4</td><td>2</td><td>4.0%</td><td><b>1.1%</b></td></tr></tbody></table></div>
+<p style="margin-top:14px">活動數含電子總數那一個。SO(3) 那層沒有比 SU(3) 多用參數，誤差卻降到十分之一，所以這個退化是真的。第 2 週期剩下的誤差很有規律：軌道項一律只有理論值的 0.86 至 0.87 倍，這是電子關聯的已知修正。</p>
+<h3>由能譜直接算出游離能的落差</h3>
+<div class="scroll"><table class="tb"><thead><tr><th></th><th>c 由能譜算出</th><th>c 由游離能擬合</th><th>留一誤差：c 取自能譜（2 個可調）</th><th>留一誤差：c 用擬合（3 個可調）</th></tr></thead><tbody>
+<tr><td>第 2 週期</td><td>4.18</td><td>4.47</td><td><b>0.65</b></td><td>0.85</td></tr><tr><td>第 3 週期</td><td>2.67</td><td>2.60</td><td><b>0.34</b></td><td>0.45</td></tr></tbody></table></div>
+<p style="margin-top:14px">單位都是 eV。少一個可調數，誤差反而更小。兩種不同的實驗量由同一個互斥強度決定，這是整套架構目前最強的證據。</p>
+<h3>低維與高維：同一規則的軸數</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>殼層</th><th>立體易軸數</th><th>爻數</th><th>狀態數</th><th>頂端群</th></tr></thead><tbody>
+<tr><td>s</td><td>1</td><td>2</td><td>4（四象）</td><td>U(2)</td></tr><tr><td>p</td><td>3</td><td>6</td><td>64（六十四卦）</td><td>U(6)</td></tr><tr><td>d</td><td>5</td><td>10</td><td>1,024</td><td>U(10)</td></tr><tr><td>f</td><td>7</td><td>14</td><td>16,384</td><td>U(14)</td></tr></tbody></table></div>
+<p style="margin-top:14px">每軸一個四象。七個週期的軸數是 1、4、4、9、9、16、16，合計 59 軸、118 爻，正好 118 個元素。這是量子數的計數結果，不是新的預測。</p>
+<h3>離統一論還差什麼</h3>
+<p><b>已經統一的：</b>狀態數、能階的分裂方式、半滿落差，以及它們在 s、p、d、f 的同一種寫法。d、f 只檢驗過游離能，能譜還沒有檢驗。</p>
+<p><b>沒有統一的：</b>a、b、互斥強度與自旋軌道強度的大小。它們取決於電子離原子核多遠，立體易只有方向與自旋，沒有「距離」這一軸。</p>
+<p><b>要外加的：</b>為何 4s 先於 3d，為何 8、18、32 各出現兩次（下一節補上距離軸後，前一項可以算出來）。文獻用 <a style="color:inherit" href="https://arxiv.org/abs/quant-ph/0408104">SO(4,2)×SU(2)</a> 整理整張週期表，得到的也以定性結果為主。</p>
+<p>所以較準確的名稱是「統一的分類與能譜規則」，不是由卦推出一切的統一論。其中的物理是 Racah 以來的原子譜學，立體易提供的是一致的座標。</p></section>
+<section id="dist" class="band"><h2>補上距離軸：a、b 算得出來，但不是靠單一規則</h2>
+<div class="two"><svg id="dz" role="img" aria-label="氫到氙的第一游離能，圓點為實測，實線為多重縮放計算，虛線為單一縮放計算" style="width:100%;height:380px;display:block"></svg>
+<div><p><b>規則。</b>SO(4,2) 中管距離的是「縮放」：徑向波整體放大或縮小。縮放多少由總能量最低決定，只輸入原子序與電子排布，沒有任何實驗數據。</p>
+<p><b>單一縮放（虛線）失敗。</b>每個殼層只准一個縮放時，1–18 號誤差 4.57 eV，氧、鈉、鎂都差很遠。</p>
+<p><b>多重縮放（實線）成功。</b>允許每個殼層疊加多個縮放後，1–18 號誤差 1.01 eV；全部 34 個 s、p 區元素是 0.91 eV。</p></div></div>
+<h3>零擬合算出的 a、b、c</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>殼層</th><th>a 實測</th><th>a 算出</th><th>b 實測</th><th>b 算出</th><th>c 實測</th><th>c 算出</th></tr></thead><tbody><tr><td>2p</td><td>7.82</td><td><b>7.40</b></td><td>3.55</td><td><b>3.50</b></td><td>4.47</td><td><b>5.56</b></td></tr><tr><td>3p</td><td>5.73</td><td><b>5.16</b></td><td>2.48</td><td><b>2.57</b></td><td>2.60</td><td><b>3.58</b></td></tr><tr><td>4p</td><td>5.89</td><td><b>5.25</b></td><td>2.01</td><td><b>2.23</b></td><td>2.07</td><td><b>3.35</b></td></tr><tr><td>5p</td><td>5.76</td><td><b>5.04</b></td><td>1.49</td><td><b>1.89</b></td><td>1.17</td><td><b>2.94</b></td></tr><tr><td>3d</td><td>24.74</td><td><b>23.83</b></td><td>2.25</td><td><b>2.25</b></td><td>5.30</td><td><b>6.68</b></td></tr><tr><td>4d</td><td>20.57</td><td><b>19.75</b></td><td>2.25</td><td><b>2.42</b></td><td>3.40</td><td><b>5.01</b></td></tr></tbody></table></div>
+<p style="margin-top:14px">單位 eV；「實測」指用實測游離能擬合出的常數。p 區用第一游離能，d 區用第三游離能。</p>
+<p><b>b 幾乎正確，</b>2p、3p、3d 都在 4% 以內，5p 差得較多。<b>a 偏低</b> 0.4 至 0.9 eV。<b>c 偏大</b>約 25% 或更多，主因是沒算電子之間的即時閃避（電子關聯），重元素還缺自旋軌道耦合。3d 第三游離能的整體誤差因此仍有 1.73 eV。</p>
+<h3>4s 先於 3d，不必再外加</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>元素</th><th>最低能量</th><th>放進 d 要多花</th><th>放進 p 或 f 要多花</th></tr></thead><tbody>
+<tr><td>K（19）</td><td>4s</td><td>3d：2.42 eV</td><td>4p：1.41 eV</td></tr><tr><td>Rb（37）</td><td>5s</td><td>4d：2.11 eV</td><td>4f：2.89 eV</td></tr><tr><td>Cs（55）</td><td>6s</td><td>5d：1.53 eV</td><td>4f：2.50 eV</td></tr><tr><td>Fr（87）</td><td>7s</td><td>6d：1.29 eV</td><td>5f：2.35 eV</td></tr></tbody></table></div>
+<p style="margin-top:14px">第 4 至 7 週期都算出由 s 開始，這正是 8、18、32 得以重複出現的起點。純氫原子的規則會把 3d 排在 4s 前面。這裡只比較了表列的選項，沒有逐一驗證 118 個元素的排布。</p>
+<h3>結論：統一的來源是什麼</h3>
+<p>多重縮放的計算，就是原子物理的 Hartree–Fock 方法換一種說法。讓 a、b 成立的是三件事：庫侖力、能量最低、同一狀態不容兩個電子。SO(4,2) 只提供了展開用的座標，沒有單獨決定數值。</p>
+<p>所以整套架構是：<b>量子力學給出規則，立體易標記方向與自旋，縮放軸標記距離。</b>三者合起來能從原子序算出週期表的主要樣貌，但卦本身不是原因。</p></section>
+<style>
+#nsl{width:100%;height:44px;accent-color:var(--top)}#ny{display:grid;gap:5px;width:150px}#ny button{height:44px;border:0;background:transparent;display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center;padding:0;font-size:13px;text-align:left}#ny i{height:16px;background:linear-gradient(var(--ink),var(--ink)) 0/40% no-repeat,linear-gradient(var(--ink),var(--ink)) 100%/40% no-repeat}#ny .y i{background:var(--d)}#ny .cut{margin-top:12px}
+#nb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}#nb h3{margin-top:0;font-size:24px}@media(max-width:480px){#nb{grid-template-columns:minmax(0,1fr)}}#ng text{fill:var(--ink);font-size:13px}
+</style>
+<section id="nyao" class="band" style="background:light-dark(#fbe3e6,#2a171b)"><h2>(x＋y)ⁿ 沿路展開：每一條路就是一卦</h2>
+<p>x 是空位（0，陰爻），y 是電子（1，陽爻）。沿路展開時不合併同類項，n 個括號就給出 2ⁿ 條 0/1 路徑，也就是全部的 n 爻卦。</p>
+<label for="nsl">爻數 n：<b id="nn">6</b></label><input id="nsl" type="range" min="1" max="14" value="6">
+<div class="two"><svg id="ng" role="img" aria-label="所選爻數下，各陽爻數的卦數長條與高斯曲線" style="width:100%;height:330px;display:block"></svg>
+<div id="nb"><div id="ny"></div><div id="nr" aria-live="polite"></div></div></div>
+<h3>哪些 n 是完整的軌域</h3>
+<div class="scroll"><table class="tb"><thead><tr><th>n</th><th style="text-align:left">對應</th><th>卦數</th><th>高斯峰值誤差</th></tr></thead><tbody id="nt"></tbody></table></div>
+<p style="margin-top:14px">只有 n＝2、6、10、14 是 s、p、d、f 的單一完整殼層。奇數 n 是只有一種自旋的半個殼層，所以三爻的八卦是半個 p 殼層。</p>
+<h3>s、p、d、f 用同一條公式</h3>
+<p><b>能量 ＝ 同卦內陽爻對的總和 ＋ Σ w(下卦)×w(上卦)</b>，每一階互斥各算一次再相加。軌域越高，階數越多。</p>
+<div class="scroll"><table class="tb"><thead><tr><th>軌域</th><th>每卦爻數</th><th>總卦數</th><th>互斥階數</th><th style="text-align:left">每爻的權重 w</th><th>半滿的卦</th></tr></thead><tbody>
+<tr><td>s</td><td>1</td><td>4</td><td>0</td><td style="text-align:left">無，沒有方向之分</td><td>H 型（s¹）</td></tr>
+<tr><td>p</td><td>3</td><td>64</td><td>1</td><td style="text-align:left">1、−2、1</td><td>N 型（p³）</td></tr>
+<tr><td>d</td><td>5</td><td>1,024</td><td>2</td><td style="text-align:left">−2、1、2、1、−2<br>1、−4、6、−4、1</td><td>Mn 型（d⁵）</td></tr>
+<tr><td>f</td><td>7</td><td>16,384</td><td>3</td><td style="text-align:left">−5、0、3、4、3、0、−5<br>3、−7、1、6、1、−7、3<br>1、−6、15、−20、15、−6、1</td><td>Eu、Gd 型（f⁷）</td></tr></tbody></table></div>
+<p style="margin-top:14px">四種軌域的全部卦都驗算相符。每種軌域最後一列權重，都是正負交錯的二項式係數。把上面的 n 拉到 2、6、10、14 可以分別操作。</p>
+<h3>高斯近似用在哪裡，不能用在哪裡</h3>
+<p>高斯曲線適合描述「陽爻數 k 的卦有幾個」，n 越大整體越準。但基態在分布的<b>尾端</b>：例如 d⁵ 的 252 卦中，自旋全部向上的只有 1 卦，而它就屬於能量最低的能階。算譜項與能量要用精確的展開式，不能用高斯。</p>
+<h3>把 y 加上標記，就能讀出軌域符號</h3>
+<p>把每個括號改成 1＋y·t<sup>m</sup>·s<sup>σ</sup>，m 是該爻的軌道角動量，σ 是自旋。乘開後看 t、s 的次方，就得到譜項：</p>
+<div class="scroll"><table class="tb"><thead><tr><th>組態</th><th>卦數</th><th style="text-align:left">由展開式讀出的譜項</th></tr></thead><tbody><tr><td>p²</td><td>15</td><td style="text-align:left">³P、¹D、¹S</td></tr><tr><td>p³</td><td>20</td><td style="text-align:left">⁴S、²D、²P</td></tr><tr><td>d²</td><td>45</td><td style="text-align:left">³F、³P、¹G、¹D、¹S</td></tr><tr><td>d³</td><td>120</td><td style="text-align:left">⁴F、⁴P、²H、²G、²F、²D（兩個）、²P</td></tr></tbody></table></div>
+<h3>十爻卦的能量公式</h3>
+<p>六爻的短公式可以推廣到十爻。每卦五爻有兩組權重：u＝(−2, 1, 2, 1, −2)，v＝(1, −4, 6, −4, 1)。</p>
+<p><b>跨卦：B·u(下)u(上)＋C·[7/5·下陽數·上陽數＋u(下)u(上)/7＋v(下)v(上)/35]</b></p>
+<p><b>同卦內每對陽爻（乘 B）：</b>一二 −8、一三 −8、一四 −2、一五 ＋4、二三 ＋1、二四 −5、二五 −2、三四 ＋1、三五 −8、四五 −8。</p>
+<p>這是單一卦的能量；要得到能階，再用對角和規則相減，重複出現的譜項則只能得到總和。另有每對電子共同的 A，不影響能階差。1,024 個十爻卦全部驗算相符，由下往上填也正確給出 d⁰ 至 d¹⁰ 的基態能量。B、C 的大小仍要由實驗或徑向方程決定。</p></section>
+<section id="lim" class="band"><h2>哪些是數字相合，哪些不是化學</h2>
+<p><b>相合的來源是計數。</b>六爻依陽爻數分成 1、6、15、20、15、6、1；軌域容量是 2、6、10、14。20 與 6＋6 自然是 10 與 6 的兩倍；15＋15＝30 要先抽出中孚、小過才得 28。原圖已把這兩卦標為「過渡」，但抽出它們仍是一種選擇。</p>
+<p><b>整張表對不齊。</b>元素每週期長 2、8、8、18、18、32、32，62 卦一圈是固定長度，所以同一卦的兩個位置（相差 62 號）多半落在不同軌域。</p>
+<p><b>128 不是已證實的上限。</b>已確認的元素到 118 號。119 號以後是預測，121 號起的排位也未定，此處只依序列出。物理上並無公認的最大原子序。</p>
+<p><b>排列順序。</b>依圖由右至左：復、臨、泰、大壯、夬、姤、遯、否、觀、剝；每組由消息卦起，再由上而下。圖中註明縱序未定，所以組內次序可以更換，各組卦數不受影響。</p></section>
+<script>{
+const EL='H氫 He氦 Li鋰 Be鈹 B硼 C碳 N氮 O氧 F氟 Ne氖 Na鈉 Mg鎂 Al鋁 Si矽 P磷 S硫 Cl氯 Ar氬 K鉀 Ca鈣 Sc鈧 Ti鈦 V釩 Cr鉻 Mn錳 Fe鐵 Co鈷 Ni鎳 Cu銅 Zn鋅 Ga鎵 Ge鍺 As砷 Se硒 Br溴 Kr氪 Rb銣 Sr鍶 Y釔 Zr鋯 Nb鈮 Mo鉬 Tc鎝 Ru釕 Rh銠 Pd鈀 Ag銀 Cd鎘 In銦 Sn錫 Sb銻 Te碲 I碘 Xe氙 Cs銫 Ba鋇 La鑭 Ce鈰 Pr鐠 Nd釹 Pm鉕 Sm釤 Eu銪 Gd釓 Tb鋱 Dy鏑 Ho鈥 Er鉺 Tm銩 Yb鐿 Lu鎦 Hf鉿 Ta鉭 W鎢 Re錸 Os鋨 Ir銥 Pt鉑 Au金 Hg汞 Tl鉈 Pb鉛 Bi鉍 Po釙 At砈 Rn氡 Fr鍅 Ra鐳 Ac錒 Th釷 Pa鏷 U鈾 Np錼 Pu鈽 Am鋂 Cm鋦 Bk鉳 Cf鉲 Es鑀 Fm鐨 Md鍆 No鍩 Lr鐒 Rf鑪 Db𨧀 Sg𨭎 Bh𨨏 Hs𨭆 Mt䥑 Ds鐽 Rg錀 Cn鎶 Nh鉨 Fl鈇 Mc鏌 Lv鉝 Ts鿬 Og鿫 Uue Ubn Ubu Ubb Ubt Ubq Ubp Ubh Ubs Ubo'.split(' ').map(x=>{const m=x.match(/^([A-Za-z]+)(.*)$/);return[m[1],m[2]]});
+const KW='乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 無妄 大畜 頤 大過 坎 離 咸 恒 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟'.split(' ');
+const B='111111 000000 100010 010001 111010 010111 010000 000010 111011 110111 111000 000111 101111 111101 001000 000100 100110 011001 110000 000011 100101 101001 000001 100000 100111 111001 100001 011110 010010 101101 001110 011100 001111 111100 000101 101000 101011 110101 001010 010100 110001 100011 111110 011111 000110 011000 010110 011010 101110 011101 100100 001001 001011 110100 101100 001101 011011 110110 010011 110010 110011 001100 101010 010101'.split(' ');
+const G={復:'復 師 豫',臨:'臨 屯 坎 震 萃 明夷 解',泰:'泰 節 既濟 蠱 賁 恒 損 井 歸妹 豐',大壯:'大壯 需 大畜 大過 革 兌 睽',夬:'夬 履 大有',姤:'姤 小畜 同人',遯:'遯 訟 無妄 離 鼎 巽 家人 中孚',否:'否 渙 未濟 隨 噬嗑 咸 益 困 漸 旅',觀:'觀 蒙 頤 艮 升 晉 蹇 小過',剝:'剝 比 謙'};
+for(const k in G)G[k]=G[k].split(' ');
+const ring=Object.values(G).flat(),fam={乾:'乾',坤:'坤'},ty={乾:'s',坤:'s'};
+for(const k in G)for(const h of G[k]){fam[h]=k;ty[h]='泰否'.includes(k)?'d':'復夬姤剝'.includes(k)?'p':'f'}
+ty.中孚=ty.小過='s';
+const Q=['中孚','小過'],F=(...a)=>a.flatMap(k=>G[k]).filter(h=>!Q.includes(h));
+const top=[0,2,10,18,36,54,86,118,999];
+const info=z=>{const p=top.findIndex(t=>z<=t),q=z-top[p-1],r=top[p]-z;
+ if(p==8)return z<121?{p,b:'s',c:q,r:8}:{p,b:'?',c:z-117,r:12};
+ const b=q<=2&&(p>1||1)?'s':r<6?'p':r<16?'d':'f';
+ return b=='f'?{p,b,c:q+1,r:p+4}:{p,b,c:z==2?18:b=='s'?q:18-r,r:p}};
+const DT={"IE":{"1":13.598,"2":24.587,"3":5.392,"4":9.323,"5":8.298,"6":11.26,"7":14.534,"8":13.618,"9":17.423,"10":21.565,"11":5.139,"12":7.646,"13":5.986,"14":8.152,"15":10.487,"16":10.36,"17":12.968,"18":15.76,"19":4.341,"20":6.113,"21":6.561,"22":6.828,"23":6.746,"24":6.767,"25":7.434,"26":7.902,"27":7.881,"28":7.64,"29":7.726,"30":9.394,"31":5.999,"32":7.899,"33":9.789,"34":9.752,"35":11.814,"36":14.0,"37":4.177,"38":5.695,"39":6.217,"40":6.634,"41":6.759,"42":7.092,"43":7.119,"44":7.361,"45":7.459,"46":8.337,"47":7.576,"48":8.994,"49":5.786,"50":7.344,"51":8.608,"52":9.01,"53":10.451,"54":12.13,"55":3.894,"56":5.212,"57":5.577,"58":5.539,"59":5.47,"60":5.525,"61":5.582,"62":5.644,"63":5.67,"64":6.15,"65":5.864,"66":5.939,"67":6.021,"68":6.108,"69":6.184,"70":6.254,"71":5.426,"72":6.825,"73":7.55,"74":7.864,"75":7.834,"76":8.438,"77":8.967,"78":8.959,"79":9.226,"80":10.438,"81":6.108,"82":7.417,"83":7.286,"84":8.418,"85":9.318,"86":10.748,"87":4.073,"88":5.278,"89":5.38,"90":6.307,"91":5.89,"92":6.194,"93":6.266,"94":6.026,"95":5.974,"96":5.992,"97":6.198,"98":6.282,"99":6.368,"100":6.5,"101":6.58,"102":6.626,"103":4.96},"E":{"1":12.75,"2":25.15,"3":6.31,"4":11.25,"5":6.95,"6":9.96,"7":12.36,"8":14.69,"9":17.35,"10":21.15,"11":5.67,"12":8.97,"13":6.1,"14":8.1,"15":9.71,"16":11.26,"17":13.03,"18":15.57,"19":4.24,"20":6.63,"21":7.15,"22":7.55,"23":7.87,"24":6.61,"25":8.42,"26":8.67,"27":8.91,"28":9.14,"29":7.83,"30":9.63,"31":7.11,"32":8.38,"33":9.4,"34":10.44,"35":11.66,"36":13.48,"37":4.01,"38":5.92,"39":6.34,"40":6.65,"41":5.67,"42":5.9,"43":7.35,"44":6.31,"45":6.5,"46":8.91,"47":6.88,"48":8.32,"49":6.3,"50":7.32,"51":8.14,"52":8.97,"53":9.95,"54":11.4,"55":3.37,"56":4.94,"57":5.27,"58":5.51,"59":5.7,"60":5.86,"61":6.01,"62":6.13,"63":6.25,"64":6.36,"65":6.47,"66":6.57,"67":6.66,"68":6.76,"69":6.85,"70":6.94,"71":7.03,"72":7.12,"73":7.21,"74":7.3,"75":7.4,"76":7.5,"77":7.6,"78":6.68,"79":6.8,"80":7.96,"81":6.25,"82":7.07,"83":7.73,"84":8.4,"85":9.19,"86":10.38,"87":3.24,"88":4.59,"89":4.87,"90":5.07,"91":5.24,"92":5.38,"93":5.5,"94":5.61,"95":5.71,"96":5.81,"97":5.9,"98":5.98,"99":6.06,"100":6.14,"101":6.22,"102":6.3,"103":4.79,"104":6.45,"105":6.53,"106":6.61,"107":6.7,"108":6.78,"109":6.87,"110":6.08,"111":6.18,"112":7.18,"113":5.71,"114":6.41,"115":6.98,"116":7.55,"117":8.23,"118":9.25},"rows":{"2":{"ie":[8.298019,11.260288,14.53413,13.618055,17.42282,21.564541],"fit":[7.818,11.364,14.91,13.989,17.535,21.081],"c":[7.818,3.546,-4.466]},"3":{"ie":[5.985769,8.15168,10.486686,10.36001,12.967633,15.7596119],"fit":[5.733,8.208,10.683,10.554,13.029,15.504],"c":[5.733,2.475,-2.604]},"4":{"ie":[5.999302,7.899435,9.78855,9.752368,11.81381,13.9996055],"fit":[5.887,7.896,9.905,9.846,11.855,13.864],"c":[5.887,2.009,-2.068]},"5":{"ie":[5.7863558,7.343918,8.608389,9.009808,10.451236,12.1298437],"fit":[5.761,7.246,8.732,9.045,10.53,12.016],"c":[5.761,1.486,-1.172]},"6":{"ie":[6.1082873,7.4166799,7.285516,8.41807,9.31751,10.7485],"fit":[6.06,6.937,7.814,8.618,9.495,10.372],"c":[6.06,0.877,-0.073]}}};
+const TF={"3d IE3":{"sym":["Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn"],"t":[24.76,27.49,29.31,30.96,33.67,30.65,33.5,35.19,36.84,39.72],"f":[24.74,27.54,29.24,30.94,33.73,30.68,33.48,35.18,36.88,39.68]},"4d IE3":{"sym":["Y","Zr","Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd"],"t":[20.52,23.17,25.04,27.13,29.55,28.47,31.06,32.93,34.8,37.47],"f":[20.58,23.16,25.08,27.01,29.59,28.44,31.02,32.95,34.87,37.45]},"4f IE4":{"sym":["Ce","Pr","Nd","Pm","Sm","Eu","Gd","Tb","Dy","Ho","Er","Tm","Yb","Lu"],"t":[36.91,38.98,40.6,41.17,41.64,42.94,44.44,39.33,41.23,42.52,42.42,42.41,43.61,45.25],"f":[37.59,39.37,40.72,40.95,41.19,42.53,44.32,39.03,40.82,42.16,42.4,42.63,43.98,45.76]}};
+const SX={豫:'謙',謙:'豫',升:'萃',萃:'升',履:'小畜',小畜:'履'};
+let sw=false,su=false,ie=false;
+const pair=()=>sw?['坤','乾']:['乾','坤'];
+const YH=[13,28,42,48],mk={
+ yao(){return {}},
+ loop(){const m={},a=pair();m[1]=a[0];m[2]=a[1];for(let i=0;i<124;i++)m[i+3]=ring[i%62];m[127]=a[0];m[128]=a[1];return m},
+ block(){const m={},a=pair(),put=(z,l)=>l.forEach((h,i)=>m[z+i]=h);put(1,a);put(127,a);put(3,Q);put(11,Q);
+  put(5,F('復','夬'));put(13,F('姤','剝'));put(31,F('復','夬'));put(49,F('姤','剝'));
+  put(21,G.泰);put(39,G.否);put(71,G.泰);put(103,G.否);put(57,F('臨','大壯'));put(89,F('遯','觀'));
+  const rest=F('臨','大壯','遯','觀');for(let z=3;z<127;z++)if(!m[z])m[z]=rest.shift();return m},
+ half(){const m={},put=(z,l)=>l.forEach((h,i)=>m[z+i]=h);put(55,pair());put(57,F('臨','大壯'));put(71,G.泰);put(81,F('復','夬'));
+  put(87,Q);put(89,F('遯','觀'));put(103,G.否);put(113,F('姤','剝'));return m}};
+const hex=h=>'<svg viewBox="0 0 24 23" fill="currentColor" aria-hidden="true">'+[...B[KW.indexOf(h)]].map((x,i)=>{const y=20-i*4;return x=='1'?`<rect x="1" y="${y}" width="22" height="2.6"/>`:`<rect x="1" y="${y}" width="9" height="2.6"/><rect x="14" y="${y}" width="9" height="2.6"/>`}).join('')+'</svg>';
+const $=i=>document.getElementById(i);let v='yao',sel=26,m;
+const ok=z=>m[z]&&ty[m[z]]==info(z).b;
+const bn={s:'s 區',p:'p 區',d:'d 區（過渡元素）',f:'f 區（內過渡元素）','?':'第 8 週期，區位未定'};
+function card(){const h=m[sel],i=info(sel),e=EL[sel-1],o=Object.keys(m).map(Number).filter(z=>z!=sel&&h&&m[z]==h);
+ document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',+b.dataset.z==sel||o.includes(+b.dataset.z)));
+ $('card').innerHTML=(h?hex(h):v=='yao'&&sel<119?ysv(YT[sel-1][3],YT[sel-1][4]).replace('style="','style="width:auto;height:96px;'):'<span></span>')+`<div><h2>${sel} ${e[0]} ${e[1]}${h?'　'+h+'卦':''}</h2><p>第 ${i.p} 週期，${bn[i.b]}${sel>118?'；尚未發現，暫用系統名':''}</p>`+(h?`<p>${'乾坤'.includes(h)?'純卦':fam[su&&SX[h]||h]+'組'}，第 ${KW.indexOf(h)+1} 卦，${B[KW.indexOf(h)].split('1').length-1} 陽爻；${i.b=='?'?'不計對位':ok(sel)?'卦組與軌域相合':'卦組與軌域不合'}</p>`+`<p>第一游離能：${DT.IE[sel]?'實測 '+DT.IE[sel].toFixed(2)+' eV，':'尚無實測，'}熵差公式估算 ${DT.E[sel]?DT.E[sel].toFixed(2)+' eV':'未計'}</p>`+(TF[({4:'3d',5:'4d'})[i.p]+' IE3']&&i.b=='d'?(k=>`<p>十爻：${i.c-2} 陽爻；第三游離能 ${TF[k].t[i.c-3].toFixed(2)} eV，公式 ${TF[k].f[i.c-3].toFixed(2)} eV</p>`)(({4:'3d',5:'4d'})[i.p]+' IE3'):'')+(o.length?`<p>同卦另一位置：${o.map(z=>z+' '+EL[z-1].join(' ')).join('、')}</p>`:''):(v=='yao'?(sel<119?`<p>最後填入的卦：${YT[sel-1][2]}${'spdf'[YT[sel-1][3]]} ${yv2(YT[sel-1][3],YT[sel-1][4]).map(Number).join('')}；${YT[sel-1][6]?'實際排布不同，見下一節':'推出的基態 '+yt(YT[sel-1][7])}</p><p>同卦元素：${YT.filter(x=>x[3]==YT[sel-1][3]&&x[4]==YT[sel-1][4]).map(x=>x[1]).join('、')}</p>`:''):'<p>此排法只填第 6、7 週期。</p>'))+'</div>'}
+const cellY=z=>{const e=YT[z-1];if(!e)return'';const su=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');let a=[[e[2],e[3],e[4]]];if(e[6]){a=e[5].filter(x=>!(x[1]==0&&x[2]==2)&&!(x[1]==3&&x[2]==14)).sort((p,q)=>q[1]-p[1])}
+ return `<span class="yy">${a.map(([n,l,k])=>ysv(l,k).replace('style="','style="height:'+YH[l]+'px;width:auto;')).join('')}</span><span>${a.map(([n,l,k])=>n+'spdf'[l]+su(k)).join('')}</span>`};
+function draw(){const Y=v=='yao';$('tb').classList.toggle('yv',Y);$('k1').hidden=!Y;$('k2').hidden=Y;['swap','su','ie'].forEach(i=>$(i).hidden=Y);m=mk[v]();if(su)for(const z in m)m[z]=SX[m[z]]||m[z];let t='';
+ for(let z=1;z<=128;z++){const i=info(z),h=m[z];t+=`<button data-z="${z}" style="grid-column:${i.c};grid-row:${i.r}" class="${v=='yao'?(z<119?'spdf'[YT[z-1][3]]+(YT[z-1][6]?' new':''):'off new'):h?ty[h]:'off'} ${ok(z)?'hit':''} ${z>118?'new':''}" aria-label="${z} ${EL[z-1].join('')} ${h||''}"><span>${z}</span><b>${EL[z-1][0]}</b>${v=='yao'?cellY(z):h?hex(h)+`<span>${ie?(DT.IE[z]?DT.IE[z].toFixed(2):'–'):h}</span>`:''}</button>`}
+ t+='<div class="gap" style="grid-row:9"></div>'+[[10,'鑭系'],[11,'錒系'],[12,'121 起']].map(([r,s])=>`<span class="ln" style="grid-row:${r};grid-column:1/4">${s}</span>`).join('');
+ $('tb').innerHTML=t;
+ let n=0,d=0;for(let z=3;z<127;z++)if(ok(z)){n++;if(info(z).b=='d')d++}
+ $('say').innerHTML={yao:'<b>118 個元素，32 種卦</b>。同一直行、同一區的元素共用一卦，只差主量子數。虛線框的元素排布例外，格內畫的是實際的卦。',loop:`<b>${n}／124 格相合</b>，過渡元素 40 格中有 ${d} 格是泰否組。照圖上順序直接繞：第一圈 3–64 號，第二圈 65–126 號，同一卦相差 62 號。`,
+  block:`<b>${n}／124 格相合</b>，過渡元素 ${d}／40 全由泰否組填滿。每卦仍各用兩次，但先放進同性質的區；多出的 28 個 f 組卦借填剩下的空位。`,
+  half:`<b>64／64 格相合</b>。乾坤若改居銫鋇，右半圖填滿第 6 週期，左半圖填滿第 7 週期，過渡元素兩排各為泰十卦、否十卦。`}[v];
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));$('swap').setAttribute('aria-pressed',sw);$('su').setAttribute('aria-pressed',su);$('ie').setAttribute('aria-pressed',ie);card()}
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.z;card()}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;if(v=='half'&&!mk.half()[sel])sel=74;history.replaceState(null,'','#'+v);draw()});
+$('swap').onclick=()=>{sw=!sw;draw()};
+$('su').onclick=()=>{su=!su;draw()};$('ie').onclick=()=>{ie=!ie;draw()};
+const LO={2:[.85,1.60],3:[.45,.92],4:[.23,.70],5:[.19,.43],6:[.74,.53]};
+$('pt').innerHTML=Object.entries(DT.rows).map(([p,r])=>`<tr><td>${p}</td><td>${r.c[0].toFixed(2)}</td><td>${r.c[1].toFixed(2)}</td><td>${(-r.c[2]).toFixed(2)}</td><td><b>${LO[p][0].toFixed(2)}</b></td><td>${LO[p][1].toFixed(2)}</td></tr>`).join('');
+const nm=['復','臨','泰','大壯','夬','乾'],el={2:5,3:13,4:31,5:49,6:81},co=['--d','--s','--p','--f','--mut'];
+const chart=()=>{const w=$('ch').clientWidth,H=380,x=i=>34+i*(w-96)/5+8,y=e=>330-(e-4)*300/18.5;let t='';
+ for(let e=5;e<=20;e+=5)t+=`<path d="M30 ${y(e)}H${w-50}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;t+='<text x="2" y="14">eV</text>';
+ nm.forEach((h,i)=>t+=`<text x="${x(i)}" y="354" text-anchor="middle" style="font-weight:700;font-size:15px">${h}</text>`);
+ Object.entries(DT.rows).forEach(([p,r],k)=>{const c=`var(${co[k]})`;t+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${r.fit.map((e,i)=>x(i)+','+y(e)).join(' ')}"/>`+r.ie.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e)}" r="5" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`+(p==2&&i<5?`<text x="${x(i)}" y="${y(e)-11}" text-anchor="middle">${EL[el[p]+i-1][0]}</text>`:'')).join('')+`<text x="${x(5)+12}" y="${y(r.ie[5])+(p==6?10:p==5?3:p==4?-3:5)}">${EL[el[p]+4][0]}</text>`});$('ch').innerHTML=t};
+const ro=new ResizeObserver(chart);ro.observe($('ch'));
+const yc=['--mut','--p','--f','--d','--f','--p','--s'];
+const cube=()=>{const u=$('sl').value/100,k=u*u*(3-2*u),L=[0,1.5,1.5,3],a=(1-k)*.27+k*Math.PI/4,q=(1-k)*.24+k*Math.asin(1/Math.sqrt(3)),P={};
+ KW.forEach((h,n)=>{const b=B[n],c=[0,1,2].map(i=>{const s=+b[i]+2*b[i+3];return s*(1-k)+L[s]*k-1.5}),X=c[0]*Math.cos(a)-c[1]*Math.sin(a),d=c[0]*Math.sin(a)+c[1]*Math.cos(a),Y=c[2]*Math.cos(q)-d*Math.sin(q);
+  const xx=260+X*74,yy=220-Y*74,key=k>.999?xx.toFixed(1)+','+yy.toFixed(1):h;(P[key]??=[]).push([h,xx,yy,d*Math.cos(q)+c[2]*Math.sin(q),b.split('1').length-1])});
+ $('cu').innerHTML=Object.values(P).sort((a,b)=>a[0][3]-b[0][3]).map(g=>{const[h,x,y,,n]=g[0];return k>.999?`<circle cx="${x}" cy="${y}" r="${9+g.length*1.7}" fill="var(--f)"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;font-weight:700">${g.length}</text>`:`<circle cx="${x}" cy="${y}" r="6" fill="var(${yc[n]})"/>`+(k<.02?`<text x="${x+7}" y="${y+13}" style="font-size:13px">${h}</text>`:'')}).join('')};
+$('sl').oninput=cube;cube();
+const yao=(b,h,x,y,w,g)=>b.map((v,i)=>{const t=y-i*g-(i>=h?g*.7:0);return v?`<rect x="${x}" y="${t}" width="${w}" height="${g*.6}" fill="currentColor"/>`:`<rect x="${x}" y="${t}" width="${w*.4}" height="${g*.6}" fill="currentColor"/><rect x="${x+w*.6}" y="${t}" width="${w*.4}" height="${g*.6}" fill="currentColor"/>`}).join('');
+const dch=()=>{const w=$('dc').clientWidth,x=i=>50+i*(w-80)/9,y=e=>315-(e-20)*14.5;let t='<text x="2" y="14">eV</text>';
+ for(let e=20;e<=40;e+=5)t+=`<path d="M26 ${y(e)}H${w-6}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ [['3d IE3','--d',-11],['4d IE3','--p',19]].forEach(([k,c,o])=>{const r=TF[k];t+=`<polyline fill="none" stroke="var(${c})" stroke-width="2.5" points="${r.f.map((e,i)=>x(i)+','+y(e)).join(' ')}"/>`+r.t.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e)}" r="5" fill="var(${c})" stroke="var(--bg)" stroke-width="1.5"/><text x="${x(i)}" y="${y(e)+o}" text-anchor="middle">${r.sym[i]}</text>`).join('')});
+ for(let q=1;q<=10;q++)t+=yao([...Array(10)].map((_,i)=>i<q),5,x(q-1)-11,398,22,6)+`<text x="${x(q-1)}" y="422" text-anchor="middle">${q}</text>`;$('dc').innerHTML=t};
+const PD={"t":[20.52441,23.17,25.04,27.13,29.55,28.47,31.06,32.93,34.8,37.468],"p":[20.524,23.182,25.094,27.005,29.663,28.329,30.987,32.899,34.81,37.468],"v":[20.25,22.45,24.05,25.66,27.86,26.88,29.08,30.69,32.29,34.49]};
+const pch=()=>{const w=$('pc').clientWidth,x=i=>44+i*(w-70)/9,y=e=>300-(e-20)*15,S=TF['4d IE3'].sym;let t='<text x="2" y="14">eV</text>';
+ for(let e=20;e<=35;e+=5)t+=`<path d="M26 ${y(e)}H${w-6}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ t+=`<path d="M${x(0)} ${y(PD.t[0])}L${x(9)} ${y(PD.t[9])}" stroke="var(--mut)" stroke-dasharray="5 5" stroke-width="2"/><polyline fill="none" stroke="var(--p)" stroke-width="2.5" points="${PD.p.map((e,i)=>x(i)+','+y(e)).join(' ')}"/>`+PD.t.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e)}" r="${i%9?5:7}" fill="var(${i%9?'--p':'--d'})" stroke="var(--bg)" stroke-width="1.5"/><text x="${x(i)}" y="${y(e)-12}" text-anchor="middle">${S[i]}</text>`).join('')+`<text x="${x(9)}" y="${y(21.2)}" text-anchor="end">紅點＝錨點</text>`;$('pc').innerHTML=t};
+const rp=new ResizeObserver(pch);rp.observe($('pc'));
+$('p5').innerHTML='<thead><tr>'+['元素','Hf','Ta','W','Re','Os','Ir','Pt','Au'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody><tr><td>預測第三游離能（eV）</td>'+PD.v.slice(1,9).map(x=>`<td><b>${x.toFixed(1)}</b></td>`).join('')+'</tr></tbody>';
+const SD={"t":[6.108,7.417,7.286,8.418,9.318,10.748],"a":[6.06,6.937,7.814,8.618,9.495,10.372],"b":[6.148,7.352,7.314,8.387,9.358,10.737]},S5={"p0":[20.25,22.45,24.05,25.66,27.86,26.88,29.08,30.69,32.29,34.49],"p1":[20.25,22.41,23.93,25.58,27.09,27.46,29.44,30.8,32.4,34.49]};
+const sch=()=>{const w=$('sc').clientWidth,x=i=>44+i*(w-80)/5,y=e=>300-(e-5)*46,S=['Tl','Pb','Bi','Po','At','Rn'];let t='<text x="2" y="14">eV</text>';
+ for(let e=5;e<=11;e++)t+=`<path d="M26 ${y(e)}H${w-6}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ const L=(a,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="${d}" points="${a.map((e,i)=>x(i)+','+y(e)).join(' ')}"/>`;
+ t+=L(SD.a,'var(--mut)','6 5')+L(SD.b,'var(--d)','')+SD.t.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e)}" r="6" fill="var(--d)" stroke="var(--bg)" stroke-width="1.5"/><text x="${x(i)}" y="${y(e)+(i==2?22:-12)}" text-anchor="middle">${S[i]}</text><text x="${x(i)}" y="336" text-anchor="middle" style="font-weight:700;font-size:15px">${nm[i]}</text>`).join('');$('sc').innerHTML=t};
+const rs=new ResizeObserver(sch);rs.observe($('sc'));
+$('jj').style.cssText='display:grid;grid-template-columns:repeat(6,minmax(80px,1fr));gap:4px;min-width:520px';
+$('jj').innerHTML=nm.map((h,i)=>`<div style="border:2px solid var(--p);display:grid;justify-items:center;padding:8px 2px;font-size:14px"><b>${['Tl','Pb','Bi','Po','At','Rn'][i]} ${h}</b><svg width="40" viewBox="0 0 30 42">${yao([0,1,2,3,4,5].map(j=>j<=i),2,3,34,24,6)}</svg></div>`).join('');
+$('p6').innerHTML='<thead><tr>'+['第三游離能（eV）','Hf','Ta','W','Re','Os','Ir','Pt','Au'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+[['前一節預測','p0'],['加自旋軌道','p1']].map(([n,k])=>`<tr><td>${n}</td>`+S5[k].slice(1,9).map(x=>`<td>${x.toFixed(1)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const P7={"p": [7.37, 7.76, 4.0, 5.05, 5.81, 7.49], "no": [5.33, 6.92, 8.51, 7.8, 9.39, 10.98], "lit": [7.569, 8.54, 5.574, 6.86, 7.65, 8.888], "an": [7.57, 8.2, 4.68, 5.96, 6.97, 8.89]};
+const s7=()=>{const w=$('s7').clientWidth,x=i=>44+i*(w-80)/5,y=e=>330-(e-3)*37,S=['Nh','Fl','Mc','Lv','Ts','Og'];let t='<text x="2" y="14">eV</text>';
+ for(let e=4;e<=11;e++)t+=`<path d="M26 ${y(e)}H${w-6}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ const L=(a,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="${d}" points="${a.map((e,i)=>x(i)+','+y(e)).join(' ')}"/>`;
+ t+=L(P7.no,'var(--mut)','6 5')+L(P7.p,'var(--d)','')+P7.lit.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e)}" r="6" fill="var(--ink)"/><text x="${x(i)}" y="${y(e)-12}" text-anchor="middle">${S[i]}</text><text x="${x(i)}" y="${372}" text-anchor="middle" style="font-weight:700;font-size:15px">${nm[i]}</text>`).join('');$('s7').innerHTML=t};
+const r7=new ResizeObserver(s7);r7.observe($('s7'));
+$('t7').innerHTML='<thead><tr>'+['第一游離能（eV）','Nh 復','Fl 臨','Mc 泰','Lv 大壯','Ts 夬','Og 乾'].map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+[['卦模型外推（實線）','p'],['文獻計算（圓點）','lit'],['不含自旋軌道（虛線）','no']].map(([n,k])=>`<tr><td>${n}</td>`+P7[k].map(x=>`<td>${x.toFixed(2)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const LD={"N": [[2.384, 2.384, 2.384, 2.384, 2.384], [-0.0, 2.98, 2.98, 2.98, 2.98], [0.114, 2.242, 2.242, 3.661, 3.661], [0.114, 2.242, 2.242, 3.661, 3.661], [0.0, 2.384, 2.385, 3.576, 3.576]], "P": [[1.493, 1.493, 1.493, 1.493, 1.493], [-0.0, 1.866, 1.866, 1.866, 1.866], [0.008, 1.4, 1.4, 2.329, 2.329], [0.008, 1.4, 1.4, 2.329, 2.329], [0.0, 1.409, 1.411, 2.321, 2.324]], "Bi": [[2.025, 2.025, 2.025, 2.025, 2.025], [-0.0, 2.532, 2.532, 2.532, 2.532], [-0.178, 1.888, 1.888, 3.265, 3.265], [-0.04, 1.444, 1.952, 2.691, 4.08], [0.0, 1.416, 1.914, 2.686, 4.112]]};let la='N';
+const ldr=()=>{const w=$('ld').clientWidth,A=LD[la],mx=Math.max(...A.flat())*1.08,y=e=>325-e/mx*290,W=(w-34)/5,N=['U(6)','SU(3)','SO(3)','總角動量','實測'];let t='<text x="0" y="14">eV</text>';
+ for(let e=0;e<=mx;e++)t+=`<path d="M20 ${y(e)}H${w}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ A.forEach((v,k)=>{const x=30+k*W;v.forEach((e,i)=>{t+=`<path d="M${x} ${y(e)}h${W*.6}" stroke="var(${k==4?'--ink':'--d'})" stroke-width="3"/>`;if(k<4)t+=`<path d="M${x+W*.6} ${y(e)}L${x+W} ${y(A[k+1][i])}" stroke="var(--mut)" stroke-dasharray="3 4"/>`});t+=`<text x="${x+W*.3}" y="362" text-anchor="middle" style="font-weight:700">${N[k]}</text>`});
+ $('ld').innerHTML=t;document.querySelectorAll('#lt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==la))};
+document.querySelectorAll('#lt button').forEach(b=>b.onclick=()=>{la=b.dataset.a;ldr()});
+const rl=new ResizeObserver(ldr);rl.observe($('ld'));
+const DZ=[[1,13.6,13.61,13.61],[2,24.59,23.45,23.07],[3,5.39,5.34,4.65],[4,9.32,8.04,6.2],[5,8.3,7.93,6.4],[6,11.26,10.79,8.51],[7,14.53,13.96,10.65],[8,13.62,11.89,6.55],[9,17.42,15.72,8.42],[10,21.57,19.84,10.31],[11,5.14,4.95,1.57],[12,7.65,6.61,2.47],[13,5.99,5.5,7.29],[14,8.15,7.65,9.3],[15,10.49,10.04,11.37],[16,10.36,9.03,7.88],[17,12.97,11.8,9.63],[18,15.76,14.78,11.43],[19,4.34,4.01,null],[20,6.11,5.12,null],[31,6.0,5.48,null],[32,7.9,7.44,null],[33,9.79,9.53,null],[34,9.75,8.41,null],[35,11.81,10.78,null],[36,14.0,13.27,null],[37,4.18,3.74,null],[38,5.7,4.68,null],[49,5.79,5.19,null],[50,7.34,6.89,null],[51,8.61,8.69,null],[52,9.01,7.64,null],[53,10.45,9.62,null],[54,12.13,11.69,null]];
+const dz=()=>{const w=$('dz').clientWidth,g=[[1,20],[31,38],[49,54]],n=34+4,pos={};let k=0;g.forEach(([a,b])=>{for(let z=a;z<=b;z++)pos[z]=k++;k+=2});const x=z=>34+pos[z]*(w-50)/(n-1),y=e=>335-e*12.3;let t='<text x="2" y="14">eV</text>';
+ for(let e=0;e<=25;e+=5)t+=`<path d="M26 ${y(e)}H${w-4}" stroke="var(--line)"/><text x="2" y="${y(e)+4}">${e}</text>`;
+ g.forEach(([a,b])=>{const v=DZ.filter(d=>d[0]>=a&&d[0]<=b);t+=`<polyline fill="none" stroke="var(--d)" stroke-width="2.5" points="${v.map(d=>x(d[0])+','+y(d[2])).join(' ')}"/>`;if(a==1)t+=`<polyline fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" points="${v.filter(d=>d[3]).map(d=>x(d[0])+','+y(d[3])).join(' ')}"/>`});
+ t+=DZ.map(d=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="4" fill="var(--ink)"/>`).join('')+[[2,'He'],[10,'Ne'],[18,'Ar'],[36,'Kr'],[54,'Xe']].map(([z,n])=>`<text x="${x(z)}" y="${y(DZ.find(d=>d[0]==z)[1])-10}" text-anchor="middle">${n}</text>`).join('')+[[3,'Li'],[11,'Na'],[19,'K'],[31,'Ga'],[37,'Rb'],[49,'In']].map(([z,n])=>`<text x="${x(z)}" y="358" text-anchor="middle">${n}</text>`).join('');$('dz').innerHTML=t};
+const rz=new ResizeObserver(dz);rz.observe($('dz'));
+const NM=[0,'s，只有一種自旋','s（四象）','p，只有一種自旋（八卦）','兩個 s，或 d 殼層的 e_g','d，只有一種自旋','p（六十四卦）','f，只有一種自旋','s＋p（第 2、3 週期的一列）','s＋p＋d，只有一種自旋','d（十爻卦）','h，只有一種自旋','s＋d（過渡元素的一列）','i，只有一種自旋','f（十四爻卦）'],SL={1:[[0,1]],2:[[0,2]],3:[[1,1]],4:[[0,2],[0,2]],5:[[2,1]],6:[[1,2]],7:[[3,1]],8:[[0,2],[1,2]],9:[[0,1],[1,1],[2,1]],10:[[2,2]],11:[[5,1]],12:[[0,2],[2,2]],13:[[6,1]],14:[[3,2]]},FF={"W":[[-5,0,3,4,3,0,-5],[3,-7,1,6,1,-7,3],[-1,6,-15,20,-15,6,-1]],"S":[[[0,-25,-25,-20,-15,0,25],[-25,0,-15,-20,0,0,0],[-25,-15,0,10,-15,0,-15],[-20,-20,10,0,10,-20,-20],[-15,0,-15,10,0,-15,-25],[0,0,0,-20,-15,0,-25],[25,0,-15,-20,-25,-25,0]],[[0,-51,-51,-45,-39,-21,9],[-51,0,-39,-45,-21,-21,-21],[-51,-39,0,-9,-39,-21,-39],[-45,-45,-9,0,-9,-45,-45],[-39,-21,-39,-9,0,-39,-51],[-21,-21,-21,-45,-39,0,-51],[9,-21,-39,-45,-51,-51,0]],[[0,-13,-13,-104,-195,-468,-923],[-13,0,-195,-104,-468,-468,-468],[-13,-195,0,-650,-195,-468,-195],[-104,-104,-650,0,-650,-104,-104],[-195,-468,-195,-650,0,-195,-13],[-468,-468,-468,-104,-195,0,-13],[-923,-468,-195,-104,-13,-13,0]]]};
+const bin=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},gau=(n,k)=>2**n/Math.sqrt(Math.PI*n/2)*Math.exp(-2*((k-n/2)**2)/n);
+let nv=6,yv=[1,1,1,0,0,0];
+const U5=[-2,1,2,1,-2],V5=[1,-4,6,-4,1],Y5=[[0,-8,-8,-2,4],[-8,0,1,-5,-2],[-8,1,0,1,-8],[-2,-5,1,0,-8],[4,-2,-8,-8,0]],sg=x=>(x<0?'−':'')+Math.abs(Math.round(x*100)/100);
+const lines=()=>{const o=[];SL[nv].forEach(([l,g],i)=>{for(let a=0;a<g;a++)for(let m=l;m>=-l;m--)o.push({l,m,s:a?-.5:.5,cut:m==l&&(a||i)})});return o};
+const nyd=()=>{const L=lines(),w=$('ng').clientWidth,k0=yv.reduce((a,b)=>a+b,0),mx=Math.max(...Array.from({length:nv+1},(_,k)=>Math.max(bin(nv,k),gau(nv,k)))),bw=(w-10)/(nv+1),y=v=>285-v/mx*250;let t='';
+ for(let k=0;k<=nv;k++)t+=`<rect x="${5+k*bw+3}" y="${y(bin(nv,k))}" width="${bw-6}" height="${285-y(bin(nv,k))}" fill="var(${k==k0?'--d':'--mut'})" opacity="${k==k0?1:.45}"/><text x="${5+k*bw+bw/2}" y="${y(Math.max(bin(nv,k),gau(nv,k)))-7}" text-anchor="middle">${bin(nv,k)}</text><text x="${5+k*bw+bw/2}" y="304" text-anchor="middle">${k}</text>`;
+ const pt=[];for(let i=0;i<=80;i++){const k=i/80*nv;pt.push((5+(k+.5)*bw)+','+y(gau(nv,k)))}t+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${pt.join(' ')}"/><text x="${w/2}" y="324" text-anchor="middle">陽爻數（長條＝卦數，曲線＝高斯）</text>`;$('ng').innerHTML=t;
+ $('ny').innerHTML=L.map((o,i)=>[o,i]).reverse().map(([o,i])=>`<button data-i="${i}" class="${yv[i]?'y':''} ${L[i+1]&&L[i+1].cut?'cut':''}" aria-pressed="${!!yv[i]}" aria-label="第 ${i+1} 爻"><i></i><span>${o.s>0?'↑':'↓'}${o.m>0?'+':o.m<0?'−':''}${Math.abs(o.m)}</span></button>`).join('');
+ let ML=0,MS=0;L.forEach((o,i)=>{if(yv[i]){ML+=o.m;MS+=o.s}});let e='';const h=(nv==6?3:5),lo=yv.slice(0,h),up=yv.slice(h),dot=(a,b)=>a.reduce((x,v,i)=>x+v*b[i],0),sum=a=>dot(a,a);
+ if(nv==6){const p=n=>n*(n-1)/2;e=`互斥能 ${sg(-5*(p(sum(lo))+p(sum(up)))+dot(lo,[1,-2,1])*dot(up,[1,-2,1]))} F₂`}
+ if(nv==10){let B=0;[lo,up].forEach(a=>{for(let i=0;i<5;i++)for(let j=0;j<i;j++)if(a[i]&&a[j])B+=Y5[i][j]});const u=dot(lo,U5)*dot(up,U5),v=dot(lo,V5)*dot(up,V5);e=`互斥能 ${sg(B+u)} B＋${sg(1.4*sum(lo)*sum(up)+u/7+v/35)} C（另加 A 項）`}
+ if(nv==14){const a=yv.slice(0,7),b=yv.slice(7);e='互斥能 '+[0,1,2].map(k=>{let t=dot(a,FF.W[k])*dot(b,FF.W[k]);[a,b].forEach(g=>{for(let i=0;i<7;i++)for(let j=0;j<i;j++)if(g[i]&&g[j])t+=FF.S[k][i][j]});return `${k&&t>=0?'＋':''}${sg(t)} F${'₂₄₆'[k]}`}).join(' ')}
+ let c='';let i=0;const su='⁰¹²³⁴⁵⁶⁷⁸⁹'.split('').concat('¹⁰','¹¹','¹²','¹³','¹⁴');SL[nv].forEach(([l,g])=>{const z=g*(2*l+1);c+='spdfghi'[l]+su[yv.slice(i,i+z).reduce((a,b)=>a+b,0)];i+=z});
+ $('nr').innerHTML=`<h3>${c}</h3><p>路徑 ${yv.join('')}（初爻在左）</p><p>總軌道 ${sg(ML)}，總自旋 ${sg(MS)}</p>${e?`<p><b>${e}</b></p>`:''}<p>${NM[nv]}。點爻可以切換陰陽。</p>`;$('nn').textContent=nv};
+$('nsl').oninput=()=>{nv=+$('nsl').value;yv=Array.from({length:nv},(_,i)=>i<Math.ceil(nv/2)?1:0);nyd()};
+$('ny').onclick=x=>{const b=x.target.closest('button');if(b){const i=b.dataset.i;yv[i]=1-yv[i];nyd();$('ny').querySelector(`[data-i="${i}"]`).focus()}};
+$('nt').innerHTML=NM.slice(1).map((t,i)=>{const n=i+1,m=Math.floor(n/2);return `<tr><td>${n}</td><td style="text-align:left">${[2,6,10,14].includes(n)?'<b>'+t+'</b>':t}</td><td>${2**n}</td><td>${Math.abs((gau(n,m)/bin(n,m)-1)*100).toFixed(1)}%</td></tr>`}).join('');
+const rn=new ResizeObserver(nyd);rn.observe($('ng'));
+const YT=[[1,"H",1,0,1,[[1,0,1]],0,"2S1/2","2S1/2"],[2,"He",1,0,2,[[1,0,2]],0,"1S0","1S0"],[3,"Li",2,0,1,[[2,0,1]],0,"2S1/2","2S1/2"],[4,"Be",2,0,2,[[2,0,2]],0,"1S0","1S0"],[5,"B",2,1,1,[[2,0,2],[2,1,1]],0,"2P1/2","2P1/2"],[6,"C",2,1,2,[[2,0,2],[2,1,2]],0,"3P0","3P0"],[7,"N",2,1,3,[[2,0,2],[2,1,3]],0,"4S3/2","4S3/2"],[8,"O",2,1,4,[[2,0,2],[2,1,4]],0,"3P2","3P2"],[9,"F",2,1,5,[[2,0,2],[2,1,5]],0,"2P3/2","2P3/2"],[10,"Ne",2,1,6,[[2,0,2],[2,1,6]],0,"1S0","1S0"],[11,"Na",3,0,1,[[3,0,1]],0,"2S1/2","2S1/2"],[12,"Mg",3,0,2,[[3,0,2]],0,"1S0","1S0"],[13,"Al",3,1,1,[[3,0,2],[3,1,1]],0,"2P1/2","2P1/2"],[14,"Si",3,1,2,[[3,0,2],[3,1,2]],0,"3P0","3P0"],[15,"P",3,1,3,[[3,0,2],[3,1,3]],0,"4S3/2","4S3/2"],[16,"S",3,1,4,[[3,0,2],[3,1,4]],0,"3P2","3P2"],[17,"Cl",3,1,5,[[3,0,2],[3,1,5]],0,"2P3/2","2P3/2"],[18,"Ar",3,1,6,[[3,0,2],[3,1,6]],0,"1S0","1S0"],[19,"K",4,0,1,[[4,0,1]],0,"2S1/2","2S1/2"],[20,"Ca",4,0,2,[[4,0,2]],0,"1S0","1S0"],[21,"Sc",3,2,1,[[4,0,2],[3,2,1]],0,"2D3/2","2D3/2"],[22,"Ti",3,2,2,[[4,0,2],[3,2,2]],0,"3F2","3F2"],[23,"V",3,2,3,[[4,0,2],[3,2,3]],0,"4F3/2","4F3/2"],[24,"Cr",3,2,4,[[4,0,1],[3,2,5]],1,"5D0","7S3"],[25,"Mn",3,2,5,[[4,0,2],[3,2,5]],0,"6S5/2","6S5/2"],[26,"Fe",3,2,6,[[4,0,2],[3,2,6]],0,"5D4","5D4"],[27,"Co",3,2,7,[[4,0,2],[3,2,7]],0,"4F9/2","4F9/2"],[28,"Ni",3,2,8,[[4,0,2],[3,2,8]],0,"3F4","3F4"],[29,"Cu",3,2,9,[[4,0,1],[3,2,10]],1,"2D5/2","2S1/2"],[30,"Zn",3,2,10,[[4,0,2],[3,2,10]],0,"1S0","1S0"],[31,"Ga",4,1,1,[[4,0,2],[3,2,10],[4,1,1]],0,"2P1/2","2P1/2"],[32,"Ge",4,1,2,[[4,0,2],[3,2,10],[4,1,2]],0,"3P0","3P0"],[33,"As",4,1,3,[[4,0,2],[3,2,10],[4,1,3]],0,"4S3/2","4S3/2"],[34,"Se",4,1,4,[[4,0,2],[3,2,10],[4,1,4]],0,"3P2","3P2"],[35,"Br",4,1,5,[[4,0,2],[3,2,10],[4,1,5]],0,"2P3/2","2P3/2"],[36,"Kr",4,1,6,[[4,0,2],[3,2,10],[4,1,6]],0,"1S0","1S0"],[37,"Rb",5,0,1,[[5,0,1]],0,"2S1/2","2S1/2"],[38,"Sr",5,0,2,[[5,0,2]],0,"1S0","1S0"],[39,"Y",4,2,1,[[5,0,2],[4,2,1]],0,"2D3/2","2D3/2"],[40,"Zr",4,2,2,[[5,0,2],[4,2,2]],0,"3F2","3F2"],[41,"Nb",4,2,3,[[5,0,1],[4,2,4]],1,"4F3/2","6D1/2"],[42,"Mo",4,2,4,[[5,0,1],[4,2,5]],1,"5D0","7S3"],[43,"Tc",4,2,5,[[5,0,2],[4,2,5]],0,"6S5/2","6S5/2"],[44,"Ru",4,2,6,[[5,0,1],[4,2,7]],1,"5D4","5F5"],[45,"Rh",4,2,7,[[5,0,1],[4,2,8]],1,"4F9/2","4F9/2"],[46,"Pd",4,2,8,[[4,2,10]],1,"3F4","1S0"],[47,"Ag",4,2,9,[[5,0,1],[4,2,10]],1,"2D5/2","2S1/2"],[48,"Cd",4,2,10,[[5,0,2],[4,2,10]],0,"1S0","1S0"],[49,"In",5,1,1,[[5,0,2],[4,2,10],[5,1,1]],0,"2P1/2","2P1/2"],[50,"Sn",5,1,2,[[5,0,2],[4,2,10],[5,1,2]],0,"3P0","3P0"],[51,"Sb",5,1,3,[[5,0,2],[4,2,10],[5,1,3]],0,"4S3/2","4S3/2"],[52,"Te",5,1,4,[[5,0,2],[4,2,10],[5,1,4]],0,"3P2","3P2"],[53,"I",5,1,5,[[5,0,2],[4,2,10],[5,1,5]],0,"2P3/2","2P3/2"],[54,"Xe",5,1,6,[[5,0,2],[4,2,10],[5,1,6]],0,"1S0","1S0"],[55,"Cs",6,0,1,[[6,0,1]],0,"2S1/2","2S1/2"],[56,"Ba",6,0,2,[[6,0,2]],0,"1S0","1S0"],[57,"La",4,3,1,[[6,0,2],[5,2,1]],1,"2F5/2","2D3/2"],[58,"Ce",4,3,2,[[6,0,2],[4,3,1],[5,2,1]],1,"3H4","1G4"],[59,"Pr",4,3,3,[[6,0,2],[4,3,3]],0,"4I9/2","4I9/2"],[60,"Nd",4,3,4,[[6,0,2],[4,3,4]],0,"5I4","5I4"],[61,"Pm",4,3,5,[[6,0,2],[4,3,5]],0,"6H5/2","6H5/2"],[62,"Sm",4,3,6,[[6,0,2],[4,3,6]],0,"7F0","7F0"],[63,"Eu",4,3,7,[[6,0,2],[4,3,7]],0,"8S7/2","8S7/2"],[64,"Gd",4,3,8,[[6,0,2],[4,3,7],[5,2,1]],1,"7F6","9D2"],[65,"Tb",4,3,9,[[6,0,2],[4,3,9]],0,"6H15/2","6H15/2"],[66,"Dy",4,3,10,[[6,0,2],[4,3,10]],0,"5I8","5I8"],[67,"Ho",4,3,11,[[6,0,2],[4,3,11]],0,"4I15/2","4I15/2"],[68,"Er",4,3,12,[[6,0,2],[4,3,12]],0,"3H6","3H6"],[69,"Tm",4,3,13,[[6,0,2],[4,3,13]],0,"2F7/2","2F7/2"],[70,"Yb",4,3,14,[[6,0,2],[4,3,14]],0,"1S0","1S0"],[71,"Lu",5,2,1,[[6,0,2],[4,3,14],[5,2,1]],0,"2D3/2","2D3/2"],[72,"Hf",5,2,2,[[6,0,2],[4,3,14],[5,2,2]],0,"3F2","3F2"],[73,"Ta",5,2,3,[[6,0,2],[4,3,14],[5,2,3]],0,"4F3/2","4F3/2"],[74,"W",5,2,4,[[6,0,2],[4,3,14],[5,2,4]],0,"5D0","5D0"],[75,"Re",5,2,5,[[6,0,2],[4,3,14],[5,2,5]],0,"6S5/2","6S5/2"],[76,"Os",5,2,6,[[6,0,2],[4,3,14],[5,2,6]],0,"5D4","5D4"],[77,"Ir",5,2,7,[[6,0,2],[4,3,14],[5,2,7]],0,"4F9/2","4F9/2"],[78,"Pt",5,2,8,[[6,0,1],[4,3,14],[5,2,9]],1,"3F4","3D3"],[79,"Au",5,2,9,[[6,0,1],[4,3,14],[5,2,10]],1,"2D5/2","2S1/2"],[80,"Hg",5,2,10,[[6,0,2],[4,3,14],[5,2,10]],0,"1S0","1S0"],[81,"Tl",6,1,1,[[6,0,2],[4,3,14],[5,2,10],[6,1,1]],0,"2P1/2","2P1/2"],[82,"Pb",6,1,2,[[6,0,2],[4,3,14],[5,2,10],[6,1,2]],0,"3P0","3P0"],[83,"Bi",6,1,3,[[6,0,2],[4,3,14],[5,2,10],[6,1,3]],0,"4S3/2","4S3/2"],[84,"Po",6,1,4,[[6,0,2],[4,3,14],[5,2,10],[6,1,4]],0,"3P2","3P2"],[85,"At",6,1,5,[[6,0,2],[4,3,14],[5,2,10],[6,1,5]],0,"2P3/2","2P3/2"],[86,"Rn",6,1,6,[[6,0,2],[4,3,14],[5,2,10],[6,1,6]],0,"1S0","1S0"],[87,"Fr",7,0,1,[[7,0,1]],0,"2S1/2","2S1/2"],[88,"Ra",7,0,2,[[7,0,2]],0,"1S0","1S0"],[89,"Ac",5,3,1,[[7,0,2],[6,2,1]],1,"2F5/2","2D3/2"],[90,"Th",5,3,2,[[7,0,2],[6,2,2]],1,"3H4","3F2"],[91,"Pa",5,3,3,[[7,0,2],[5,3,2],[6,2,1]],1,"4I9/2","4K11/2"],[92,"U",5,3,4,[[7,0,2],[5,3,3],[6,2,1]],1,"5I4","5L6"],[93,"Np",5,3,5,[[7,0,2],[5,3,4],[6,2,1]],1,"6H5/2","6L11/2"],[94,"Pu",5,3,6,[[7,0,2],[5,3,6]],0,"7F0","7F0"],[95,"Am",5,3,7,[[7,0,2],[5,3,7]],0,"8S7/2","8S7/2"],[96,"Cm",5,3,8,[[7,0,2],[5,3,7],[6,2,1]],1,"7F6","9D2"],[97,"Bk",5,3,9,[[7,0,2],[5,3,9]],0,"6H15/2","6H15/2"],[98,"Cf",5,3,10,[[7,0,2],[5,3,10]],0,"5I8","5I8"],[99,"Es",5,3,11,[[7,0,2],[5,3,11]],0,"4I15/2","4I15/2"],[100,"Fm",5,3,12,[[7,0,2],[5,3,12]],0,"3H6","3H6"],[101,"Md",5,3,13,[[7,0,2],[5,3,13]],0,"2F7/2","2F7/2"],[102,"No",5,3,14,[[7,0,2],[5,3,14]],0,"1S0","1S0"],[103,"Lr",6,2,1,[[7,0,2],[5,3,14],[7,1,1]],1,"2D3/2",""],[104,"Rf",6,2,2,[[7,0,2],[5,3,14],[6,2,2]],0,"3F2",""],[105,"Db",6,2,3,[[7,0,2],[5,3,14],[6,2,3]],0,"4F3/2",""],[106,"Sg",6,2,4,[[7,0,2],[5,3,14],[6,2,4]],0,"5D0",""],[107,"Bh",6,2,5,[[7,0,2],[5,3,14],[6,2,5]],0,"6S5/2",""],[108,"Hs",6,2,6,[[7,0,2],[5,3,14],[6,2,6]],0,"5D4",""],[109,"Mt",6,2,7,[[7,0,2],[5,3,14],[6,2,7]],0,"4F9/2",""],[110,"Ds",6,2,8,[[7,0,1],[5,3,14],[6,2,9]],1,"3F4",""],[111,"Rg",6,2,9,[[7,0,1],[5,3,14],[6,2,10]],1,"2D5/2",""],[112,"Cn",6,2,10,[[7,0,2],[5,3,14],[6,2,10]],0,"1S0",""],[113,"Nh",7,1,1,[[7,0,2],[5,3,14],[6,2,10],[7,1,1]],0,"2P1/2",""],[114,"Fl",7,1,2,[[7,0,2],[5,3,14],[6,2,10],[7,1,2]],0,"3P0",""],[115,"Mc",7,1,3,[[7,0,2],[5,3,14],[6,2,10],[7,1,3]],0,"4S3/2",""],[116,"Lv",7,1,4,[[7,0,2],[5,3,14],[6,2,10],[7,1,4]],0,"3P2",""],[117,"Ts",7,1,5,[[7,0,2],[5,3,14],[6,2,10],[7,1,5]],0,"2P3/2",""],[118,"Og",7,1,6,[[7,0,2],[5,3,14],[6,2,10],[7,1,6]],0,"1S0",""]];
+const yv2=(l,k)=>{const h=2*l+1;return Array.from({length:2*h},(_,i)=>i<k)},ysv=(l,k)=>{const h=2*l+1,H=2*h*5+7;return `<svg viewBox="0 0 26 ${H}" style="aspect-ratio:26/${H}" aria-hidden="true">${yao(yv2(l,k),h,1,H-5,24,5)}</svg>`},yt=t=>t.replace(/^(\d)([A-Z])(.*)$/,(m,a,b,c)=>`${'⁰¹²³⁴⁵⁶⁷⁸⁹'[a]}${b}<sub>${c}</sub>`),ynm=[[],['',...nm]];
+let ys=26;
+const ycd=()=>{const e=YT[ys-1],su=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''),a=(e[6]?e[5]:[[e[2],e[3],e[4]]]),g=ynm[e[3]]?.[e[4]];
+ $('yc').innerHTML=`<div><h3>${e[0]} ${e[1]} ${EL[e[0]-1][1]}</h3><p>最後填入：<b>${e[2]}${'spdf'[e[3]]}${su(e[4])}</b>${g?'，'+g:''}</p><p>路徑 ${yv2(e[3],e[4]).map(Number).join('')}</p></div>`+a.map(([n,l,k])=>`<figure>${ysv(l,k)}${n}${'spdf'[l]}${su(k)}</figure>`).join('')+`<div><p>由單一卦推出：${yt(e[7])}</p><p>${e[8]?'實測基態：'+yt(e[8]):'基態尚無完整實測'}</p>${e[6]?'<p>排布例外，圖示為實際的卦</p>':''}<p>同卦元素：${YT.filter(x=>x[3]==e[3]&&x[4]==e[4]).map(x=>x[1]).join('、')}</p></div>`;
+ document.querySelectorAll('.yg button').forEach(b=>b.classList.toggle('on',YT[b.dataset.z-1][3]==e[3]&&YT[b.dataset.z-1][4]==e[4]))};
+[0,1,2,3].forEach(l=>{const N=4*l+2,E=YT.filter(e=>e[3]==l),ns=[...new Set(E.map(e=>e[2]))],b=$('y'+l);b.style.gridTemplateColumns=`30px repeat(${N},minmax(0,1fr))`;
+ b.innerHTML='<span></span>'+Array.from({length:N},(_,i)=>`<div class="hd">${ysv(l,i+1)}<span>${ynm[l]?.[i+1]||i+1}</span></div>`).join('')+ns.map(n=>`<span class="ro">${n}${'spdf'[l]}</span>`+E.filter(e=>e[2]==n).map(e=>`<button data-z="${e[0]}" class="${'spdf'[l]} ${e[6]?'ex':''}" aria-label="${e[0]} ${e[1]}"><span>${e[0]}</span><b>${e[1]}</b></button>`).join('')+'<i></i>'.repeat(N-E.filter(e=>e[2]==n).length)).join('');
+ b.onclick=x=>{const t=x.target.closest('button');if(t){ys=+t.dataset.z;ycd()}}});ycd();
+const rd=new ResizeObserver(dch);rd.observe($('dc'));
+$('tg').innerHTML=[...Array(10)].map((_,i)=>{const q=i+1,o=[0,1,2,6,7,3,4,5,8,9].slice(0,q),b=[...Array(10)].map((_,j)=>o.includes(j)),t=o.filter(j=>j<6).length,e=q-t;return `<div><b>d${'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]||'¹⁰'}</b><svg viewBox="0 0 30 26">${yao(b.slice(6),9,3,20,24,5)}</svg><svg viewBox="0 0 30 36">${yao(b.slice(0,6),9,3,31,24,5)}</svg><span>${['坤',...nm][t]}＋${e}</span></div>`}).join('');
+let gt='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const l=KW.filter((h,n)=>B[n].slice(0,3).split('1').length-1==c&&B[n].slice(3).split('1').length-1==r),t=r+c;gt+=`<div class="${t==0||t==6?'s':t==1||t==5?'p':t==3?'d':'f'}"><b>下 ${c} 上 ${r}：${l.length} 卦</b>${l.map(h=>SX[h]?`<span class="mv">${h}</span>`:h).join(' ')}</div>`}$('gr').innerHTML=gt;
+const go=()=>{const x=location.hash.slice(1);if(mk[x]){v=x;if(x=='half')sel=74}draw()};addEventListener('hashchange',go);
+
+go();
+}</script></body></html>
