@@ -1,3 +1,5 @@
+**中文** | [English](README.en.md)
+
 # 從二項式的各級展開到高斯函數，再到週期表中電子的表示
 
 **From binomial expansion to Gaussian functions to the electrons of the periodic table**
@@ -9,6 +11,22 @@
 把 (x+y)ⁿ 展開而不合併，每一條路徑就是一個 n 爻卦：陽爻是電子，陰爻是空位。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。由此出發，用十條規則得到電子互斥能、光譜項、基態與週期表，並把計算畫成圖。
 
 **完整推導見 [`THEORY.md`](THEORY.md)。** English: [theory](THEORY.en.md), [purpose](PURPOSE.en.md).
+
+## 動手玩 Try it
+
+**電子格子 Electron Cells**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
+Click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
+
+[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
+
+| | 中文 | English |
+| --- | --- | --- |
+| 1 | [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮 | [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it |
+| 2 | 打開 `docs` 資料夾，點兩下 `index.html` | Open the `docs` folder and double-click `index.html` |
+| 3 | 在瀏覽器裡玩，可切換中文、英文或對照 | Play in the browser, in Chinese, English or both |
+
+不用安裝，不用連網，電腦和手機都能用。MIT 授權，歡迎拿去教學、修改和分享。
+No installation and no internet needed; it works on computers and phones. MIT license: teach with it, change it and share it.
 
 ## 三個主要簡化
 
@@ -36,6 +54,7 @@
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`docs/pictures/`](docs/pictures) | 五張圖，中文與英文各一套 |
+| [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
 

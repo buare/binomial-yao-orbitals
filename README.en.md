@@ -1,0 +1,69 @@
+[中文](README.md) | **English**
+
+# From binomial expansion to Gaussian functions to the electrons of the periodic table
+
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677315-blue)](https://doi.org/10.5281/zenodo.25677315)
+
+Author: Chi-Tsung Chen (buare)
+
+Expand (x+y)ⁿ without collecting like terms, and each path is a stack of n lines like an I Ching hexagram: a solid line is an electron, a broken line is an empty place. For n = 2, 6, 10 and 14 these are exactly the s, p, d and f shells. Starting from here, ten rules give the electron repulsion energies, spectral terms, ground states and periodic table, and turn the calculation into pictures.
+
+**The full derivation is in [`THEORY.en.md`](THEORY.en.md).**
+
+## 動手玩 Try it
+
+**電子格子 Electron Cells**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
+Click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
+
+[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
+
+| | 中文 | English |
+| --- | --- | --- |
+| 1 | [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮 | [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it |
+| 2 | 打開 `docs` 資料夾，點兩下 `index.html` | Open the `docs` folder and double-click `index.html` |
+| 3 | 在瀏覽器裡玩，可切換中文、英文或對照 | Play in the browser, in Chinese, English or both |
+
+不用安裝，不用連網，電腦和手機都能用。MIT 授權，歡迎拿去教學、修改和分享。
+No installation and no internet needed; it works on computers and phones. MIT license: teach with it, change it and share it.
+
+## Three main simplifications
+
+1. **No table of coefficients.** All 120 integers of electron repulsion come from binomial coefficients through one formula.
+2. **One multiplication for the energy.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed.
+3. **32 codes for 118 elements.** For the 83 elements that fill in order, the ground state read from one code always agrees with observation. Of the 19 exceptions, only one agrees.
+
+![The periodic table written in hexagram lines](docs/periodic_table.svg)
+
+## Turning algorithms into pictures
+
+A code is where the electrons stand, and an arrow is a collision of two electrons. Solving the equation means seeing how the codes exchange.
+
+![Three hexagrams and three levels of nitrogen](docs/pictures/3_nitrogen_en.png)
+
+![Four patterns of H2 and the chemical bond](docs/pictures/4_bond_en.png)
+
+All five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture).
+
+## Contents
+
+| Location | Description |
+| --- | --- |
+| [`THEORY.en.md`](THEORY.en.md) | The ten rules, with examples and limits |
+| [`PURPOSE.en.md`](PURPOSE.en.md) | Purpose, motivation, division of work between human and AI |
+| [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
+| [`docs/pictures/`](docs/pictures) | Five pictures, in Chinese and in English |
+| [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
+| [`python/`](python) | The package `yao-orbitals` and its tests |
+| [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
+
+Commands, code examples, data sources and references are in the [Chinese README](README.md#使用).
+
+## Limits
+
+The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed, and quantum mechanics is not derived from the I Ching.
+
+## Citation and license
+
+> Chen, C.-T. (2026). From binomial expansion to Gaussian functions to the electrons of the periodic table [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677315
+
+MIT license.

@@ -240,6 +240,10 @@ Two atoms and two spins make four cells for two electrons. Hopping between the c
 
 As the atoms are pulled apart, the share with both electrons on one atom falls from 42.4% to 0.5%, and each electron ends up on its own atom.
 
+### Try it yourself
+
+[`docs/index.html`](docs/index.html) is an interactive page that works offline. Place electrons by clicking cells, see at once which codes they can reach and where the levels are, and pull H₂ apart. The [README](README.en.md) explains how to download it.
+
 ### How to read the pictures
 
 - A level is the result of all collisions **in balance at once**, not of electrons hitting each other one after another in time.
