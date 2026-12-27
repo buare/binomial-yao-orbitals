@@ -6,6 +6,19 @@
 **First author:** Chi-Tsung Chen (buare)  
 **Computation and formalization assistance:** Claude (an AI model by Anthropic), not an author
 
+## About the hexagrams
+
+> Divination is probability that went unrecognized: reason wrapped in superstition.  
+> Aristotle's physics became an authority that could not be questioned: reason turned into superstition.
+
+This work uses only the combinatorial form of the hexagrams: two states, placed in order, changed line by line. It does not use the hexagram or line texts, and it has nothing to do with telling fortunes.
+
+Set fortune-telling aside, and the sixty-four hexagrams leave a fact that anyone can check. Grouped by the number of yang lines, they count 1, 6, 15, 20, 15, 6, 1, which are the coefficients of (x+y)⁶. When yin and yang are equally likely, the number of yang lines follows the binomial distribution, and with more lines it approaches the normal distribution.
+
+A form is neither right nor wrong; it only fits a use well or badly. Aristotle's physics was overturned, but his logical forms passed through Boolean algebra and became the basis of circuits and computers, and Boole knew nothing of circuits. The ancient Greeks knew nothing of electrons, but atomism left behind the habit of breaking things into basic units. In the same way, the ancients knew nothing of quantum mechanics, yet the way electrons occupy orbitals happens to be one that the form of the hexagrams can represent, compute and teach.
+
+The claim here is that **a method can be general**, not that the ancients foresaw modern physics. The formal part is checked by proof, claims about nature are tested against measurement, and the cases that fail are listed as they are.
+
 ## Motivation
 
 The first author had long felt that the traditional hexagram-change diagram, in which twelve "waxing and waning" hexagrams (消息卦) govern the remaining ones, resembles the position of the transition elements in the periodic table. He could not find a way in.

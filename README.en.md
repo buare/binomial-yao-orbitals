@@ -66,7 +66,7 @@ Commands, code examples, data sources and references are in the [Chinese README]
 
 ## Limits
 
-The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed, and quantum mechanics is not derived from the I Ching.
+The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed. Only the combinatorial form of the hexagrams is used, not their texts or divination; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
 ## Citation and license
 
