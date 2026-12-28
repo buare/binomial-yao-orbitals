@@ -30,7 +30,8 @@ No installation and no internet needed; it works on computers and phones. MIT li
 
 1. **No table of coefficients.** All 120 integers of electron repulsion come from binomial coefficients through one formula.
 2. **One multiplication for the energy.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed.
-3. **32 codes for 118 elements.** For the 83 elements that fill in order, the ground state read from one code always agrees with observation. Of the 19 exceptions, only one agrees.
+3. **32 codes for 118 elements.** For the 83 elements that fill in order, the ground state read from one code agrees with observation in every case. Of the 19 exceptions, only one agrees.
+   This is a **consistency check, not a prediction**: the filling order (Rule 9), Hund's rules (Rule 8) and the observed ground states are all inputs. What is checked is whether one code plus two known rules reproduces the textbook result, not whether anything new is derived.
 
 ![The periodic table written in hexagram lines](docs/periodic_table.svg)
 

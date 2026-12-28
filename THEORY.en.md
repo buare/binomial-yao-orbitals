@@ -34,6 +34,12 @@ For n = 6 these are the sixty-four hexagrams, grouped by yang lines as 1, 6, 15,
 
 Here 0 and 1 are symbols, not values to substitute. Setting x=0 and y=1 numerically would only give (x+y)ⁿ = 1.
 
+**This is the occupation number representation of many-body quantum mechanics.** A shell has 2(2ℓ+1)
+spin-orbitals, which is exactly 6 for a p shell, so a six-line code and the p-shell occupation basis
+|n₁n₂…n₆⟩ are the same object, each nᵢ being 0 or 1. This is not an analogy. The standard notation is
+in any text on second quantization. No priority is claimed for the correspondence; what is new here is
+the closed form for the repulsion energy on this basis (Rule 4).
+
 *Lean: `length_words`, `mem_words`, `nodup_words`, `count_words`, for all n.*
 
 ## Rule 2: a shell is a particular n
@@ -259,47 +265,6 @@ Quantum mechanics already has many pictorial languages, such as Feynman diagrams
 
 *Python: `pictures.py`, `test_pictures.py`, `make_pictures.py`. The tests confirm that the picture gives the levels of Rule 7 for every number of electrons in the p shell. This section has no Lean proof.*
 
----
-
-## Generalization: from SU(2) to SU(3)
-
-(x+y)ⁿ is itself an object of group theory. The following is known mathematics, included to show where these rules sit.
-
-### The same 2ⁿ codes can be read in two ways
-
-| Reading | One line stands for | Group | The eight trigrams split into |
-| --- | --- | --- | --- |
-| Spin | the direction of one spin ½ | SU(2) acting on x and y | 4 + 2 + 2 |
-| Occupation | whether one place holds an electron | SU(3) acting on the three places | 1 + 3 + 3̄ + 1 |
-
-Rules 1 to 10 all use the **occupation** reading. The split 1 + 3 + 3̄ + 1 is the grouping 1, 3, 3, 1 by yang lines. Its total is also 8, but it is not the octet of SU(3), so it has nothing to do with the eight gluons.
-
-### Spin reading: splitting by total spin
-
-After like terms are collected, the n+1 terms of (x+y)ⁿ form one spin n/2. Without collecting, the 2ⁿ paths split into several total spins. The multiplicities are differences of neighbouring binomial coefficients:
-
-> total spin n/2 − j occurs C(n, j) − C(n, j−1) times
-
-For n = 6:
-
-| Total spin | 3 | 2 | 1 | 0 |
-| --- | --- | --- | --- | --- |
-| States | 7 | 5 | 3 | 1 |
-| Multiplicity | 1 | 5 | 9 | 5 |
-
-The total is 7 + 25 + 27 + 5 = 64. Rule 6 reads spectral terms from a signed sum of four coefficients, which is the same method applied to L and S together.
-
-### Three variables: SU(3)
-
-Replace two variables by three, and (x+y+z)ⁿ corresponds to SU(3). Let x, y, z be the u, d, s quarks:
-
-- After collecting like terms, (x+y+z)³ has 10 terms, the baryon decuplet.
-- Without collecting there are 27 paths, which split as **27 = 10 + 8 + 8 + 1**.
-
-The invariant of SU(2) is the 2×2 determinant [12]. The invariant of SU(3) is the 3×3 determinant, which is the final 1 above. In general (x₁+…+x_d)ⁿ corresponds to SU(d).
-
-*Python: `test_invariants.py` checks the spin splitting (n = 1 to 14), the decomposition of 27, and 1, 3, 3, 1. This section has no Lean proof.*
-
 ## Where the Gaussian function appears
 
 The same binomial coefficients have two limits, which must not be confused.
@@ -350,7 +315,7 @@ Replace every Gaussian by C(2m, m+j) / C(2m, m) and leave the rest of the method
 
 The two basis sets differ by no more than 0.00001. The ground state is 0.016% above the exact value because the partial waves stop at f; Gaussians give the same error. The resulting ionization energy is 0.90326 Hartree, about 24.58 eV, against 24.59 eV observed.
 
-Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
+Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. What the binomial basis buys is not accuracy but form: the coefficients are all integers, the grid is discrete, and the q-binomial width is fixed, so no floating-point integral tables are needed. For higher accuracy, use Gaussians. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
 
 *Python: `atoms.py`, `test_atoms.py`, `helium.py`. This section is numerical and has no Lean proof.*
 
@@ -360,5 +325,58 @@ Binomial coefficients can therefore replace Gaussians in atomic calculations. Th
 - **When to change shells.** The order in Rule 9 is an input, and 19 exceptional elements do not follow it.
 - **Details of heavy elements.** Spin–orbit coupling is not included.
 - **Deviations from experiment.** The 2 : 3 ratio (0.667) of Rule 7 is a single-configuration approximation. The observed value is 0.648 for phosphorus and only 0.500 for nitrogen.
+  The direction of the deviation can be explained. The terms of p³ are ⁴S, ²D and ²P, while p⁵ has only ²P,
+  so under configuration interaction with p⁵ **only ²P has a partner**: ²P is pushed down and the ratio falls.
+  Reaching the observed values needs ²P lowered by 1.50 F₂ for nitrogen and 0.17 F₂ for phosphorus, a factor
+  of 8.9, consistent with the first-row anomaly in which 2s and 2p have no inner p to be orthogonal to and so
+  overlap strongly. For nitrogen F₂ = 2136 cm⁻¹ (fixed by ²D−⁴S = 9F₂), so δ = 3204 cm⁻¹ = 0.40 eV; the
+  2s²→2p² double excitation costs about 22 eV (NIST places 2s2p⁴ ⁴P at 88107 cm⁻¹, about 10.9 eV for one
+  promotion), which gives a required coupling V ≈ 3.0 eV, a normal size for R¹(2s2s,2p2p) in the first row.
+  **This is an order-of-magnitude plausibility check, not a calculation**: no radial integral is computed here,
+  and radial quantities are outside these rules by construction. Levels from
+  [NIST ASD](https://physics.nist.gov/PhysRefData/Handbook/Tables/nitrogentable5.htm).
 
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
+
+---
+
+## Appendix: from SU(2) to SU(3)
+
+(x+y)ⁿ is itself an object of group theory. The following is known mathematics, included to show where these rules sit.
+
+### The same 2ⁿ codes can be read in two ways
+
+| Reading | One line stands for | Group | The eight trigrams split into |
+| --- | --- | --- | --- |
+| Spin | the direction of one spin ½ | SU(2) acting on x and y | 4 + 2 + 2 |
+| Occupation | whether one place holds an electron | SU(3) acting on the three places | 1 + 3 + 3̄ + 1 |
+
+Rules 1 to 10 all use the **occupation** reading. The split 1 + 3 + 3̄ + 1 is the grouping 1, 3, 3, 1 by yang lines. Its total is also 8, but it is not the octet of SU(3), so it has nothing to do with the eight gluons.
+
+### Spin reading: splitting by total spin
+
+After like terms are collected, the n+1 terms of (x+y)ⁿ form one spin n/2. Without collecting, the 2ⁿ paths split into several total spins. The multiplicities are differences of neighbouring binomial coefficients:
+
+> total spin n/2 − j occurs C(n, j) − C(n, j−1) times
+
+For n = 6:
+
+| Total spin | 3 | 2 | 1 | 0 |
+| --- | --- | --- | --- | --- |
+| States | 7 | 5 | 3 | 1 |
+| Multiplicity | 1 | 5 | 9 | 5 |
+
+The total is 7 + 25 + 27 + 5 = 64. Rule 6 reads spectral terms from a signed sum of four coefficients, which is the same method applied to L and S together.
+
+### Three variables: SU(3)
+
+Replace two variables by three, and (x+y+z)ⁿ corresponds to SU(3). Let x, y, z be the u, d, s quarks:
+
+- After collecting like terms, (x+y+z)³ has 10 terms, the baryon decuplet.
+- Without collecting there are 27 paths, which split as **27 = 10 + 8 + 8 + 1**.
+
+The invariant of SU(2) is the 2×2 determinant [12]. The invariant of SU(3) is the 3×3 determinant, which is the final 1 above. In general (x₁+…+x_d)ⁿ corresponds to SU(d).
+
+*Python: `test_invariants.py` checks the spin splitting (n = 1 to 14), the decomposition of 27, and 1, 3, 3, 1. This section has no Lean proof.*
+
+*This section is a cross-reference to known mathematics. Rules 1 to 10 do not depend on it; it is in an appendix because it is not needed for the main text.*
