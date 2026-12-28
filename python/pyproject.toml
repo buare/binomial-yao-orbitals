@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yao-orbitals"
-version = "0.2.0"
+version = "0.3.0"
 description = "From binomial expansion to Gaussian functions to electrons in the periodic table, written as binary occupation strings"
 requires-python = ">=3.10"
 license = "MIT"

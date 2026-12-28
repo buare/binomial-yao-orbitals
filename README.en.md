@@ -58,6 +58,8 @@ The first five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
+| [`data/np3_ions.csv`](data/np3_ions.csv) | Observed levels of 19 p³ atoms and ions |
+| [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 
 Commands, code examples, data sources and references are in the [Chinese README](README.md#使用).
 

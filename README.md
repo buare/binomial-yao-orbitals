@@ -60,6 +60,8 @@ No installation and no internet needed; it works on computers and phones. MIT li
 | [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
+| [`data/np3_ions.csv`](data/np3_ions.csv) | 19 個 p³ 原子與離子的實測能階 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 
 ## 使用
 
