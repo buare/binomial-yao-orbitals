@@ -354,7 +354,7 @@ The energies in this limit are not new; [Friesecke and Goddard](https://arxiv.or
 
 The 3p³ shell of phosphorus and ions such as S⁺ can be treated in the same way, but n = 3 also has 3d, so all states of five electrons in 3s, 3p and 3d must be solved together. The limit is **0.5952**.
 
-Spin–orbit coupling must first be removed from the observed values. The method is the diagonal sum of Rule 6: within p³, J = 5/2 has only ²D and J = 1/2 has only ²P, so these are unaffected, while the three levels with J = 3/2 push one another but keep their sum.
+Spin–orbit coupling must first be removed from the observed values. The method is the diagonal sum of Rule 6: within p³, J = 5/2 has only ²D and J = 1/2 has only ²P, so one-electron spin–orbit coupling does not affect them, while the three levels with J = 3/2 push one another but keep their sum.
 
 | 2p³ | N | O⁺ | F²⁺ | Ne³⁺ | Na⁴⁺ | Mg⁵⁺ | Si⁷⁺ | S⁹⁺ | Ar¹¹⁺ | Ca¹³⁺ | Fe¹⁹⁺ | Limit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -379,7 +379,14 @@ For each ion the Dirac equation is solved, and all states of 2s²2p³ and 2p⁵ 
 
 Once relativity is subtracted, the rise is gone: from the neon ion onward the ratio falls steadily, in the direction of 0.4933.
 
-There are two causes. The relativistic correction is larger for 2s than for 2p, which moves 2p⁵ further away and weakens the mixing. The magnetic interaction between electrons contributes more: of the 0.056 at iron, about 0.035 comes from the Breit interaction.
+There are two causes. Of the 0.056 at iron, about 0.021 comes from the first and about 0.035 from the second:
+
+- **One-electron corrections act only indirectly.** Every state of one configuration has the same number of 2s and 2p electrons, so their energy corrections shift all states together and leave the intervals unchanged, while spin–orbit coupling is removed by the method above. With 2s²2p³ alone, one-electron corrections change the ratio by only 0.001. Nearly all their effect passes through 2p⁵: the correction is larger for 2s than for 2p, which moves 2p⁵ further away and weakens the mixing.
+- **The Breit interaction changes the intervals directly.** It acts between two electrons and depends on their states, so it does not shift all states together. With 2s²2p³ alone, it changes the ratio by 0.041.
+
+The share of the Breit interaction is large not because it is stronger than the one-electron corrections, but because most of the latter cancel.
+
+The Breit interaction also depends on spin directions and moves the levels with J = 5/2 and J = 1/2. The method above therefore removes one-electron spin–orbit coupling but not this part. Of the 0.041 at iron, about 40% is a shift of the terms themselves, and about 60% comes from different shifts for different J. Observation and calculation are treated by the same method, so the subtraction still holds, but the observed 0.559 of iron in the table should not be read as a pure ratio of term intervals.
 
 **Limits.** The model leaves out electron correlation beyond n = 2, so its own ratio is too low: 0.520 at iron against 0.559 observed, and further off for nitrogen. What can be relied on is the difference of the two calculations, not the ratio itself. The four excited levels of iron agree with observation to within 1.4%. With other choices of orbitals the effect at iron lies between 0.054 and 0.061, which does not change the conclusion. For the lightest cases, nitrogen to neon, the remainder still rises; that belongs to electron correlation and is not explained here.
 
@@ -387,7 +394,7 @@ Configuration mixing therefore accounts for the direction of the deviation and t
 
 Levels are from [NIST ASD](https://physics.nist.gov/asd); see [`np3_ions.csv`](data/np3_ions.csv). In Ca⁵⁺ and Ti⁷⁺ the doublets have an undetermined common offset from ⁴S, so they are left out of the table.
 
-*Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `np3_relativity.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
+*Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `np3_relativity.py`, `np3_magnetic.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
 
 ## Generalization: how relativity distorts (x+y)ⁿ
 

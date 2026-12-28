@@ -197,8 +197,8 @@ def _fock_space():
     return val, a, ix, n2s[keep], spaces
 
 
-def levels(Z, alpha=ALPHA, breit=True):
-    """2s2 2p3 的能階 (4S3/2, 2D3/2, 2D5/2, 2P1/2, 2P3/2)，單位 Hartree。"""
+def levels(Z, alpha=ALPHA, breit=True, mixing=True):
+    """2s2 2p3 的能階 (4S3/2, 2D3/2, 2D5/2, 2P1/2, 2P3/2)，單位 Hartree。mixing=False 時不混入 2p5。"""
     g = Grid(Z)
     r, rho = g.r, density(Z, g)
     exchange = (3 / np.pi * rho / (4 * np.pi * r * r)) ** (1 / 3)     # 局部交換位能
@@ -220,6 +220,8 @@ def levels(Z, alpha=ALPHA, breit=True):
         if i != j and k != l:
             H += 0.5 * v[i, j, k, l] * pair[i, j].T @ pair[k, l]
     H, found = H[ix], {}
+    if not mixing:
+        H = np.where((n2s == 0)[:, None] == (n2s == 0), H, 0.0)
     for J, U in spaces.items():
         x, c = np.linalg.eigh(U.T @ H @ U)
         weight = ((U @ c)[n2s == 0] ** 2).sum(0)

@@ -19,6 +19,9 @@ test = ["pytest", "sympy>=1.12", "numpy", "scipy"]
 [project.scripts]
 yao = "yao_orbitals.__main__:main"
 
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
