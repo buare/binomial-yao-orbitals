@@ -9,12 +9,15 @@ authors:
   - family-names: Chen
     given-names: Chi-Tsung
     alias: buare
-doi: 10.5281/zenodo.25677315
+doi: 10.5281/zenodo.25718361
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25677315
-    description: "所有版本（永遠指向最新版）"
+    value: 10.5281/zenodo.25718361
+    description: "0.3.0 版起的所有版本（永遠指向最新版）"
+  - type: doi
+    value: 10.5281/zenodo.25718362
+    description: "0.3.0 版"
   - type: doi
     value: 10.5281/zenodo.25677316
-    description: "0.1.0 版"
+    description: "0.1.0 版（另一筆紀錄）"
 repository-code: "https://github.com/buare/binomial-yao-orbitals"

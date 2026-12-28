@@ -2,7 +2,7 @@
 
 # From binomial expansion to Gaussian functions to the electrons of the periodic table
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677315-blue)](https://doi.org/10.5281/zenodo.25677315)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25718361-blue)](https://doi.org/10.5281/zenodo.25718361)
 
 Author: Chi-Tsung Chen (buare)
 
@@ -75,6 +75,8 @@ The physical content is that of standard quantum mechanics. The size of the ener
 
 ## Citation and license
 
-> Chen, C.-T. (2026). From binomial expansion to Gaussian functions to the electrons of the periodic table [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677315
+> Chen, C.-T. (2026). From binomial expansion to Gaussian functions to the electrons of the periodic table [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25718361
+
+This DOI always points to the latest version on Zenodo. Version 0.3.0 is [10.5281/zenodo.25718362](https://doi.org/10.5281/zenodo.25718362). Version 0.1.0 is a separate record, [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316), which is no longer updated; the older DOI printed inside the 0.3.0 archive points to that record.
 
 MIT license.

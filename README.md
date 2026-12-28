@@ -4,7 +4,7 @@
 
 **From binomial expansion to Gaussian functions to the electrons of the periodic table**
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677315-blue)](https://doi.org/10.5281/zenodo.25677315)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25718361-blue)](https://doi.org/10.5281/zenodo.25718361)
 
 作者：Chi-Tsung Chen（buare）
 
@@ -111,6 +111,6 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 
 ## 引用與授權
 
-> Chen, C.-T. (2026). 從二項式的各級展開到高斯函數，再到週期表中電子的表示 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25677315
+> Chen, C.-T. (2026). 從二項式的各級展開到高斯函數，再到週期表中電子的表示 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25718361
 
-這個 DOI 永遠指向 Zenodo 上的最新版；0.1.0 版是 [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316)。機器可讀的格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權。
+這個 DOI 永遠指向 Zenodo 上的最新版；0.3.0 版是 [10.5281/zenodo.25718362](https://doi.org/10.5281/zenodo.25718362)。0.1.0 版在另一筆紀錄 [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316)，不再更新；0.3.0 壓縮檔內寫的舊 DOI 指向那一筆。機器可讀的格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權。
