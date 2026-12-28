@@ -8,9 +8,6 @@
 
 ## About the hexagrams
 
-> Divination is probability that went unrecognized: reason wrapped in superstition.  
-> Aristotle's physics became an authority that could not be questioned: reason turned into superstition.
-
 This work uses only the combinatorial form of the hexagrams: two states, placed in order, changed line by line. It does not use the hexagram or line texts, and it has nothing to do with telling fortunes.
 
 Set fortune-telling aside, and the sixty-four hexagrams leave a fact that anyone can check. Grouped by the number of yang lines, they count 1, 6, 15, 20, 15, 6, 1, which are the coefficients of (x+y)⁶. When yin and yang are equally likely, the number of yang lines follows the binomial distribution, and with more lines it approaches the normal distribution.
@@ -102,3 +99,8 @@ The division of work in this project was as follows:
 | Deciding what to adopt, and responsibility for the content | buare |
 
 This is one case of collaboration. It shows that human questions could not be left out here, but a single case is not enough to draw conclusions about the job market as a whole.
+
+## Closing
+
+> Divination is probability that went unrecognized: reason wrapped in superstition.  
+> Aristotle's physics became an authority that could not be questioned: reason turned into superstition.
