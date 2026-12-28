@@ -389,6 +389,94 @@ Levels are from [NIST ASD](https://physics.nist.gov/asd); see [`np3_ions.csv`](d
 
 *Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `np3_relativity.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
 
+## Generalization: how relativity distorts (x+y)ⁿ
+
+Relativity changes neither the rule of expansion nor the number of codes. It changes **the weight of each line**.
+
+### A weight on every y
+
+Write (x+y)ⁿ as a product of n brackets, and multiply the y of bracket i by q to the power eᵢ:
+
+> (x + y·q^e₁)(x + y·q^e₂) … (x + y·q^eₙ)
+
+Each eᵢ is an integer that records how many units of energy the line gains. Setting q = 1 gives back (x+y)ⁿ. This is the same device as the markers t and z of Rule 6.
+
+For spin–orbit coupling the unit is ζ/2. In a shell of angular momentum ℓ, 2ℓ+2 lines gain ℓ units each and 2ℓ lines lose ℓ+1 units each:
+
+| Shell | Without relativity | With spin–orbit coupling |
+| --- | --- | --- |
+| p | (x+y)⁶ | (x+yq)⁴ (x+yq⁻²)² |
+| d | (x+y)¹⁰ | (x+yq²)⁶ (x+yq⁻³)⁴ |
+| f | (x+y)¹⁴ | (x+yq³)⁸ (x+yq⁻⁴)⁶ |
+
+### The coefficients split
+
+For the p shell, 1, 6, 15, 20, 15, 6, 1 becomes:
+
+| Electrons | Coefficient |
+| --- | --- |
+| 1 | 4q + 2q⁻² |
+| 2 | 6q² + 8q⁻¹ + q⁻⁴ |
+| 3 | 4q³ + 12 + 4q⁻³ |
+| 4 | q⁴ + 8q + 6q⁻² |
+| 5 | 2q² + 4q⁻¹ |
+
+The integers in each row still add up to 6, 15, 20, 15, 6. In general, two rows of Pascal's triangle are multiplied:
+
+> coefficient of yᵏ = Σₐ C(2ℓ+2, a) · C(2ℓ, k−a) · q^( ℓa − (ℓ+1)(k−a) )
+
+### Integers become decimals
+
+When q is given a value, the coefficients are no longer integers. They are weighted sums, not numbers of codes. The distortion follows three rules:
+
+1. **The first power cancels.** The eᵢ add up to 0, so near q = 1 there is no change of first order.
+2. **The second order is again a binomial coefficient.** With q = exp(h) and h small,
+
+   > C(n,k) → C(n,k) + ℓ(ℓ+1)(2ℓ+1) · C(n−2, k−1) · h²
+
+   For the p shell the increases are 6, 24, 36, 24, 6 times h². The middle is distorted most, and the 1 at each end does not change.
+3. **The left–right symmetry changes.** Exchanging all yin and yang replaces q by 1/q, so the 6 at one side no longer equals the 6 at the other. This is the form Rule 5 takes with relativity.
+
+For nitrogen and some ions, take the distance from ⁴S to ²D as the ruler and let h be one unit divided by the ruler:
+
+| | q | Coefficients |
+| --- | --- | --- |
+| Without relativity | 1 | 1, 6, 15, 20, 15, 6, 1 |
+| N | 1.002 | 1, 6.000, 15.000, 20.000, 15.000, 6.000, 1 |
+| S⁹⁺ | 1.051 | 1, 6.014, 15.058, 20.088, 15.059, 6.015, 1 |
+| Ca¹³⁺ | 1.111 | 1, 6.06, 15.26, 20.40, 15.27, 6.07, 1 |
+| Fe¹⁹⁺ | 1.285 | 1, 6.35, 16.50, 22.37, 16.64, 6.42, 1 |
+
+The value of q depends on the choice of ruler and is not a constant of nature. The integer powers do not depend on it.
+
+### Seen in the original codes
+
+The original six lines are divided by spin into a lower and an upper half, 3+3. The new division is 4+2. Both describe the same 64 codes, and they are related as follows:
+
+- Each line gains an integer of its own: 1, 0, −1 in the lower half and −1, 0, 1 in the upper half.
+- There is one new arrow: a yang line of direction m in the lower half can flip to m+1 in the upper half. The square of its strength is (ℓ−m)(ℓ+m+1), which is always 2 in the p shell.
+- After such flips the number of yang lines in each half is no longer fixed. Only the total angular momentum is conserved.
+
+In the new group of four, the shares of the two spins follow from the addition rule of Pascal's triangle: 1, 3, 3, 1 = (1, 2, 1, 0) + (0, 1, 2, 1). The middle 3 = 2 + 1 gives 2/3 and 1/3.
+
+### Other deformations
+
+| Deformation | Method | Still a product? |
+| --- | --- | --- |
+| None | equal weights, (x+y)ⁿ | yes |
+| Magnetic field (orbital part only) | weights m = ℓ, …, −ℓ; each half gives q-binomial coefficients | yes |
+| Spin–orbit coupling | weights ℓ and −(ℓ+1) | yes |
+| 2s and 2p together | the eight lines of n = 2 in a hydrogen-like ion, unit α²Z⁴/128: (x+yq⁻⁵)⁴ (x+yq⁻¹)⁴ | yes |
+| Electron repulsion (Rule 4), Breit interaction | weights **between two lines** | no |
+
+In the first four, the lines are independent and each contributes one bracket. The last cannot be split into n brackets. It must be computed code by code, and it has arrows, so a matrix must be solved.
+
+A real atom has both spin–orbit coupling and electron repulsion. The first is simplest in 4+2 and the second in 3+3. No division makes both simple, so the levels must be solved together. Light atoms are close to 3+3, and heavier ones move toward 4+2. The table of coefficients above contains spin–orbit coupling only. It shows how the expansion is distorted and should not be read as energy levels.
+
+**Limits.** The integer powers come from angular momentum; this is the known jj coupling in another notation. The size of ζ comes from the radial equation and the speed of light, which are outside these rules. Nor is relativity caused by the binomial expansion.
+
+*Python: `weighted.py`, `test_weighted.py`, `np3_weights.py`. This section has no Lean proof.*
+
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
 ---
