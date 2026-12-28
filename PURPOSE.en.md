@@ -28,7 +28,19 @@ This row of numbers was already written down in two places in Song-dynasty China
 - **In the study of the I Ching:** the [hexagram-change diagram (卦變圖)](https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BA%8F) in Zhu Xi's *Zhouyi Benyi* (Zhu Xi, 1130–1200) groups the hexagrams by their yin and yang lines and states that there are six with one, fifteen with two, and twenty with three.
 - **In mathematics:** the triangle of Jia Xian (11th century), recorded by Yang Hui in 1261, lists the [binomial coefficients from power zero to power six](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf). Its last row is 1, 6, 15, 20, 15, 6, 1, and it was used to extract higher roots.
 
-**In practice the ancients used a procedure in which yin and yang were equally likely, and the study of the I Ching and mathematics each arrived at the same row of numbers.** In the Qing dynasty two friends joined these lines. Wang Lai (汪萊, 1768–1813) studied combinations with hexagram figures as his model, without limiting them to six lines, and Jiao Xun (焦循, 1763–1820) produced an ordering of the 64 hexagrams by algebra (see [Bréard 2024](https://doi.org/10.3726/ZhouyiStudies11_171)).
+**In practice the ancients used a procedure in which yin and yang were equally likely, and the study of the I Ching and mathematics each arrived at the same row of numbers.** In the Qing dynasty these two lines were joined, and more than once (for all of the following see [Bréard 2024](https://doi.org/10.3726/ZhouyiStudies11_171)):
+
+- **Chen Houyao (陳厚耀, 1648–1722), *Cuozong fayi*** already took the lines of a hexagram as an abstract model for combinatorial problems, stacking one line at a time and multiplying 2 × 2 × … up to 2⁶ = 64, and stated plainly that the *Nine Chapters* lacked any method of this kind.
+- **Wang Lai (汪萊, 1768–1813), *Dijian shuli* (1799)** studied combinations with hexagram figures as his model, without limiting them to six lines. He obtained the total number of line mutations of one hexagram, C¹₆ + … + C⁶₆ = 63, by the recursion Sₖ = 2Sₖ₋₁ + 1.
+- **Jiao Xun (焦循, 1763–1820), *Jiajian chengchu shi* (1797)** went furthest. He read
+
+  (a+b)⁶ = 1a⁶ + 6a⁵b + 15a⁴b² + 20a³b³ + 15a²b⁴ + 6ab⁵ + 1b⁶
+
+  directly as the number of ways a hexagram can mutate: starting from six Jia lines (Qian), zero mutated lines in one way, one in six ways, two in fifteen ways, and so on, and from this he produced an ordering of the 64 hexagrams. His own note reads "this carries the signification of hexagrams which end with 64".
+
+**That is the layering by number of yang lines that this package uses, and Jiao Xun had already produced it from the binomial coefficients in 1797.** So neither "the lines of a hexagram are combinations" nor "group them by the number of yang lines" originates here. This work starts from the hexagram-change diagram and carries that line further, to Gaussian functions and electron occupation, and formalizes it.
+
+Bréard also notes where they stopped: Wang Lai and Jiao Xun were close friends, yet Wang never connected his own calculation to the arithmetic triangle, neither text contains 1023 = 2¹⁰ − 1 or any generalization such as Sₙ = 2ⁿ − 1, and neither normalizes the coefficients into probabilities.
 
 The idea that hexagrams are combinations is therefore not new here. This work began from the hexagram-change diagram, and what it does is follow the same line further, to Gaussian functions and to the way electrons occupy orbitals.
 
