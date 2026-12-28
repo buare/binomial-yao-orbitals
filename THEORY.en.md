@@ -107,6 +107,8 @@ Applying the binomial theorem once to each bracket gives the three factors C(2�
 
 When the monomials in each pair of variables are normalized to unit length, the coefficients of this invariant are the **3j symbols** of quantum mechanics, the symmetric form of the Clebsch–Gordan coefficients. Rule 3 is therefore equivalent to a known result and is not new physics. Its advantage is that it needs only Pascal's triangle.
 
+**Earlier work.** Deriving these coefficients from invariants goes back to van der Waerden, *Die gruppentheoretische Methode in der Quantenmechanik* (1932). Ritchie ([2011](https://tel.archives-ouvertes.fr/tel-00587962), 2018) has written them as a sum of products of three binomial coefficients, and Donley and Kim ([arXiv:1707.03022](https://arxiv.org/abs/1707.03022)) compute them with Pascal's recurrence. The various forms are collected in [arXiv:2011.05184](https://arxiv.org/abs/2011.05184). What this document adds is the direct application to the repulsion within one shell, arranged as line weights for hand calculation.
+
 *Lean: `p_from_binomials`, `d_from_binomials`, `f_from_binomials`, `top_weight_binomial`. Python also checks the values against 3j symbols, and expands the three brackets to compare them with R(a,b) term by term.*
 
 ## Rule 4: each half-code keeps two numbers
@@ -157,6 +159,8 @@ In each bracket replace y by y·tᵐ·zˢ, where m is the orientation of that li
 The number of spectral terms (L, S) is a signed sum of four coefficients. Here S is counted in units of one half:
 
 > c(L, S) − c(L+1, S) − c(L, S+2) + c(L+1, S+2)
+
+**Earlier work.** Deriving spectral terms from generating functions was proposed by [Curl and Kilpatrick (1960)](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory). Hyde (*J. Chem. Educ.* **52**, 87, 1975) compares it with tabulation in a teaching article.
 
 | Configuration | Terms |
 | --- | --- |

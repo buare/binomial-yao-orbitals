@@ -66,6 +66,9 @@ Commands, code examples, data sources and references are in the [Chinese README]
 ## Main references
 
 - J. C. Slater, [The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293), *Phys. Rev.* **34**, 1293 (1929)
+- Spectral terms from generating functions: R. F. Curl Jr. and J. E. Kilpatrick, [Atomic Term Symbols by Group Theory](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory), *Am. J. Phys.* **28**, 357 (1960); K. E. Hyde, *J. Chem. Educ.* **52**, 87 (1975)
+- 3j coefficients from invariants and binomials: B. L. van der Waerden, *Die gruppentheoretische Methode in der Quantenmechanik* (1932); D. Ritchie ([2011](https://tel.archives-ouvertes.fr/tel-00587962)); R. W. Donley Jr. and W. G. Kim, [arXiv:1707.03022](https://arxiv.org/abs/1707.03022); an overview is in [arXiv:2011.05184](https://arxiv.org/abs/2011.05184)
+- An earlier comparison of hexagrams with the periodic table: 雷元星 (Lei Yuanxing), [blog article in Chinese](https://blog.sina.com.cn/s/blog_4a47c67301000525.html) (2006). It compares the sizes of electron shells and works differently from this project
 - Exact helium energies: [arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
 - Energy formulas for pⁿ and fⁿ: [arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
 

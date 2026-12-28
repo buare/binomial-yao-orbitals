@@ -104,6 +104,8 @@ R(a,b) 不是湊出來的，它是一個**代數不變量**的展開係數。
 
 把每組變數的單項式依長度歸一化，這個不變量的係數就是量子力學的 **3j 符號**，也就是 Clebsch–Gordan 係數的對稱寫法。所以規則 3 等同於已知結果，不是新的物理；好處是只用到巴斯卡三角形。
 
+**前人的工作。** 用不變量推導這些係數，出自 van der Waerden 的《Die gruppentheoretische Methode in der Quantenmechanik》（1932）。把它們寫成三個二項式係數相乘再相加，Ritchie（[2011](https://tel.archives-ouvertes.fr/tel-00587962)、2018）已經做過；Donley 與 Kim（[arXiv:1707.03022](https://arxiv.org/abs/1707.03022)）用巴斯卡遞迴計算。各種寫法的整理見 [arXiv:2011.05184](https://arxiv.org/abs/2011.05184)。本文的部分是直接套到同一殼層的電子互斥，並整理成手算的爻權重。
+
 *Lean：`p_from_binomials`、`d_from_binomials`、`f_from_binomials`、`top_weight_binomial`。Python 另以 3j 符號核對，並展開三個括號，逐項比對 R(a,b)。*
 
 ## 規則 4：每個半卦只留兩個數
@@ -154,6 +156,8 @@ s(半卦) 是其中各對陽爻的成對值之和，w(半卦) 是各陽爻的權
 光譜項 (L, S) 的個數是四個係數的加減，這裡的 S 以 2 倍計：
 
 > c(L, S) − c(L+1, S) − c(L, S+2) + c(L+1, S+2)
+
+**前人的工作。** 以生成函數推導光譜項，[Curl 與 Kilpatrick（1960）](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory)已經提出；Hyde（*J. Chem. Educ.* **52**, 87, 1975）在教學文章中比較過這個方法與逐一列表的方法。
 
 | 組態 | 光譜項 |
 | --- | --- |

@@ -100,6 +100,9 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 - 清代以卦爻研究組合：A. Bréard，[Divination with Hexagrams as Combinatorial Practice](https://doi.org/10.3726/ZhouyiStudies11_171)，*Zhouyi Studies* 1 (2024) 171–189
 - 賈憲三角：[莊國彰，〈賈憲三角及其應用〉](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf)
 - 斯萊特行列式與對角和規則：J. C. Slater，[The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293)，*Phys. Rev.* **34**, 1293 (1929)
+- 以生成函數推導光譜項：R. F. Curl Jr.、J. E. Kilpatrick，[Atomic Term Symbols by Group Theory](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory)，*Am. J. Phys.* **28**, 357 (1960)；K. E. Hyde，*J. Chem. Educ.* **52**, 87 (1975)
+- 以不變量與二項式表示 3j 係數：B. L. van der Waerden，*Die gruppentheoretische Methode in der Quantenmechanik*（1932）；D. Ritchie（[2011](https://tel.archives-ouvertes.fr/tel-00587962)）；R. W. Donley Jr.、W. G. Kim，[arXiv:1707.03022](https://arxiv.org/abs/1707.03022)；整理見 [arXiv:2011.05184](https://arxiv.org/abs/2011.05184)
+- 以卦比對元素週期表的先例：雷元星，[〈伏羲的元素周期律〉](https://blog.sina.com.cn/s/blog_4a47c67301000525.html)（2006），比對的是電子層的數目，作法與本專案不同
 - 對角和規則的教學說明：[MIT 5.73 講義](https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/1a8c595d7c95840fda2a6f9744bd972a_MIT5_73F18_Lec35.pdf)
 - 氦的精確能量：[arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
 - 離散諧振子與氫原子模型：[arXiv:quant-ph/0401087](https://arxiv.org/abs/quant-ph/0401087)
