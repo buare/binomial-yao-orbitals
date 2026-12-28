@@ -6,7 +6,9 @@
 
 Author: Chi-Tsung Chen (buare)
 
-Expand (x+y)ⁿ without collecting like terms, and each path is a stack of n lines like an I Ching hexagram: a solid line is an electron, a broken line is an empty place. For n = 2, 6, 10 and 14 these are exactly the s, p, d and f shells. Starting from here, ten rules give the electron repulsion energies, spectral terms, ground states and periodic table, and turn the calculation into pictures.
+Expand (x+y)ⁿ without collecting like terms, and each path is a string of 0s and 1s: 1 is an electron, 0 is an empty place. For n = 2, 6, 10 and 14 these are exactly the s, p, d and f shells. This is the occupation number representation of quantum mechanics. Starting from here, ten rules organize the electron repulsion energies, spectral terms, ground states and periodic table, and turn the calculation into pictures.
+
+The drawing is borrowed from the I Ching: 1 is a solid line and 0 is a broken line. A traditional hexagram has six lines, which matches the p shell; 2, 10 and 14 lines are an extension. Only the form is used, not the texts or divination; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
 **The full derivation is in [`THEORY.en.md`](THEORY.en.md).**
 
@@ -29,15 +31,15 @@ No installation and no internet needed; it works on computers and phones. MIT li
 ## Three main simplifications
 
 1. **No table of coefficients.** All 120 integers of electron repulsion come from binomial coefficients through one formula.
-2. **One multiplication for the energy.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed.
-3. **32 codes for 118 elements.** For the 83 elements that fill in order, the ground state read from one code agrees with observation in every case. Of the 19 exceptions, only one agrees.
+2. **One multiplication for the energy.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed. Splitting the two halves has precedents; see [Rule 4](THEORY.en.md).
+3. **32 codes for 118 elements.** These are the 32 columns of the long-form periodic table. For the 83 elements that fill in order, the ground state read from one code agrees with observation in every case. Of the 19 exceptions, only one agrees.
    This is a **consistency check, not a prediction**: the filling order (Rule 9), Hund's rules (Rule 8) and the observed ground states are all inputs. What is checked is whether one code plus two known rules reproduces the textbook result, not whether anything new is derived.
 
 ![The periodic table written in hexagram lines](docs/periodic_table.svg)
 
 ## Turning algorithms into pictures
 
-A code is where the electrons stand, and an arrow is a collision of two electrons. Solving the equation means seeing how the codes exchange.
+A code is where the electrons stand, and an arrow is a collision of two electrons. The picture draws the matrix and helps in understanding it; the levels still come from solving the equation.
 
 ![Three hexagrams and three levels of nitrogen](docs/pictures/3_nitrogen_en.png)
 
@@ -67,7 +69,7 @@ Commands, code examples, data sources and references are in the [Chinese README]
 
 ## Limits
 
-The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed. Only the combinatorial form of the hexagrams is used, not their texts or divination; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
+The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed. Ratios without adjustable parameters can be compared directly with experiment. One is the 2 : 3 (0.667) of p³, for which nitrogen is observed at only 0.500; the cause and a test with ions are in [THEORY](THEORY.en.md#why-2--3-becomes-close-to-1--2).
 
 ## Citation and license
 

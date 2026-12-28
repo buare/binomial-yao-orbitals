@@ -30,7 +30,7 @@ Without collecting terms, (x+y)² is xx + xy + yx + yy. Write x as 0 (yin, an em
 - (x+y)ⁿ has 2ⁿ paths. They are exactly all the n-yao codes, with no repeats.
 - C(n,k) codes have k yang lines. This is the coefficient obtained by collecting like terms.
 
-For n = 6 these are the sixty-four hexagrams, grouped by yang lines as 1, 6, 15, 20, 15, 6, 1.
+For n = 6 these are the sixty-four hexagrams, grouped by yang lines as 1, 6, 15, 20, 15, 6, 1. A traditional hexagram has exactly six lines and so matches the p shell; codes of 2, 10 and 14 lines are an extension of the same drawing.
 
 Here 0 and 1 are symbols, not values to substitute. Setting x=0 and y=1 numerically would only give (x+y)ⁿ = 1.
 
@@ -202,7 +202,7 @@ These are Hund's rules rewritten as line counts.
 
 Shells are ordered by increasing n+ℓ, with smaller n first when tied (here n is the principal quantum number). Each element is written as its principal quantum number plus the code of the last shell filled. Nitrogen is `2p 111000` and iron is `3d 1111110000`.
 
-- s, p, d and f have 2+6+10+14 = **32 codes** in total, enough for all 118 elements. Elements of the same group share a code.
+- s, p, d and f have 2+6+10+14 = **32 codes** in total, enough for all 118 elements. These 32 are the 32 columns of the long-form periodic table, so elements of the same group share a code when shells fill in order. Helium is an exception: a code records only the last shell filled, so helium is `1s 11`, the same code as `2s 11` of group 2, although chemically it belongs to group 18.
 - A new period starts at the first electron of each s shell. The starting points are 1, 3, 11, 19, 37, 55, 87.
 
 Comparison with the observed ground states of elements 1–102:
@@ -343,15 +343,35 @@ Rule 7 looks at the single configuration 2s²2p³. When the nuclear charge Z is 
 | Rule 7, one configuration | 0.6667 |
 | With 2p⁵, limit of large Z | **0.4933** |
 | Nitrogen, observed | 0.500 |
-| Oxygen ion O⁺, observed ([NIST](https://pml.nist.gov/PhysRefData/Handbook/Tables/oxygentable6.htm)) | 0.509 |
 
 Raising the nuclear charge therefore does not bring the ratio back to 2 : 3. Without relativistic effects, the limit is 0.4933.
 
-**Limits.** This is the limit of large Z, not a calculation of neutral nitrogen. To first order the intervals of neutral nitrogen are far off: ²D−⁴S comes out as 0.221 Hartree against 0.088 observed. In neutral nitrogen, adding 2p⁵ alone also overshoots: the energies of a [minimal configuration model](https://arxiv.org/abs/0905.1236) give 0.28. The closeness of 0.500 to 0.4933 for nitrogen is therefore not a verification. The proper test is ions that also have seven electrons. Phosphorus belongs to n = 3 and involves 3d; it is not calculated here.
+**Limits.** This is the limit of large Z, not a calculation of neutral nitrogen. To first order the intervals of neutral nitrogen are far off: ²D−⁴S comes out as 0.221 Hartree against 0.088 observed. In neutral nitrogen, adding 2p⁵ alone also overshoots: the energies of a [minimal configuration model](https://arxiv.org/abs/0905.1236) give 0.28. The closeness of 0.500 to 0.4933 for nitrogen is therefore not a verification. The proper test is ions that also have seven electrons; see below.
 
 The energies in this limit are not new; [Friesecke and Goddard](https://arxiv.org/abs/0807.0628) have computed them. That configuration mixing moves the interval ratios away from Slater's values was discussed for oxygen ions by [Hartree and Swirles (1937)](https://doi.org/10.1017/S0305004100019587).
 
-*Python: `nitrogen_limit.py`, `test_nitrogen_limit.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
+### Testing with ions
+
+The 3p³ shell of phosphorus and ions such as S⁺ can be treated in the same way, but n = 3 also has 3d, so all states of five electrons in 3s, 3p and 3d must be solved together. The limit is **0.5952**.
+
+Spin–orbit coupling must first be removed from the observed values. The method is the diagonal sum of Rule 6: within p³, J = 5/2 has only ²D and J = 1/2 has only ²P, so these are unaffected, while the three levels with J = 3/2 push one another but keep their sum.
+
+| 2p³ | N | O⁺ | F²⁺ | Ne³⁺ | Na⁴⁺ | Mg⁵⁺ | Si⁷⁺ | S⁹⁺ | Ar¹¹⁺ | Ca¹³⁺ | Fe¹⁹⁺ | Limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Ratio | 0.500 | 0.510 | 0.513 | 0.515 | 0.516 | 0.517 | 0.520 | 0.523 | 0.528 | 0.534 | 0.559 | 0.4933 |
+
+| 3p³ | P | S⁺ | Cl²⁺ | Ar³⁺ | Fe¹¹⁺ | Limit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ratio | 0.646 | 0.648 | 0.647 | 0.644 | 0.635 | 0.5952 |
+
+- **What agrees:** no ion returns to 0.667 as Z grows. The deviation is large for 2p³ and small for 3p³, in the same order as the two limits, and from S⁺ onward 3p³ moves toward its limit.
+- **What does not:** 2p³ does not move toward 0.4933. It rises slowly, to 0.559 at iron. The limit ignores relativity, whose effects grow with Z. That may be the reason, but it is not calculated here and does not count as an explanation.
+
+Configuration mixing therefore accounts for the direction of the deviation and the order of its size, not for the value in each ion.
+
+Levels are from [NIST ASD](https://physics.nist.gov/asd); see [`np3_ions.csv`](data/np3_ions.csv). In Ca⁵⁺ and Ti⁷⁺ the doublets have an undetermined common offset from ⁴S, so they are left out of the table.
+
+*Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
 
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 

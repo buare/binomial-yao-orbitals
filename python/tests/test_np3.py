@@ -1,0 +1,28 @@
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+S = Path(__file__).parents[1] / "scripts"
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, S / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_limits():
+    pytest.importorskip("numpy")
+    pytest.importorskip("sympy")
+    limit = load("np3_limit")
+    assert abs(limit.ratio(2) - load("nitrogen_limit").ratios()[1]) < 1e-9   # 兩種算法一致
+    assert abs(limit.ratio(3) - 0.5952) < 5e-5
+
+
+def test_no_ion_returns_to_two_thirds():
+    r = {ion: (shell, fixed) for ion, shell, _, fixed, _ in load("np3_ions").rows()}
+    second = [v for shell, v in r.values() if shell == "2p3"]
+    assert len(second) == 11 and all(0.50 < v < 0.56 for v in second)
+    assert abs(r["N I"][1] - 0.5004) < 1e-4 and abs(r["Fe XII"][1] - 0.6346) < 1e-4
