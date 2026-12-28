@@ -21,9 +21,10 @@ def gaussian_shape(m, N):
 
 def q_binomial_shape(q, m, N):
     """[2m, m+j]_q / [2m, m]_q；q > 1 且 m 變大時趨近 q**(-j*j)。"""
-    i, lq = np.arange(1, N + 1), np.log(q)
-    ratio = np.expm1((m - i + 1) * lq) / np.expm1((m + i) * lq)
-    return np.concatenate([[1.0], np.cumprod(np.where(i <= m, ratio, 0.0))])
+    i, lq = np.arange(1.0, N + 1), np.log(q)
+    a, b = np.maximum(m - i + 1, 0), m + i          # 指數都取負，m 很大時不會溢位
+    ratio = np.exp((a - b) * lq) * np.expm1(-a * lq) / np.expm1(-b * lq)
+    return np.concatenate([[1.0], np.cumprod(ratio)])
 
 
 class Grid:

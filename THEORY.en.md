@@ -128,7 +128,7 @@ The repulsion between the two halves would otherwise be summed pair by pair. It 
 
 Example: hexagram Gui Mei (歸妹), 110100. The lower half is 110 and the upper half is 100, so the energy is −5 + 0 + (−1)×1 = −6.
 
-**A full half-code has w = 0.** The weights of every order sum to 0. Once the lower half is full, the first electron in the upper half has zero cross energy with it. Nitrogen (111000) and oxygen (111100) both have repulsion energy −15: the third electron lowers the energy by 10 F₂, but the fourth does not lower it further. This is the main reason why oxygen has a lower ionization energy than nitrogen.
+**A full half-code has w = 0.** The weights of every order sum to 0. Once the lower half is full, the first electron in the upper half has zero cross energy with it. Nitrogen (111000) and oxygen (111100) both have repulsion energy −15: the third electron lowers the energy by 10 F₂, but the fourth does not lower it further. This helps to explain why oxygen has a lower ionization energy than nitrogen. Only the F₂ part is compared here: the F⁰ shared by every pair appears 3 times in p³ and 6 times in p⁴, and the nuclear charge and the orbitals also differ. A quantitative comparison needs the total energies of N, N⁺, O and O⁺.
 
 *Lean: `cross_eq_mul` holds for any weights and any length; `hexagram_energy` covers all 64 hexagrams.*
 
@@ -146,7 +146,7 @@ Swap yin and yang everywhere, and k electrons become n−k electrons, that is, h
 | d | 14(k−5) F₂ + 126(k−5) F₄ |
 | f | 60(k−7) F₂ + 198(k−7) F₄ + 1716(k−7) F₆ |
 
-Each shell therefore needs computing only up to half filling. The other half has a spectrum of exactly the same shape.
+Each shell therefore needs computing only up to half filling. The other half has a spectrum of exactly the same shape. This last step also uses the fact that collisions between codes keep their size when electrons and holes are exchanged, which is the known particle–hole symmetry and is not part of the Lean proof below. It also assumes the same F₂, F₄, F₆ on both sides; different elements have different values, so what they share is the integers, not the actual energies.
 
 *Lean: `ones_complement` (all n), `complement_p`, `complement_d`. For f, Python checks all 16,384 codes.*
 
@@ -164,7 +164,13 @@ The number of spectral terms (L, S) is a signed sum of four coefficients. Here S
 | p³ | ⁴S, ²D, ²P |
 | d² | ³F, ³P, ¹G, ¹D, ¹S |
 
-Once the terms are known, the energies of all codes in one cell (M, S) add up to the sum of the energies of the terms in that cell, and the term energies can be solved one by one. This is the **diagonal sum rule**. It needs no matrix to be solved, and it is the method Slater used in 1929.
+Once the terms are known, the energies of all codes in one cell (M, S) add up to the sum of all levels in that cell. Applying the same signed sum of four to these totals gives the energy of each kind of term. This is the **diagonal sum rule**. It needs no matrix to be solved, and it is the method Slater used in 1929.
+
+**Limit: the energies separate only when each kind of term occurs once.** This holds for the whole p shell, for d² and for f². But d³ has two ²D terms, and the diagonal sum gives only their total, 10 F₂ + 6 F₄. Separating them needs the collisions between codes (Rule 10). From the sum of squared energies, Tr H², one finds
+
+> E = 5F₂ + 3F₄ ± √(193F₂² − 1650F₂F₄ + 8325F₄²)
+
+This formula is already known; [`check_ls_traces.py`](python/scripts/check_ls_traces.py) recomputes it independently from 3j symbols.
 
 *Lean: `coeff_eq_count` holds for any shell; `terms_p2`, `terms_p3`, `terms_d2`, `terms_d3`, `terms_f2`.*
 
@@ -261,7 +267,7 @@ As the atoms are pulled apart, the share with both electrons on one atom falls f
 - A level is the result of all collisions **in balance at once**, not of electrons hitting each other one after another in time.
 - The signs of the arrows and the shares depend on the choice of orbitals. The levels do not.
 - The strengths of the arrows must be computed first. The picture does not produce numbers by itself.
-- The H₂ pictures use one orbital per atom. This is a simplified model, and its energies are not accurate.
+- The H₂ pictures use one orbital per atom. This is a simplified model, and its energies are not accurate. Only the four arrows that move one electron are drawn. The weak couplings of about 0.011 Hartree between 1001 and 0110 and between 1010 and 0101 are included in the calculation but left out of the picture.
 
 Quantum mechanics already has many pictorial languages, such as Feynman diagrams, Young diagrams and the resonance structures of chemistry. What is particular here is that one set of codes shows shape, occupation and collision together.
 
@@ -272,7 +278,7 @@ Quantum mechanics already has many pictorial languages, such as Feynman diagrams
 The same binomial coefficients have two limits, which must not be confused.
 
 1. **Counting codes.** C(n,k)/2ⁿ approaches the normal distribution, where k is the number of yang lines.
-2. **The shape of an orbital.** √(C(n,k)/2ⁿ) approaches exp(−x²/4), with x = (2k−n)/√n. This is the shape, along one direction, of the s-type Gaussian orbital of quantum chemistry. Multiplying by x gives the p type. Here k is a **position**, not a number of electrons.
+2. **The shape of an orbital.** √(C(n,k)/2ⁿ), divided by its central value, approaches exp(−x²/4), with x = (2k−n)/√n. This is the shape, along one direction, of the s-type Gaussian orbital of quantum chemistry. Multiplying by x gives the p type. Here k is a **position**, not a number of electrons.
 
 | n | s-type overlap | p-type overlap |
 | --- | --- | --- |
@@ -301,7 +307,7 @@ The mixing coefficients c are **not** given by binomials. They come from the var
 
 Replace every Gaussian by C(2m, m+j) / C(2m, m) and leave the rest of the method unchanged. Energies are in Hartree.
 
-**Hydrogen, three functions:** binomial −0.49694, Gaussian −0.49694, exact −0.5.
+**Hydrogen, three functions:** binomial −0.49698, Gaussian −0.49698, exact −0.5.
 
 **Helium** has two electrons and uses three ingredients at once:
 
@@ -315,7 +321,7 @@ Replace every Gaussian by C(2m, m+j) / C(2m, m) and leave the rest of the method
 | Ground state with electron correlation, using s, p, d, f | −2.90326 | −2.90327 | −2.90372 (exact) |
 | Lowest state with equal spins, using s, p, d | −2.17509 | −2.17509 | −2.17523 (exact) |
 
-The two basis sets differ by no more than 0.00001. The ground state is 0.016% above the exact value because the partial waves stop at f; Gaussians give the same error. The resulting ionization energy is 0.90326 Hartree, about 24.58 eV, against 24.59 eV observed.
+The two basis sets differ by about 0.00001 or less. The ground state is 0.016% above the exact value because the partial waves stop at f; Gaussians give the same error. The resulting ionization energy is 0.90326 Hartree, about 24.58 eV, against 24.59 eV observed.
 
 Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. What the binomial basis buys is not accuracy but form: the basis functions are ratios of integers on a discrete grid. The calculation itself still uses floating-point numbers, and the radial integrals are still summed numerically on the grid; see `atoms.py`. For higher accuracy, use Gaussians. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
 
@@ -377,7 +383,7 @@ For each ion the Dirac equation is solved, and all states of 2s²2p³ and 2p⁵ 
 | Effect of relativity | 0.000 | 0.002 | 0.003 | 0.004 | 0.005 | 0.007 | 0.011 | 0.016 | 0.022 | 0.029 | 0.056 |
 | Remainder | 0.500 | 0.508 | 0.510 | 0.511 | 0.510 | 0.510 | 0.509 | 0.507 | 0.506 | 0.506 | 0.503 |
 
-Once relativity is subtracted, the rise is gone: from the neon ion onward the ratio falls steadily, in the direction of 0.4933.
+Once relativity is subtracted, the rise is gone: from the neon ion onward the ratio drifts down, in the direction of 0.4933. Neighbouring points often differ by only about 0.001, less than the change caused by another choice of orbitals, so what counts is the overall direction and not the order of every step.
 
 There are two causes. Of the 0.056 at iron, about 0.021 comes from the first and about 0.035 from the second:
 

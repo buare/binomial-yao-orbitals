@@ -10,6 +10,8 @@ ELEMENTS = json.loads(files(__package__).joinpath("elements.json").read_text(enc
 
 def code(Z):
     """元素的表示式，例如 code(26) = '3d 1111110000'。"""
+    if not 1 <= Z <= len(ELEMENTS):
+        raise ValueError(f"原子序須在 1 到 {len(ELEMENTS)} 之間")
     e = ELEMENTS[Z - 1]
     return f"{e['n']}{'spdf'[e['l']]} " + "".join(map(str, shell_code(e["l"], e["k"])))
 

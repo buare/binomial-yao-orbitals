@@ -1,5 +1,14 @@
 # 更新說明 Changelog
 
+## 未發行 Unreleased
+
+- 規則 6 補上界線：同一種光譜項出現兩次以上時（例如 d³ 的兩個 ²D），對角和只給出能量總和。附獨立核對程式 `check_ls_traces.py`。
+- 更正氫原子三個函數的能量為 −0.49698；游離能、錯卦能譜與高斯極限的說法加上適用條件。
+- `energy` 現在接受字串並檢查每一爻是 0 或 1；先前字串 "0" 會被當成陽爻。`code` 拒絕 1 到 118 以外的原子序。`q_binomial_shape` 在 m 很大時不再溢位。
+- Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
+- The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
+- `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
+
 ## 0.3.0（2026-12-28）
 
 ### 新內容

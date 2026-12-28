@@ -90,3 +90,30 @@ def test_p_closed_form():
                 sums[key] = sums.get(key, 0) + energy(w)[0]
         for (M, S2), e in sums.items():
             assert e == sum(m * p_term_energy(k, l, s / 2) for l, s, m in ts if l >= abs(M) and s >= abs(S2))
+
+
+def test_strings_and_integers_agree():
+    for w in words(6):
+        s = "".join(map(str, w))
+        assert energy(s) == energy(w) == (hexagram_energy(s),)
+    for bad in ("11100x", "111002", (2, 1, 1, 0, 0, 0), (0.5, 1, 1, 0, 0, 0), "111"):
+        for f in (energy, hexagram_energy):
+            with pytest.raises(ValueError):
+                f(bad)
+
+
+def test_code_rejects_unknown_elements():
+    for Z in (0, -1, 119):
+        with pytest.raises(ValueError):
+            code(Z)
+
+
+def test_d3_repeated_term_gives_only_the_sum():
+    """d3 有兩個 2D：對角和只給出兩個能量的總和 10 F2 + 6 F4。"""
+    ms = (2, 1, 0, -1, -2) * 2
+    def total(M, S2):
+        cell = [w for w in words(10) if sum(w) == 3 and sum(m for m, b in zip(ms, w) if b) == M
+                and sum(w[:5]) - sum(w[5:]) == S2]
+        return [len(cell)] + [sum(energy(w)[i] for w in cell) for i in (0, 1)]
+    four = [total(2, 1), total(3, 1), total(2, 3), total(3, 3)]
+    assert [a - b - c + d for a, b, c, d in zip(*four)] == [2, 10, 6]

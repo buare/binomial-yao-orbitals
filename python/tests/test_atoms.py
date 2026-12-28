@@ -10,6 +10,11 @@ def test_q_binomial_limit_is_gaussian():
     assert np.abs(q_binomial_shape(2.0, 20, 20) - 2.0 ** (-j * j)).max() < 1e-6
 
 
+def test_q_binomial_does_not_overflow():
+    assert np.allclose(q_binomial_shape(2.0, 1100, 3), [1, 1 / 2, 1 / 16, 1 / 512])
+    assert np.allclose(q_binomial_shape(2.0, 3, 4), [1, 7 / 15, 7 / 155, 1 / 1395, 0])
+
+
 def test_hydrogen():
     ms = [round(1 / (a * 1e-4)) for a in (0.151374, 0.681277, 4.50038)]
     assert abs(hydrogen(ms) + 0.49697) < 5e-5
