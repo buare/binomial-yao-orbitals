@@ -365,13 +365,29 @@ Spin–orbit coupling must first be removed from the observed values. The method
 | Ratio | 0.646 | 0.648 | 0.647 | 0.644 | 0.635 | 0.5952 |
 
 - **What agrees:** no ion returns to 0.667 as Z grows. The deviation is large for 2p³ and small for 3p³, in the same order as the two limits, and from S⁺ onward 3p³ moves toward its limit.
-- **What does not:** 2p³ does not move toward 0.4933. It rises slowly, to 0.559 at iron. The limit ignores relativity, whose effects grow with Z. That may be the reason, but it is not calculated here and does not count as an explanation.
+- **What seems not to:** 2p³ does not move toward 0.4933. It rises slowly, to 0.559 at iron. The limit ignores relativity, whose effects grow with Z, so they are calculated separately below.
 
-Configuration mixing therefore accounts for the direction of the deviation and the order of its size, not for the value in each ion.
+### The effect of relativity
+
+For each ion the Dirac equation is solved, and all states of 2s²2p³ and 2p⁵ are diagonalized together, with the Coulomb and Breit interactions between electrons. The same program with the speed of light made ten thousand times larger gives the result without relativity. The difference of the two is the effect of relativity. There are no adjustable parameters.
+
+| 2p³ | N | O⁺ | F²⁺ | Ne³⁺ | Na⁴⁺ | Mg⁵⁺ | Si⁷⁺ | S⁹⁺ | Ar¹¹⁺ | Ca¹³⁺ | Fe¹⁹⁺ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Observed | 0.500 | 0.510 | 0.513 | 0.515 | 0.516 | 0.517 | 0.520 | 0.523 | 0.528 | 0.534 | 0.559 |
+| Effect of relativity | 0.000 | 0.002 | 0.003 | 0.004 | 0.005 | 0.007 | 0.011 | 0.016 | 0.022 | 0.029 | 0.056 |
+| Remainder | 0.500 | 0.508 | 0.510 | 0.511 | 0.510 | 0.510 | 0.509 | 0.507 | 0.506 | 0.506 | 0.503 |
+
+Once relativity is subtracted, the rise is gone: from the neon ion onward the ratio falls steadily, in the direction of 0.4933.
+
+There are two causes. The relativistic correction is larger for 2s than for 2p, which moves 2p⁵ further away and weakens the mixing. The magnetic interaction between electrons contributes more: of the 0.056 at iron, about 0.035 comes from the Breit interaction.
+
+**Limits.** The model leaves out electron correlation beyond n = 2, so its own ratio is too low: 0.520 at iron against 0.559 observed, and further off for nitrogen. What can be relied on is the difference of the two calculations, not the ratio itself. The four excited levels of iron agree with observation to within 1.4%. With other choices of orbitals the effect at iron lies between 0.054 and 0.061, which does not change the conclusion. For the lightest cases, nitrogen to neon, the remainder still rises; that belongs to electron correlation and is not explained here.
+
+Configuration mixing therefore accounts for the direction of the deviation and the order of its size, and relativity for the rise in heavy ions. Neither gives the value in each ion.
 
 Levels are from [NIST ASD](https://physics.nist.gov/asd); see [`np3_ions.csv`](data/np3_ions.csv). In Ca⁵⁺ and Ti⁷⁺ the doublets have an undetermined common offset from ⁴S, so they are left out of the table.
 
-*Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
+*Python: `nitrogen_limit.py`, `np3_limit.py`, `np3_ions.py`, `np3_relativity.py`, `test_nitrogen_limit.py`, `test_np3.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
 
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 

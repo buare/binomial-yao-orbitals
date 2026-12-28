@@ -26,3 +26,15 @@ def test_no_ion_returns_to_two_thirds():
     second = [v for shell, v in r.values() if shell == "2p3"]
     assert len(second) == 11 and all(0.50 < v < 0.56 for v in second)
     assert abs(r["N I"][1] - 0.5004) < 1e-4 and abs(r["Fe XII"][1] - 0.6346) < 1e-4
+
+
+def test_relativity_at_iron(monkeypatch):
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("scipy")
+    pytest.importorskip("sympy")
+    monkeypatch.syspath_prepend(str(S))
+    rel = load("np3_relativity")
+    lv = np.array(rel.levels(26))
+    observed = np.array([138620, 176130, 260270, 323340])                    # NIST，cm^-1
+    assert abs((lv[1:] - lv[0]) * rel.CM / observed - 1).max() < 0.02
+    assert abs(rel.shift(26) - 0.0561) < 1e-3
