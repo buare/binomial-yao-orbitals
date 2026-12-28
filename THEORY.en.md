@@ -37,8 +37,8 @@ Here 0 and 1 are symbols, not values to substitute. Setting x=0 and y=1 numerica
 **This is the occupation number representation of many-body quantum mechanics.** A shell has 2(2ℓ+1)
 spin-orbitals, which is exactly 6 for a p shell, so a six-line code and the p-shell occupation basis
 |n₁n₂…n₆⟩ are the same object, each nᵢ being 0 or 1. This is not an analogy. The standard notation is
-in any text on second quantization. No priority is claimed for the correspondence; what is new here is
-the closed form for the repulsion energy on this basis (Rule 4).
+in any text on second quantization. No priority is claimed for the correspondence. The split into
+upper and lower halves in Rule 4 also has precedents; see the note there.
 
 *Lean: `length_words`, `mem_words`, `nodup_words`, `count_words`, for all n.*
 
@@ -133,6 +133,8 @@ Example: hexagram Gui Mei (歸妹), 110100. The lower half is 110 and the upper 
 *Lean: `cross_eq_mul` holds for any weights and any length; `hexagram_energy` covers all 64 hexagrams.*
 
 A code corresponds to one **Slater determinant** of quantum chemistry, and Rule 4 computes its electrostatic repulsion energy. The approach is that of [Slater (1929)](https://doi.org/10.1103/PhysRev.34.1293). Here it is rewritten with a weight for each line, which reduces the part between the two halves to one multiplication.
+
+**This split is not new.** Two electrons of opposite spin have no exchange term, and the Coulomb coefficient is already a product of two factors, so the sum over pairs becomes sum × sum by itself. Splitting a determinant into a spin-up string and a spin-down string, and listing only the strings, has been standard in configuration-interaction programs since Handy (*Chem. Phys. Lett.* **74**, 280, 1980) ([tutorial](https://vergil.chemistry.gatech.edu/static/content/ci.pdf), section 6.2). What this document adds is writing the coefficients directly as binomials, arranging them in tables small enough for hand calculation, and checking them in Lean.
 
 ## Rule 5: the complementary code differs by a constant
 
@@ -315,7 +317,7 @@ Replace every Gaussian by C(2m, m+j) / C(2m, m) and leave the rest of the method
 
 The two basis sets differ by no more than 0.00001. The ground state is 0.016% above the exact value because the partial waves stop at f; Gaussians give the same error. The resulting ionization energy is 0.90326 Hartree, about 24.58 eV, against 24.59 eV observed.
 
-Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. What the binomial basis buys is not accuracy but form: the coefficients are all integers, the grid is discrete, and the q-binomial width is fixed, so no floating-point integral tables are needed. For higher accuracy, use Gaussians. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
+Binomial coefficients can therefore replace Gaussians in atomic calculations. They are not more accurate than Gaussians, and the equation still has to be solved. What the binomial basis buys is not accuracy but form: the basis functions are ratios of integers on a discrete grid. The calculation itself still uses floating-point numbers, and the radial integrals are still summed numerically on the grid; see `atoms.py`. For higher accuracy, use Gaussians. Discrete models of the harmonic oscillator and the hydrogen atom built from Kravchuk and Meixner polynomials have [been studied before](https://arxiv.org/abs/quant-ph/0401087). The exact helium values are from [arXiv:1810.11288](https://arxiv.org/abs/1810.11288).
 
 *Python: `atoms.py`, `test_atoms.py`, `helium.py`. This section is numerical and has no Lean proof.*
 
@@ -325,16 +327,31 @@ Binomial coefficients can therefore replace Gaussians in atomic calculations. Th
 - **When to change shells.** The order in Rule 9 is an input, and 19 exceptional elements do not follow it.
 - **Details of heavy elements.** Spin–orbit coupling is not included.
 - **Deviations from experiment.** The 2 : 3 ratio (0.667) of Rule 7 is a single-configuration approximation. The observed value is 0.648 for phosphorus and only 0.500 for nitrogen.
-  The direction of the deviation can be explained. The terms of p³ are ⁴S, ²D and ²P, while p⁵ has only ²P,
-  so under configuration interaction with p⁵ **only ²P has a partner**: ²P is pushed down and the ratio falls.
-  Reaching the observed values needs ²P lowered by 1.50 F₂ for nitrogen and 0.17 F₂ for phosphorus, a factor
-  of 8.9, consistent with the first-row anomaly in which 2s and 2p have no inner p to be orthogonal to and so
-  overlap strongly. For nitrogen F₂ = 2136 cm⁻¹ (fixed by ²D−⁴S = 9F₂), so δ = 3204 cm⁻¹ = 0.40 eV; the
-  2s²→2p² double excitation costs about 22 eV (NIST places 2s2p⁴ ⁴P at 88107 cm⁻¹, about 10.9 eV for one
-  promotion), which gives a required coupling V ≈ 3.0 eV, a normal size for R¹(2s2s,2p2p) in the first row.
-  **This is an order-of-magnitude plausibility check, not a calculation**: no radial integral is computed here,
-  and radial quantities are outside these rules by construction. Levels from
-  [NIST ASD](https://physics.nist.gov/PhysRefData/Handbook/Tables/nitrogentable5.htm).
+  The cause is another configuration, 2p⁵. It has only a ²P term, so of the three levels only ²P is pushed down; see the next section.
+  Levels from [NIST ASD](https://physics.nist.gov/PhysRefData/Handbook/Tables/nitrogentable5.htm).
+
+## Why 2 : 3 becomes close to 1 : 2
+
+Rule 7 looks at the single configuration 2s²2p³. When the nuclear charge Z is large, 2s and 2p have the same energy, and 2s²2p³ and 2p⁵ must be treated together. The radial integrals are then known fractions, so there are **no adjustable parameters**:
+
+- The three levels start at 0, 9 F₂ and 15 F₂, with F₂ = 9Z/2560 Hartree.
+- The coupling between the two ²P states is (√2/3)·G¹(2s,2p), with G¹ = 45Z/512.
+- Solving this 2×2 matrix lowers ²P by 1.56 F₂.
+
+| | (²P−²D) : (²D−⁴S) |
+| --- | --- |
+| Rule 7, one configuration | 0.6667 |
+| With 2p⁵, limit of large Z | **0.4933** |
+| Nitrogen, observed | 0.500 |
+| Oxygen ion O⁺, observed ([NIST](https://pml.nist.gov/PhysRefData/Handbook/Tables/oxygentable6.htm)) | 0.509 |
+
+Raising the nuclear charge therefore does not bring the ratio back to 2 : 3. Without relativistic effects, the limit is 0.4933.
+
+**Limits.** This is the limit of large Z, not a calculation of neutral nitrogen. To first order the intervals of neutral nitrogen are far off: ²D−⁴S comes out as 0.221 Hartree against 0.088 observed. In neutral nitrogen, adding 2p⁵ alone also overshoots: the energies of a [minimal configuration model](https://arxiv.org/abs/0905.1236) give 0.28. The closeness of 0.500 to 0.4933 for nitrogen is therefore not a verification. The proper test is ions that also have seven electrons. Phosphorus belongs to n = 3 and involves 3d; it is not calculated here.
+
+The energies in this limit are not new; [Friesecke and Goddard](https://arxiv.org/abs/0807.0628) have computed them. That configuration mixing moves the interval ratios away from Slater's values was discussed for oxygen ions by [Hartree and Swirles (1937)](https://doi.org/10.1017/S0305004100019587).
+
+*Python: `nitrogen_limit.py`, `test_nitrogen_limit.py`, checked against the energies of Friesecke and Goddard. This section has no Lean proof.*
 
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
