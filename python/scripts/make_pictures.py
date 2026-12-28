@@ -1,4 +1,4 @@
-"""畫出規則十的五張圖（中文與英文）。需要 matplotlib 與一套中文字型。用法：python make_pictures.py [輸出資料夾]"""
+"""畫出規則十的五張圖與相對論的一張圖（中文與英文）。需要 matplotlib 與一套中文字型。用法：python make_pictures.py [輸出資料夾 [只畫哪幾張，如 6_relativity]]"""
 import sys
 from math import comb
 from pathlib import Path
@@ -11,10 +11,11 @@ import numpy as np
 from matplotlib.patches import Rectangle
 
 from yao_orbitals.pictures import h2, h2_ground, p_shell
+from yao_orbitals.weighted import evaluate, spin_orbit_weights, weighted_expansion
 
 INK, EL, EMPTY, GREY, ARROW = "#1b1b1b", "#c2410c", "#b9b9b9", "#5f5f5f", "#1d4e89"
 names = {f.name for f in fm.fontManager.ttflist}
-CJK = next((n for n in ("Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK JP") if n in names), None)
+CJK = next((n for n in ("Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK JP", "WenQuanYi Zen Hei") if n in names), None)
 plt.rcParams.update({"font.family": [CJK, "DejaVu Sans"] if CJK else ["DejaVu Sans"], "axes.unicode_minus": False, "font.size": 12,
                      "axes.titlesize": 14, "axes.titlelocation": "left", "savefig.dpi": 200, "savefig.bbox": "tight",
                      "axes.spines.top": False, "axes.spines.right": False})
@@ -158,19 +159,64 @@ def stretch(t):
     return fig
 
 
-ALL = {"1_shape": shape, "2_collision": collision, "3_nitrogen": nitrogen, "4_bond": bond, "5_stretch": stretch}
+def relativity(t, q=1.285):
+    """左：六爻由 3+3 改分成 4+2。右：每個卦是一塊，高度是它的份量 q^p；虛線是不計相對論的整數。"""
+    up = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+    tint = lambda p: EL if p > 0 else ARROW if p < 0 else "#8a8a8a"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 5.4), width_ratios=(1, 2.15))
+    fig.subplots_adjust(wspace=.12)
+    a.set(xlim=(0, 5), ylim=(0, 9.6))
+    a.axis("off")
+    for x, sizes, colors in ((.35, (.34,) * 6, ("#8a8a8a",) * 6), (3.0, (.34 * q,) * 4 + (.34 / q ** 2,) * 2, (EL,) * 4 + (ARROW,) * 2)):
+        for i, (s, c) in enumerate(zip(sizes, colors)):
+            y = 1.9 + i * .82 + (.55 if i >= (3 if x < 1 else 4) else 0)
+            a.add_patch(Rectangle((x, y - s / 2), 1.35, s, fc=c, ec="none"))
+    a.annotate("", (2.75, 4.2), (1.95, 4.2), arrowprops=dict(arrowstyle="->", color=INK, lw=1.8))
+    a.text(1.02, 7.75, "3 + 3", ha="center", fontsize=15)
+    a.text(3.67, 7.75, "4 + 2", ha="center", fontsize=15)
+    a.text(1.02, .75, t("不計相對論\n六爻同重", "no relativity\nequal weights"), ha="center", va="center", color=GREY)
+    a.text(3.67, .75, t("加入相對論\n有重有輕", "with relativity\nunequal weights"), ha="center", va="center", color=GREY)
+    a.text(4.45, 3.13, "q", va="center", fontsize=14)
+    a.text(4.45, 6.14, "q⁻²", va="center", fontsize=14)
+    a.set_title(t("相對論改變每一爻的份量", "Each line changes weight"))
+    for k, row in enumerate(weighted_expansion(spin_orbit_weights(1))):
+        y = 0
+        for p, c in sorted(row.items(), reverse=True):
+            h = q ** p
+            for i in range(c):
+                b.add_patch(Rectangle((k - .36, y + i * h + .05 * h), .72, .9 * h, fc=tint(p), ec="none"))
+            if c * h > 1.5 and k not in (0, 6):
+                b.text(k, y + c * h / 2, f"{c if c > 1 else ''}q{str(p).translate(up) if p != 1 else ''}" if p else str(c), ha="center", va="center",
+                       fontsize=11, color=INK, bbox=dict(fc="white", ec="none", pad=1.6))
+            y += c * h
+        n = comb(6, k)
+        b.plot([k - .46, k + .46], [n, n], color=INK, lw=1.6, ls=(0, (3, 2)))
+        b.text(k, max(y, n) + .35, "1" if k in (0, 6) else f"{evaluate(row, q):.2f}", ha="center", va="bottom", fontsize=13)
+    b.set(xlim=(-.6, 6.6), ylim=(0, 25), xticks=range(7), yticks=range(0, 21, 5), xlabel=t("陽爻數（電子數）", "Number of yang lines (electrons)"),
+          ylabel=t("加權後的總和", "Weighted sum"))
+    b.set_title(t("鐵離子 Fe¹⁹⁺，q = 1.285：每一塊是一個卦", "Iron ion Fe¹⁹⁺, q = 1.285: each block is one code"))
+    b.text(-.5, 22.2, t("虛線：原來的整數\n1、6、15、20、15、6、1", "Dashed: the original integers\n1, 6, 15, 20, 15, 6, 1"), va="top", color=GREY)
+    for i, (c, s) in enumerate(((EL, t("變重", "heavier")), ("#8a8a8a", t("不變", "unchanged")), (ARROW, t("變輕", "lighter")))):
+        b.add_patch(Rectangle((5.15, 21.6 - 1.5 * i), .22, .9, fc=c, ec="none"))
+        b.text(5.47, 22.05 - 1.5 * i, s, va="center", color=GREY)
+    return fig
 
 
-def main(out):
+ALL = {"1_shape": shape, "2_collision": collision, "3_nitrogen": nitrogen, "4_bond": bond, "5_stretch": stretch, "6_relativity": relativity}
+
+
+def main(out, only=()):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for lang in ("zh", "en"):
         t = (lambda zh, en: zh) if lang == "zh" else (lambda zh, en: en)
         for name, f in ALL.items():
+            if only and name not in only:
+                continue
             fig = f(t)
             fig.savefig(out / f"{name}_{lang}.png")
             plt.close(fig)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "docs" / "pictures")
+    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "docs" / "pictures", sys.argv[2:])

@@ -47,7 +47,7 @@ No installation and no internet needed; it works on computers and phones. MIT li
 
 ![氫分子的四種站位與化學鍵](docs/pictures/4_bond_zh.png)
 
-全部五張圖見 [規則 10](THEORY.md#規則-10把矩陣畫成圖)。
+前五張圖見 [規則 10](THEORY.md#規則-10把矩陣畫成圖)；第六張畫相對論怎樣扭曲 (x+y)⁶，見 [THEORY](THEORY.md)。
 
 ## 內容
 
@@ -56,7 +56,7 @@ No installation and no internet needed; it works on computers and phones. MIT li
 | [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則的推導、例子與界線 |
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
-| [`docs/pictures/`](docs/pictures) | 五張圖，中文與英文各一套 |
+| [`docs/pictures/`](docs/pictures) | 六張圖，中文與英文各一套 |
 | [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |

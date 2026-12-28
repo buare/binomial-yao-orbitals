@@ -437,6 +437,10 @@ When q is given a value, the coefficients are no longer integers. They are weigh
    For the p shell the increases are 6, 24, 36, 24, 6 times h². The middle is distorted most, and the 1 at each end does not change.
 3. **The left–right symmetry changes.** Exchanging all yin and yang replaces q by 1/q, so the 6 at one side no longer equals the 6 at the other. This is the form Rule 5 takes with relativity.
 
+![Relativity regroups the six lines from 3+3 to 4+2, and the integer coefficients become weighted sums](docs/pictures/6_relativity_en.png)
+
+Each block in the picture is one code, and its height is its weight. The number of blocks does not change; the heights do. The picture contains spin–orbit coupling only.
+
 For nitrogen and some ions, take the distance from ⁴S to ²D as the ruler and let h be one unit divided by the ruler:
 
 | | q | Coefficients |
@@ -475,7 +479,7 @@ A real atom has both spin–orbit coupling and electron repulsion. The first is 
 
 **Limits.** The integer powers come from angular momentum; this is the known jj coupling in another notation. The size of ζ comes from the radial equation and the speed of light, which are outside these rules. Nor is relativity caused by the binomial expansion.
 
-*Python: `weighted.py`, `test_weighted.py`, `np3_weights.py`. This section has no Lean proof.*
+*Python: `weighted.py`, `test_weighted.py`, `np3_weights.py`, `make_pictures.py`. This section has no Lean proof.*
 
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 

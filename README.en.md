@@ -45,7 +45,7 @@ A code is where the electrons stand, and an arrow is a collision of two electron
 
 ![Four patterns of H2 and the chemical bond](docs/pictures/4_bond_en.png)
 
-All five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture).
+The first five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture). The sixth shows how relativity distorts (x+y)⁶; see [THEORY](THEORY.en.md).
 
 ## Contents
 
@@ -54,7 +54,7 @@ All five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-pic
 | [`THEORY.en.md`](THEORY.en.md) | The ten rules, with examples and limits |
 | [`PURPOSE.en.md`](PURPOSE.en.md) | Purpose, motivation, division of work between human and AI |
 | [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
-| [`docs/pictures/`](docs/pictures) | Five pictures, in Chinese and in English |
+| [`docs/pictures/`](docs/pictures) | Six pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
