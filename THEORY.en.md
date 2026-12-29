@@ -52,7 +52,7 @@ The three levels are −15, −6 and 0, and the two gaps are in the ratio 6 : 9 
 | [Part 2](#part-2-number-from-coefficients-to-energy-ratios) | Rules 3 to 7 | coefficients, invariants, energy ratios |
 | [Part 3](#part-3-the-periodic-table-and-the-pictures) | Rules 8 to 10 | the periodic table; matrices drawn as pictures |
 | [Part 4](#part-4-from-ratios-to-energies) | Gaussian functions; worked example of hydrogen and oxygen | two atoms carried to the measured value |
-| [Part 5](#part-5-first-ionization-energies-of-118-elements) | a simple rule, its deviation, four corrections | 118 elements, every error listed |
+| [Part 5](#part-5-first-ionization-energies-of-118-elements) | a simple rule, its deviation, four corrections, the second ionization energy | 118 elements, every error listed |
 | [Part 6](#part-6-products-of-polynomials) | why 2 : 3 fails | the old method taken to its limit, and where it fails |
 | [Part 7](#part-7-over-to-quantum-mechanics) | the remaining errors; relativity | where the boundary lies |
 | [Appendix](#appendix-from-su2-to-su3) | SU(2) and SU(3) | comparison with known mathematics |
@@ -845,6 +845,92 @@ For the 67 elements that the new numbers did not use either, it is 13.7 to 7.1%.
 Tried and not adopted: changing only the ruler of each row, which helps group 2 and harms the transition metals; and moving both s electrons to p together, which takes Be from −21 to −13% and Mg from −9 to +2% but makes Ca, Sr, Ba and Ra worse. The second idea is the subject of the next part, where it works well on ratios.
 
 *Python: `first_ionization.py` (module and script), `first_ionization_hf.py`, `atom_hartree_fock.py`, `make_pictures.py`, `test_first_ionization.py`; `data/first_ionization.csv`, `data/first_ionization_hf.csv`. Measured values are from [NIST ASD](https://physics.nist.gov/asd); Fm and Md are from Sato et al. (*J. Am. Chem. Soc.* **140**, 14609, 2018); the values of Pr and Pa were interpolated by NIST from neighbouring elements. For screening and the effective principal quantum number see Slater, [*Phys. Rev.* **36**, 57 (1930)](https://doi.org/10.1103/PhysRev.36.57). This section has no Lean proof.*
+
+### A second test: the second ionization energy
+
+After one electron is gone, remove another. The codes, coefficients, scores and rulers stay the same; only the exposed nuclear charge is larger by one relative to the electrons left. This is a question the rules had not seen.
+
+**The old ruler collapses.** Over the 97 elements that can be compared it is off by 51% on average, nearly always too high: sulphur by 70%, caesium by 126%.
+
+#### A ruler is a straight line
+
+Take the square root of the energy of one electron and call it x:
+
+> energy = −13.6057·x²,  x = a + b·(Q − shielding)
+
+Q is the charge exposed by the nucleus and the inner shells together. The shielding is the repulsion of step four, for example R(k)/(128k) for p. The ruler of step three says a = 0 and b = 1/n\*. For first ionization energies the head of every row has Q = 1, and **one point does not fix a slope**, so nothing showed that b was wrong.
+
+Potassium and the calcium ion both hold a single 4s electron with no repulsion, two points on the same line:
+
+| | Q | Ionization energy | x |
+| --- | --- | --- | --- |
+| Potassium, 4s¹ | 1 | 4.341 | 0.565 |
+| Calcium ion, 4s¹ | 2 | 11.872 | 0.934 |
+
+The slope is 0.934 − 0.565 = 0.369. The old form uses 1/n\* = 0.565, too steep; the true row number gives 1/n = 0.250, too flat.
+
+**Why in between?** In a highly charged ion the inner shells shrink and the outer electron moves as in hydrogen, so x advances by 1/n per unit of charge, the straight line Moseley saw in X-rays. In a neutral atom the outer electron spends part of its time inside the inner shells, and feels each added nuclear charge more than 1/n.
+
+#### The middle ruler
+
+Place the slope at a fixed fraction w between 1/n and 1/n\*, one number for the whole table:
+
+> b = 1/n + w·(1/n\* − 1/n),  w = (0.369 − 0.250)/(0.565 − 0.250) = **0.379**
+
+Here n\* is read from the head of each row, and so is a, so the first ionization energy of the head is exact. Calcium sets w. Setting it from group 2 in another row changes little from row 3 down; row 2 is different:
+
+| w set by | Be | Mg | Ca | Sr | Ba | Ra |
+| --- | --- | --- | --- | --- | --- | --- |
+| w | 0.21 | 0.37 | 0.38 | 0.41 | 0.42 | 0.43 |
+| Mean error, second ionization | 14.7% | 9.1% | 9.0% | 8.5% | 8.4% | 8.4% |
+
+The leak of the inner shells is also rewritten as a rise in x: 0.0190 for each d yang line (copper and silver) and 0.0070 for each f yang line (gold). Copper alone gives 0.0189 and silver 0.0192, nearly the same in two rows. The number from gold also contains relativity, which is not separated.
+
+**Sulphur by hand.** S⁺ is 3p 111000 and becomes 110000; Q = 4 and the shieldings are 0.656 and 0.328. For p in row 3, a = 0.205 and b = 0.458:
+
+> x₃ = 0.205 + 0.458×3.344 = 1.737,  x₂ = 0.205 + 0.458×3.672 = 1.888
+>
+> I = 13.6057×(3×1.737² − 2×1.888²) = **26.2 eV**
+
+Measured: 23.34, so this is 12% high. The old ruler gives 39.8, 70% high; a slope of 1/n gives 19.5, 17% low.
+
+**Alkali metals and d.** The second electron of an alkali metal comes from the inner p⁶, a noble gas of the row above with one more nuclear charge, Q = 7. In elements with a single s electron, such as Cr and Cu, the second electron is a d: the repulsion uses hydrogen's 3d cloud (F⁰, F², F⁴ are 793/9216, 2093/46080, 91/3072) with the scores of Rule 4, and the ruler is set by ions with one d outside closed shells, Sc²⁺, Y²⁺ and Hf³⁺, with slope 1/n.
+
+#### Three rulers side by side
+
+![Errors of the second ionization energy of 118 elements: old ruler and middle ruler](docs/pictures/10_two_ionizations_en.svg)
+
+Mean errors, with the same elements for all three rulers. "1/n" takes the slope from the true row number and a from the head of the row:
+
+| | First: count | Old | 1/n | Middle | Second: count | Old | 1/n | Middle |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **All** | 89 | 12% | 16% | **7%** | 97 | 51% | 31% | **9%** |
+| s block | 8 | 12% | 13% | 9% | 12 | 58% | 20% | 7% |
+| p block | 25 | 22% | 8% | 9% | 29 | 65% | 24% | 8% |
+| d block | 28 | 9% | 17% | 9% | 29 | 30% | 31% | 13% |
+| f block | 28 | 6% | 23% | 3% | 27 | 54% | 43% | 6% |
+
+**The old ruler stays.** The estimate and the four corrections above are built on it, and on the same 89 elements the four corrections reach 5.9%, slightly better than the 7.2% of the middle ruler. They have not been extended to the second ionization energy.
+
+**The price.** Beyond the 13 ruler elements the middle ruler uses two more measured values, the first of gold and the second of calcium, both left out of the means; the three d ions serve all three rulers. The slope 1/n was tried first. Only after seeing it always too low, and the old ruler nearly always too high, did the middle suggest itself, so 7% and 9% are not independent predictions.
+
+**A test on untouched numbers.** With nothing changed, take the third ionization energies of the 29 elements where the rule is unambiguous (group 14 to the noble gases, and Mg to Ba): the old ruler is off by 102%, 1/n by 28%, the middle ruler by **14%**. The order holds, but the middle ruler is nearly always too high: the higher the charge, the closer the slope should come to 1/n, and one straight line is no longer enough.
+
+#### Where it is still off by more than 15%
+
+The causes are inferred from the rules and not proved one by one.
+
+| Elements | Error | Likely cause |
+| --- | --- | --- |
+| Be | first −23% | the two 2s electrons avoid each other |
+| Nb Mo | first −20, −19% | the score between 5s and 4d is missing (correction two) |
+| Lu Lr | first +30, +23% | Lu really loses a 5d; Lr borrows the ruler of Tl |
+| Sb Bi At Rn | first +16, +41, +24, +26%; At second +16% | the value of a point is too large in heavy elements, and 6p has spin–orbit coupling (corrections one and four) |
+| Cr Nb Mo Pt Au | second +33, +22, +18, +45, +40% | a d electron leaves, and its ruler is borrowed from ions of higher charge |
+| O Cs Fr | second +17, +18, +21% | the half-filled score of O is too large; for Cs and Fr, Q = 7 and the line overshoots |
+| Ta | second −17% | the measurement itself carries ±0.5 eV |
+
+*Python: `two_ionizations.py` (module and script), `test_two_ionizations.py`; `data/two_ionizations.csv`. The second and third ionization energies are NIST ASD values, taken from the table bundled with [mendeleev](https://github.com/lmmentel/mendeleev) 1.4.0. Of the 97, NIST estimated 41 from neighbouring elements; on the 56 measured directly the middle ruler is also off by 9%. Uranium disagrees most between sources: 11.6 ± 0.4 in NIST, 14.72 in the CRC Handbook; NIST is used here. This section has no Lean proof.*
 
 ## Part 6. Products of polynomials
 

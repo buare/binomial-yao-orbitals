@@ -21,6 +21,7 @@
 | 118 個元素的卦 | 32 種卦。依序填入的 83 個元素與實測基態全部相符，19 個例外只對 1 個 | [規則 9](THEORY.md#規則-9依次序填入得到週期表) |
 | 氫與氧的游離能 | 由展開式一步一步加修正，到 13.598 與 13.622 eV；實測 13.598 與 13.618 | [綜合例題](THEORY.md#綜合例題氫與氧的游離能從兩邊打通隧道) |
 | 118 個元素的第一游離能 | 有實測的 103 個，初估平均差 11%。四個修正以後，不用來定尺的 90 個由 12% 降到 6% | [第五部](THEORY.md#第五部118-個元素的第一游離能) |
+| 再拿走第二顆電子 | 舊的尺平均差 51%。折衷尺多用兩個實測值，第一差 7%、第二差 9%；它是看過結果才想到的，拿沒碰過的第三游離能再考，差 14% | [第二游離能](THEORY.md#再考一次第二游離能) |
 
 ![118 個元素第一游離能初估的誤差，修正前與修正後](docs/pictures/9_errors_zh.png)
 
@@ -62,12 +63,13 @@
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 | [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
-| [`docs/pictures/`](docs/pictures) | 九張圖，中文與英文各一套 |
+| [`docs/pictures/`](docs/pictures) | 十張圖，中文與英文各一套 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
 | [`data/first_ionization.csv`](data/first_ionization.csv) | 118 個元素第一游離能的初估、修正、實測、誤差與誤差來源 |
 | [`data/first_ionization_hf.csv`](data/first_ionization_hf.csv) | 同上，用高斯函數（Hartree–Fock）算出的值 |
+| [`data/two_ionizations.csv`](data/two_ionizations.csv) | 118 個元素的第一、第二游離能，三把尺並排 |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | 19 個 p³ 原子與離子的實測能階 |
 | [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | 氧與氧離子的電子關聯計算，供綜合例題使用 |
 
@@ -126,6 +128,7 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 - 屏蔽與有效主量子數：J. C. Slater，[Atomic Shielding Constants](https://doi.org/10.1103/PhysRev.36.57)，*Phys. Rev.* **36**, 57 (1930)
 - 多項式相乘，即同一主量子數的組態混合：D. Layzer，*Ann. Phys.* **8**, 271 (1959)；G. Friesecke、B. D. Goddard，[arXiv:0807.0628](https://arxiv.org/abs/0807.0628)
 - 第一游離能：NIST ASD；鐨、鍆取自 T. K. Sato 等人，*J. Am. Chem. Soc.* **140**, 14609 (2018)；104 號以後的理論值，出處逐列寫在 [`first_ionization.csv`](data/first_ionization.csv)
+- 第二、第三游離能：NIST ASD 的值，取自 Python 套件 [mendeleev](https://github.com/lmmentel/mendeleev) 1.4.0（MIT 授權）內附的表
 
 ## 引用與授權
 

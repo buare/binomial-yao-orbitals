@@ -21,6 +21,7 @@ The drawing is borrowed from the I Ching: 1 is a solid (yang) line and 0 is a br
 | Codes for 118 elements | 32 codes. All 83 elements that fill in order agree with the observed ground state; of the 19 exceptions only 1 does | [Rule 9](THEORY.en.md#rule-9-fill-in-order-to-obtain-the-periodic-table) |
 | Ionization energies of hydrogen and oxygen | Corrections added step by step to the expansion lead to 13.598 and 13.622 eV; measured 13.598 and 13.618 | [Worked example](THEORY.en.md#worked-example-the-ionization-energies-of-hydrogen-and-oxygen-a-tunnel-dug-from-both-sides) |
 | First ionization energies of 118 elements | For the 103 measured ones the estimate is off by 11% on average. For the 90 that set no ruler, four corrections bring 12% down to 6% | [Part 5](THEORY.en.md#part-5-first-ionization-energies-of-118-elements) |
+| Removing a second electron | The old ruler is off by 51% on average. A middle ruler with two more measured values is off by 7% (first) and 9% (second); it was found after seeing the results, and on untouched third ionization energies it is off by 14% | [Second ionization energy](THEORY.en.md#a-second-test-the-second-ionization-energy) |
 
 ![Errors of the estimated first ionization energies of 118 elements, before and after the corrections](docs/pictures/9_errors_en.png)
 
@@ -62,12 +63,13 @@ No installation and no internet needed; it works on computers and phones.
 | [`PURPOSE.en.md`](PURPOSE.en.md), [中文](PURPOSE.md) | Purpose, motivation, division of work between human and AI |
 | [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 | [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
-| [`docs/pictures/`](docs/pictures) | Nine pictures, in Chinese and in English |
+| [`docs/pictures/`](docs/pictures) | Ten pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
 | [`data/first_ionization.csv`](data/first_ionization.csv) | First ionization energies of 118 elements: estimate, correction, measurement, errors and their sources |
 | [`data/first_ionization_hf.csv`](data/first_ionization_hf.csv) | The same energies computed with Gaussian functions (Hartree–Fock) |
+| [`data/two_ionizations.csv`](data/two_ionizations.csv) | First and second ionization energies of 118 elements with three rulers side by side |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | Observed levels of 19 p³ atoms and ions |
 | [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | Electron correlation of O and O⁺, used in the worked example |
 
@@ -126,6 +128,7 @@ The physical content is that of standard quantum mechanics, and no priority is c
 - Screening and the effective principal quantum number: J. C. Slater, [Atomic Shielding Constants](https://doi.org/10.1103/PhysRev.36.57), *Phys. Rev.* **36**, 57 (1930)
 - Products of polynomials, that is, mixing of configurations with the same principal quantum number: D. Layzer, *Ann. Phys.* **8**, 271 (1959); G. Friesecke and B. D. Goddard, [arXiv:0807.0628](https://arxiv.org/abs/0807.0628)
 - First ionization energies: NIST ASD; Fm and Md from T. K. Sato et al., *J. Am. Chem. Soc.* **140**, 14609 (2018); the sources of the theoretical values beyond element 103 are given row by row in [`first_ionization.csv`](data/first_ionization.csv)
+- Second and third ionization energies: NIST ASD values, taken from the table bundled with the Python package [mendeleev](https://github.com/lmmentel/mendeleev) 1.4.0 (MIT licence)
 
 ## Citation and license
 

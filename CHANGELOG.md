@@ -12,6 +12,7 @@
 - 新增 118 個元素的第一游離能（THEORY 第五部）：由展開式的係數得到一條簡單規則，再定尺、列出全部誤差，推導四個修正。有實測的 103 個平均差 11.1%；不用來定尺的 90 個，修正以後由 11.8% 降到 5.9%。附 `first_ionization.csv`、`first_ionization_hf.csv`、兩張圖、程式與測試。
 - 新增多項式相乘（THEORY 第六部）：(x+y)²(x+y)⁶ 使碳、氮、氧的能階間隔比由差三成變成差 4% 以內；第三排的中性原子則愈救愈差，兩者都列出。
 - 新增誤差來源與群論、不變量的適用範圍（THEORY 第七部）。
+- 新增第二游離能與折衷尺（THEORY 第五部最後一節）：舊尺算第二游離能平均差 51%。把尺寫成一條直線，斜率取在 1/n 與 1/n\* 之間，第一差 7%、第二差 9%。折衷尺多用金與鈣兩個實測值，而且是看過結果才想到的；拿第三游離能再考，差 14%。舊尺與四個修正不變，`estimate` 與 `corrected` 的結果相同。附 `two_ionizations.py`、`two_ionizations.csv`、一張圖與測試。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
@@ -22,6 +23,7 @@
 - New: first ionization energies of 118 elements (THEORY, Part 5). The coefficients of the expansion give a simple rule; rulers are then fixed, every error is listed, and four corrections are derived. The mean error is 11.1% for the 103 measured elements, and for the 90 that set no ruler the corrections bring 11.8% down to 5.9%. Includes `first_ionization.csv`, `first_ionization_hf.csv`, two pictures, code and tests.
 - New: products of polynomials (THEORY, Part 6). (x+y)²(x+y)⁶ brings the interval ratios of C, N and O from a third off to within 4%, while the neutral atoms of the third row get worse; both are listed.
 - New: where the remaining errors come from, and how far groups and invariants reach (THEORY, Part 7).
+- New: the second ionization energy and a middle ruler (last section of THEORY, Part 5). The old ruler is off by 51% on average for the second ionization energy. Written as a straight line with a slope between 1/n and 1/n\*, the ruler is off by 7% for the first and 9% for the second. The middle ruler uses two more measured values, from gold and calcium, and was found after seeing the results; on third ionization energies it is off by 14%. The old ruler and the four corrections are unchanged, and `estimate` and `corrected` give the same results. Includes `two_ionizations.py`, `two_ionizations.csv`, a picture and tests.
 
 ## 0.3.0（2026-12-28）
 
