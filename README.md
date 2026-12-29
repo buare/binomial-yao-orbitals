@@ -98,7 +98,7 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 
 - 基態與電子排布：W. C. Martin，Review of Particle Physics 1998，[Electronic structure of the elements](https://ccwww.kek.jp/pdg/1998/elecstrpp.pdf)
 - 能階：[NIST Atomic Spectra Database](https://physics.nist.gov/asd)
-- 103 號以後的排布：Python 套件 [mendeleev](https://pypi.org/project/mendeleev/) 1.4.0
+- 103 號以後的排布：Python 套件 [mendeleev](https://pypi.org/project/mendeleev/) 1.4.0；鐽（6d⁸7s²）與錀（6d⁹7s²）改依 B. G. C. Lackenby 等人 [arXiv:1910.01414](https://arxiv.org/abs/1910.01414) 與 M. Y. Kaygorodov 等人 [arXiv:2202.08304](https://arxiv.org/abs/2202.08304) 的計算，尚無實測
 - 卦依陰陽爻數分組：朱熹《周易本義》[〈卦變圖〉](https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BA%8F)
 - 清代以卦爻研究組合：A. Bréard，[Divination with Hexagrams as Combinatorial Practice](https://doi.org/10.3726/ZhouyiStudies11_171)，*Zhouyi Studies* 1 (2024) 171–189
 - 賈憲三角：[莊國彰，〈賈憲三角及其應用〉](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf)

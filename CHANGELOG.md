@@ -7,11 +7,13 @@
 - `energy` 現在接受字串並檢查每一爻是 0 或 1；先前字串 "0" 會被當成陽爻。`code` 拒絕 1 到 118 以外的原子序。`q_binomial_shape` 在 m 很大時不再溢位。
 - 規則 3 與規則 6 補上前人出處（van der Waerden、Ritchie、Donley 與 Kim；Curl 與 Kilpatrick、Hyde）。
 - 新增綜合例題「氫與氧的游離能」（附錄之前）：從展開式與升降算符兩邊各算一次，在同一個矩陣會合，再代入常數與修正，和 NIST 實測比對。附 `ionization.py`、`oxygen_correlation.py`、隧道圖與測試。
+- 鐽與錀的排布由 6d⁹7s¹、6d¹⁰7s¹ 改為 6d⁸7s²、6d⁹7s²，依較新的理論計算，兩者都還沒有實測。它們因此不再是排布例外；與 1–102 號實測基態的比對（83 個依序、19 個例外）不受影響。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
 - Rules 3 and 6 now credit earlier work (van der Waerden, Ritchie, Donley and Kim; Curl and Kilpatrick, Hyde).
 - New worked example, "The ionization energies of hydrogen and oxygen", placed before the appendix. The answer is computed from the expansion and from ladder operators, the two meet at one matrix, and constants and corrections lead on to the NIST values. Includes `ionization.py`, `oxygen_correlation.py`, the tunnel picture and tests.
+- Darmstadtium and roentgenium change from 6d⁹7s¹ and 6d¹⁰7s¹ to 6d⁸7s² and 6d⁹7s², following newer calculations. Neither has been measured. They are no longer marked as exceptions; the comparison with observed ground states of elements 1–102 (83 regular, 19 exceptions) is unchanged.
 
 ## 0.3.0（2026-12-28）
 

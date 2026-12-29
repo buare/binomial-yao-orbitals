@@ -117,3 +117,11 @@ def test_d3_repeated_term_gives_only_the_sum():
         return [len(cell)] + [sum(energy(w)[i] for w in cell) for i in (0, 1)]
     four = [total(2, 1), total(3, 1), total(2, 3), total(3, 3)]
     assert [a - b - c + d for a, b, c, d in zip(*four)] == [2, 10, 6]
+
+
+def test_superheavy_configurations_follow_newer_theory():
+    # arXiv:1910.01414、arXiv:2202.08304；尚無實測
+    assert ELEMENTS[109]["actual"] == [[7, 0, 2], [5, 3, 14], [6, 2, 8]]
+    assert ELEMENTS[110]["actual"] == [[7, 0, 2], [5, 3, 14], [6, 2, 9]]
+    assert [e["symbol"] for e in ELEMENTS[102:] if e["exception"]] == ["Lr"]
+    assert all(sum(k for _, _, k in e["actual"]) == e["Z"] - 86 for e in ELEMENTS[109:112])
