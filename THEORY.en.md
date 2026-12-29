@@ -498,6 +498,199 @@ A real atom has both spin–orbit coupling and electron repulsion. The first is 
 
 *Python: `weighted.py`, `test_weighted.py`, `np3_weights.py`, `make_pictures.py`. This section has no Lean proof.*
 
+## Worked example: the ionization energies of hydrogen and oxygen, a tunnel dug from both sides
+
+This example uses the rules above once from start to finish, down to numbers from the laboratory. The same answer is computed twice: from the west by expansion, from the east by ladder operators. The two sides meet at one matrix, and then the physical constants go in. The order is coarse first, fine later: the first rung uses only coefficients of an expansion, and corrections are added one at a time.
+
+![Tunnel: the expansion and the ladder operators meet at one matrix](docs/pictures/7_tunnel_en.svg)
+
+Ionization turns the outermost yang line (an electron) into a yin line (an empty place). The ionization energy is the difference of two total energies:
+
+> I = E(one electron fewer) − E(before)
+
+| | Before | After |
+| --- | --- | --- |
+| Hydrogen | 1s 10 | 1s 00 |
+| Oxygen | 2p 111100, ³P | 2p 111000, ⁴S |
+
+Lengths are in Bohr radii and energies in Hartree.
+
+### Hydrogen from the west: comparing coefficients
+
+The radial equation −½u″ − u/r = Eu is the physics that is put in. With E = −κ²/2, s = κr and u = f(s)·exp(−s) it becomes
+
+> s·f′ − ½ s·f″ = (1/κ) f
+
+Let f = c₁s + c₂s² + … and compare the coefficients of sᵏ:
+
+> k·cₖ − ½k(k+1)·cₖ₊₁ = (1/κ)·cₖ
+
+If the expansion never stopped, f would grow like exp(2s). So it stops at some sⁿ. That line leaves n = 1/κ, hence **E = −1/(2n²)**, with coefficients
+
+> cₖ = (−2)ᵏ⁻¹ · C(n−1, k−1) / k!
+
+The C(n−1, ·) are the coefficients of (a+b)ⁿ⁻¹, exactly n terms. The ground state n = 1 has one term and energy −1/2.
+
+One comparison needs no constants at all, the ratio (1−1/4) : (1−1/9) = 27/32 = 0.84375. The 2p and 3p levels of NIST give 0.843751.
+
+### Hydrogen from the east: ladder operators
+
+For one cell, a and a† are 2×2 matrices and a†a = diag(0, 1) counts electrons, so H = ε·a†a and I = −ε. The value of ε comes from raising and lowering powers: "up" multiplies by s, "down" differentiates. On 1, s, s², s³
+
+```text
+     0 0 0 0           0 1 0 0         1 -1  0
+up = 1 0 0 0    down = 0 0 2 0     G = 0  2 -3   (row and column of the constant term removed)
+     0 1 0 0           0 0 0 3         0  0  3
+     0 0 1 0           0 0 0 0
+```
+
+> G = up·down − ½ up·down·down, and the equation says that the eigenvalues of G are 1/κ
+
+Everything below the diagonal of G is 0, so its eigenvalues are the diagonal entries 1, 2, 3. This gives the same E = −1/(2n²).
+
+**The meeting point.** The table of coefficients from the west, written as a matrix, equals G entry by entry. Multiplying by s is "up", differentiating is "down", and collecting the coefficient of sᵏ is reading row k.
+
+### Hydrogen: putting in the constants
+
+> I = m e⁴ / (8 ε₀² h²) = 6.00248×10⁻¹⁰⁶ / 2.75359×10⁻⁸⁸ = 2.17987×10⁻¹⁸ J = 13.60569 eV
+
+| Rung | What is added | Change (eV) | Total (eV) | Error |
+| --- | --- | --- | --- | --- |
+| 1 | the expansion has one term, n = 1 | | 13.605693 | +0.053% |
+| 2 | the nucleus moves too | −0.007406 | 13.598287 | −0.0011% |
+| 3 | relativity (Dirac equation) | +0.000181 | 13.598468 | +0.0002% |
+| 4 | Lamb shift, lowest order | −0.000034 | 13.598435 | about 0.000001% |
+| | **NIST** | | **13.598435** | |
+
+NIST prints this value in parentheses, meaning that it is mainly computed from theory; the electron mass and the Rydberg constant also come in part from the spectrum of hydrogen. Agreement in the last digits therefore tests the consistency of the theory and is not an independent prediction. The clean comparison is 27/32, which uses no constant.
+
+If the exact shape is not used and 1, 2, 3 or 4 Gaussian functions are added instead, the ionization energy is 11.549, 13.220, 13.523 or 13.586 eV, with errors of −15%, −2.8%, −0.55% and −0.09%. The first can be done by hand: E = −4/(3π). Oxygen follows this road.
+
+### Oxygen from the west: the expansion
+
+In (x+y)⁶, y⁴ has 15 codes, which split into ³P, ¹D, ¹S; y³ has 20, which split into ⁴S, ²D, ²P. By Rule 4 both 111100 and 111000 have energy **−15 F₂**: once the lower half is full its w is 0, and the fourth electron gains nothing. So
+
+> I = −(W + 3F⁰ + 0·F₂)
+
+W is the energy of one 2p electron with the nucleus and the inner electrons; 3 is the drop in the number of pairs from C(4,2) = 6 to C(3,2) = 3. **Here the ratios say nothing about the size of the energy**, unlike the 2 : 3 of nitrogen.
+
+**First rung, fractions only.** Take the three least demanding assumptions: 1s² shrinks to a point and hides 2 units of nuclear charge; all six outer electrons borrow the n = 2 shape of hydrogen, with a single effective charge η; when one electron leaves, the others do not move. The integrals then also come from an expansion. The charge inside radius r is the exponential series with its first five terms removed, and integrating term by term gives
+
+> F⁰ = ½ [ 1 − (1/16 + 4/32 + 10/64 + 20/128 + 35/256) ] η = (93/512) η
+
+The numbers 1, 4, 10, 20, 35 are a diagonal of Pascal's triangle. In the same way F⁰(2s,2p) = 83/512, G¹(2s,2p) = 45/512, F²(2p,2p) = 45/512 and F⁰(2s,2s) = 77/512. Then
+
+> I = 1.5η − (430/512)η − η²/8, where 430 = (2×83 − 45/3) + 3×93
+
+The lowest total energy fixes η: 6η²/8 − 9η + (1212/512)η is lowest at η = 283/64 = 4.42188. This gives 0.4750 Hartree = **12.93 eV, an error of −5.1%**, with no measured energy used.
+
+### Oxygen from the east: ladder operators
+
+For six lines each aᵢ is a 64×64 matrix, with a change of sign for every yang line that is crossed. The repulsion is
+
+> V = ½ Σ v(ij,kl) aᵢ† aⱼ† aₗ aₖ
+
+where v comes from integrals over the sphere, without binomials. For the ion, the three codes 110001, 101010, 011100, with total direction 0 and one more spin up than down, give
+
+```text
+-6  3 -6
+ 3 -9  3      eigenvalues -15, -6, 0 with eigenvectors (1,-1,1), (1,2,1), (1,0,-1)
+-6  3 -6
+```
+
+For oxygen, 111100 stands alone as a 1×1 matrix, −15.
+
+**The meeting point.** Not only these numbers agree but the whole 64×64 matrix, all 4096 entries compared as integers:
+
+> ½ Σ v(ij,kl) aᵢ† aⱼ† aₗ aₖ = [ 20N − 5N² − 3L² − 12S² ] / 2, in units of F₂
+
+The right side is Rule 7 written as a matrix. Adding the four cells of 1s and 2s and using the integrals of the next section gives a 1024×1024 matrix. Its lowest eigenvalues are
+
+| Total energy (Hartree) | West: counting pairs | East: lowest eigenvalue |
+| --- | --- | --- |
+| O, 45 codes | −74.809391 | −74.809391 |
+| O⁺, 120 codes | −74.278302 | −74.278302 |
+
+The differences are below 10⁻¹².
+
+### Oxygen: putting in integrals and constants
+
+The second rung uses oxygen's own shape: 22 Gaussian functions of s type and 15 of p type are added so that the total energy of oxygen is lowest.
+
+> W = −6.34726 + 2×1.09838 − 0.10556/3 + 2×0.77381 − 0.47211/3 = −2.79543
+>
+> I = −(−2.79543 + 3×0.75478) = 0.53109 Hartree = 14.452 eV
+
+The terms are kinetic energy with nuclear attraction, repulsion and exchange with 1s², and repulsion and exchange with 2s². The 1/3 of the exchange comes from invariance: s treats the three directions alike, so one unit of exchange is shared equally by three lines.
+
+| Rung | What is added | Change (eV) | Total (eV) | Error |
+| --- | --- | --- | --- | --- |
+| 1 | fractions, hydrogen's shape, the others do not move | | 12.926 | −5.1% |
+| 2 | oxygen's own shape | +1.526 | 14.452 | +6.1% |
+| 3 | the other seven electrons contract | −2.566 | 11.886 | −12.7% |
+| 4 | electrons avoid each other (correlation); many codes are superposed | +1.736 | 13.622 | +0.03% |
+| 5 | relativity, scalar part | −0.0090 | 13.613 | −0.04% |
+| 6 | spin–orbit coupling, **using the observed splitting of ³P in oxygen** | +0.0097 | 13.623 | +0.04% |
+| 7 | the nucleus moves too, main part only | −0.0004 | 13.622 | +0.03% |
+| | **NIST** | | **13.618** | |
+
+**The third rung adds something correct, and the error grows.** Rungs 1 and 2 look good because two large errors cancel: leaving the electrons fixed adds 2.6 eV too much, and ignoring how electrons avoid each other gives 1.7 eV too little. Letting the other electrons adjust in the model of the first rung likewise turns 12.93 into 10.77 eV, an error of −21%. The 5% of the first rung is partly luck.
+
+The fourth rung is CCSD(T) extrapolated to an infinite basis and is itself uncertain by about 0.01 eV. The remaining 0.004 eV is smaller than that, so the result agrees within its uncertainty and no more.
+
+The integers do help when the ion is left in a higher level: ²D and ²P lie 9F₂ and 15F₂ above ⁴S, computed as 3.29 and 5.49 eV against 3.33 and 5.02 eV observed.
+
+That hydrogen, 13.598, and oxygen, 13.618, are so close is a coincidence. The two roads share no step.
+
+### After the calculation: coefficients, invariants and groups
+
+Nothing new is computed here. This section looks back at numbers already obtained above.
+
+**(1, −1, 1).** This is the eigenvector of the 3×3 matrix with eigenvalue −15 (⁴S). In all three codes the lower half lacks one line. Treat the missing line as one particle (a hole) and the electron in the upper half as another, each with its own pair of variables. With u = x₁y₂ and v = x₂y₁, u − v is the invariant [12] of Rule 3:
+
+| Expansion | Coefficients of u², uv, v² | Normalized: divide by 1, 2, 1 | Eigenvalue of the matrix |
+| --- | --- | --- | --- |
+| (u−v)² | 1, −2, 1 | **1, −1, 1** | −15, ⁴S |
+| (u−v)(u+v) | 1, 0, −1 | **1, 0, −1** | 0, ²P |
+| middle term of (a+b)²·(a+b)² | 1×1, 2×2, 1×1 | **1, 2, 1** | −6, ²D |
+
+The three sets of normalized coefficients are the three eigenvectors. Normalized coefficients give the numbers. The invariant gives the reason: (u−v)² is built entirely from an invariant, so no rotation moves it. The group gives the number of directions of each kind, 1, 3 and 5, together 9 = 3×3; within one kind the energy must be the same.
+
+**−15 and −15.** The fourth electron gains 1×(1−2+1) = 0. The coefficients add to 0, a full half-code has no direction, and under rotation it is a single state by itself. These are three statements of the same 0.
+
+**The 9 of hydrogen.** For n = 3 each of the two independent sets of rotations has the three terms of (a+b)², 9 states in all: the 1 + 3 + 5 of 3s, 3p and 3d. With j = 1, C = 2 and 4C+1 = 9, E = −1/18.
+
+**Where the links fail.** The numbers 1, 4, 10, 20, 35 in 93/512 are binomial coefficients, but they come from integrating the exponential series, and no matching invariant or group was found. For the binomials in the cₖ of hydrogen, only the number of terms n is matched with the group; it is not shown that rotations fix each coefficient. The integrals from the second rung on, the contraction of the orbitals and electron correlation lie outside all three.
+
+The energies of both atoms can be written with Casimir invariants:
+
+| | Hydrogen | 2p shell of oxygen |
+| --- | --- | --- |
+| Rotations that change nothing | rotations of space and a second, hidden set | rotations of space and of spin |
+| Casimir invariant | C = j(j+1), n = 2j+1 | L(L+1), S(S+1) |
+| Energy | −1 / (2(4C+1)) | [20N − 5N² − 3L(L+1) − 12S(S+1)]/2 |
+| The unit comes from | physical constants | the radial integral F₂ |
+
+The hidden rotations of hydrogen come from the conserved Runge–Lenz vector A. J = (L+A)/2 and K = (L−A)/2 are two independent sets of rotations with J² = K² and L² + A² + 1 = −1/(2E) = n². This is the matrix solution of hydrogen by [Pauli (1926)](https://arxiv.org/abs/quant-ph/0212010). Each set acts on the n monomials of (a+b)ⁿ⁻¹ through J₊ = a·∂/∂b and J₋ = b·∂/∂a, and the two together give n² states.
+
+Removing any one yang line of 111100 leads to ⁴S, ²D, ²P with probabilities 1/3, 5/12, 1/4, which costs 7.5 F₂ = 2.74 eV more on average. The sum 14.45 + 2.74 = 17.20 eV is the 2p orbital energy of Hartree–Fock. That orbital energy is an average over three levels, not the lowest ionization energy.
+
+### Why the two sides must meet
+
+| Expansion | Ladder operators |
+| --- | --- |
+| multiply by yᵢ (exchanging two y changes the sign) | aᵢ†, yin becomes yang |
+| differentiate with respect to yᵢ | aᵢ, yang becomes yin |
+| take the coefficient of yᵏ | take the block with k electrons |
+| normalize | give every state length 1 |
+| invariant | a matrix that commutes with all rotation matrices |
+
+**Limits.** The meeting proves that the two notations are the same quantum mechanics. It is not extra evidence from nature, because both sides use the same equation; whether the physics is right is decided by the comparison with measurement. The expansion gives the numbering of levels, the ratios, the cancellation of −15 and −15, the number of pairs, the 1/3 of the exchange, and the fractions when hydrogen's shape is borrowed. The Schrödinger equation, the constants, oxygen's own shape, the contraction of the orbitals, electron correlation and relativity are all put in separately.
+
+Constants are from [CODATA 2022](https://physics.nist.gov/cuu/pdf/wall_2022.pdf), ionization energies from [NIST ASD](https://physics.nist.gov/asd) and levels from the [NIST handbook](https://physics.nist.gov/PhysRefData/Handbook/index.html).
+
+*Python: `ionization.py` (module and script), `oxygen_correlation.py`, `make_tunnel.py`, `test_ionization.py`; `data/oxygen_correlation.csv`. This section has no Lean proof.*
+
 The physical content is that of standard quantum mechanics. What this document offers is a unified notation starting from (x+y)ⁿ, together with machine-checked proofs. It does not claim priority. Only the combinatorial form of the hexagrams is used, and the claim is that a method can be general, not that the ancients foresaw modern physics; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
 ---

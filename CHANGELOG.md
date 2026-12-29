@@ -6,10 +6,12 @@
 - 更正氫原子三個函數的能量為 −0.49698；游離能、錯卦能譜與高斯極限的說法加上適用條件。
 - `energy` 現在接受字串並檢查每一爻是 0 或 1；先前字串 "0" 會被當成陽爻。`code` 拒絕 1 到 118 以外的原子序。`q_binomial_shape` 在 m 很大時不再溢位。
 - 規則 3 與規則 6 補上前人出處（van der Waerden、Ritchie、Donley 與 Kim；Curl 與 Kilpatrick、Hyde）。
+- 新增綜合例題「氫與氧的游離能」（附錄之前）：從展開式與升降算符兩邊各算一次，在同一個矩陣會合，再代入常數與修正，和 NIST 實測比對。附 `ionization.py`、`oxygen_correlation.py`、隧道圖與測試。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
 - Rules 3 and 6 now credit earlier work (van der Waerden, Ritchie, Donley and Kim; Curl and Kilpatrick, Hyde).
+- New worked example, "The ionization energies of hydrogen and oxygen", placed before the appendix. The answer is computed from the expansion and from ladder operators, the two meet at one matrix, and constants and corrections lead on to the NIST values. Includes `ionization.py`, `oxygen_correlation.py`, the tunnel picture and tests.
 
 ## 0.3.0（2026-12-28）
 

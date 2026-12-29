@@ -49,6 +49,8 @@ No installation and no internet needed; it works on computers and phones. MIT li
 
 前五張圖見 [規則 10](THEORY.md#規則-10把矩陣畫成圖)；第六張畫相對論怎樣扭曲 (x+y)⁶，見 [THEORY](THEORY.md)。
 
+想看從展開式一步一步算到實驗值，見[綜合例題：氫與氧的游離能](THEORY.md#綜合例題氫與氧的游離能從兩邊打通隧道)。
+
 ## 內容
 
 | 位置 | 說明 |
@@ -56,11 +58,12 @@ No installation and no internet needed; it works on computers and phones. MIT li
 | [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則的推導、例子與界線 |
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
-| [`docs/pictures/`](docs/pictures) | 六張圖，中文與英文各一套 |
+| [`docs/pictures/`](docs/pictures) | 七張圖，中文與英文各一套 |
 | [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | 19 個 p³ 原子與離子的實測能階 |
+| [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | 氧與氧離子的電子關聯計算，供綜合例題使用 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 
 ## 使用

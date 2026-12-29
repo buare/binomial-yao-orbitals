@@ -47,6 +47,8 @@ A code is where the electrons stand, and an arrow is a collision of two electron
 
 The first five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture). The sixth shows how relativity distorts (x+y)⁶; see [THEORY](THEORY.en.md).
 
+To follow the calculation step by step from the expansion to a measured value, see the [worked example on hydrogen and oxygen](THEORY.en.md#worked-example-the-ionization-energies-of-hydrogen-and-oxygen-a-tunnel-dug-from-both-sides).
+
 ## Contents
 
 | Location | Description |
@@ -54,11 +56,12 @@ The first five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as
 | [`THEORY.en.md`](THEORY.en.md) | The ten rules, with examples and limits |
 | [`PURPOSE.en.md`](PURPOSE.en.md) | Purpose, motivation, division of work between human and AI |
 | [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
-| [`docs/pictures/`](docs/pictures) | Six pictures, in Chinese and in English |
+| [`docs/pictures/`](docs/pictures) | Seven pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | Observed levels of 19 p³ atoms and ions |
+| [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | Electron correlation of O and O⁺, used in the worked example |
 | [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 
 Commands, code examples, data sources and references are in the [Chinese README](README.md#使用).
