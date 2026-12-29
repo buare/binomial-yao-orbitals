@@ -8,12 +8,20 @@
 - 規則 3 與規則 6 補上前人出處（van der Waerden、Ritchie、Donley 與 Kim；Curl 與 Kilpatrick、Hyde）。
 - 新增綜合例題「氫與氧的游離能」（附錄之前）：從展開式與升降算符兩邊各算一次，在同一個矩陣會合，再代入常數與修正，和 NIST 實測比對。附 `ionization.py`、`oxygen_correlation.py`、隧道圖與測試。
 - 鐽與錀的排布由 6d⁹7s¹、6d¹⁰7s¹ 改為 6d⁸7s²、6d⁹7s²，依較新的理論計算，兩者都還沒有實測。它們因此不再是排布例外；與 1–102 號實測基態的比對（83 個依序、19 個例外）不受影響。
+- 說明文件全部重整，中英逐節對齊。THEORY 分成導讀、七個部分與附錄，照「象 → 理 → 數 → 偏差 → 修正 → 量子力學」排列；規則 1 到 10 的編號、內容與標題不變。README 先列結果與界線；英文版補上用法與完整出處。PURPOSE 補上「象、理、數」與「第一步是翻譯」。
+- 新增 118 個元素的第一游離能（THEORY 第五部）：由展開式的係數得到一條簡單規則，再定尺、列出全部誤差，推導四個修正。有實測的 103 個平均差 11.1%；不用來定尺的 90 個，修正以後由 11.8% 降到 5.9%。附 `first_ionization.csv`、`first_ionization_hf.csv`、兩張圖、程式與測試。
+- 新增多項式相乘（THEORY 第六部）：(x+y)²(x+y)⁶ 使碳、氮、氧的能階間隔比由差三成變成差 4% 以內；第三排的中性原子則愈救愈差，兩者都列出。
+- 新增誤差來源與群論、不變量的適用範圍（THEORY 第七部）。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
 - Rules 3 and 6 now credit earlier work (van der Waerden, Ritchie, Donley and Kim; Curl and Kilpatrick, Hyde).
 - New worked example, "The ionization energies of hydrogen and oxygen", placed before the appendix. The answer is computed from the expansion and from ladder operators, the two meet at one matrix, and constants and corrections lead on to the NIST values. Includes `ionization.py`, `oxygen_correlation.py`, the tunnel picture and tests.
 - Darmstadtium and roentgenium change from 6d⁹7s¹ and 6d¹⁰7s¹ to 6d⁸7s² and 6d⁹7s², following newer calculations. Neither has been measured. They are no longer marked as exceptions; the comparison with observed ground states of elements 1–102 (83 regular, 19 exceptions) is unchanged.
+- All documents are reorganized, and the Chinese and English versions now match section by section. THEORY has a guide, seven parts and an appendix, in the order image, principle, number, deviation, correction, quantum mechanics; Rules 1 to 10 keep their numbers, content and headings. README opens with results and limits, and its English version gains the usage section and the full list of sources. PURPOSE gains "Image, principle, number" and the statement that the first step is translation.
+- New: first ionization energies of 118 elements (THEORY, Part 5). The coefficients of the expansion give a simple rule; rulers are then fixed, every error is listed, and four corrections are derived. The mean error is 11.1% for the 103 measured elements, and for the 90 that set no ruler the corrections bring 11.8% down to 5.9%. Includes `first_ionization.csv`, `first_ionization_hf.csv`, two pictures, code and tests.
+- New: products of polynomials (THEORY, Part 6). (x+y)²(x+y)⁶ brings the interval ratios of C, N and O from a third off to within 4%, while the neutral atoms of the third row get worse; both are listed.
+- New: where the remaining errors come from, and how far groups and invariants reach (THEORY, Part 7).
 
 ## 0.3.0（2026-12-28）
 

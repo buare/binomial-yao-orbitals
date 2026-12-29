@@ -2,69 +2,74 @@
 
 # 從二項式的各級展開到高斯函數，再到週期表中電子的表示
 
-**From binomial expansion to Gaussian functions to the electrons of the periodic table**
-
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25718361-blue)](https://doi.org/10.5281/zenodo.25718361)
 
 作者：Chi-Tsung Chen（buare）
 
-把 (x+y)ⁿ 展開而不合併，每一條路徑是一串 0 與 1：1 是電子，0 是空位。n = 2、6、10、14 時，正好是 s、p、d、f 殼層。這就是量子力學的佔據數表象。由此出發，用十條規則整理出電子互斥能、光譜項、基態與週期表，並把計算畫成圖。
+把 (x+y)ⁿ 展開而不合併，每一條路徑是一串 0 與 1：**1 是電子，0 是空位。** n = 2、6、10、14 時，正好是 s、p、d、f 殼層，這就是量子力學的佔據數表象。係數歸一化以後，得到能量的比。
 
-本文借用易經的畫法，把 1 畫成陽爻、0 畫成陰爻。傳統的卦有六爻，正好是 p 殼層；2、10、14 爻是延伸。只用排列的形式，不涉及卦辭與占卜，見[目的](PURPOSE.md#關於卦爻)。
+本專案借用易經的畫法，把 1 畫成陽爻、0 畫成陰爻。傳統的卦有六爻，正好是 p 殼層；2、10、14 爻是延伸。只用排列的形式，不涉及卦辭與占卜，見[目的](PURPOSE.md#關於卦爻)。
 
-**完整推導見 [`THEORY.md`](THEORY.md)。** English: [theory](THEORY.en.md), [purpose](PURPOSE.en.md).
+**完整推導見 [`THEORY.md`](THEORY.md)。** 從[導讀](THEORY.md#導讀象理數)開始，一頁就能走完一個例子。
 
-## 動手玩 Try it
+## 算到哪裡
 
-**電子格子 Electron Cells**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
-Click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
-
-[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
-
-| | 中文 | English |
+| 問題 | 結果 | 詳見 |
 | --- | --- | --- |
-| 1 | [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮 | [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it |
-| 2 | 打開 `docs` 資料夾，點兩下 `index.html` | Open the `docs` folder and double-click `index.html` |
-| 3 | 在瀏覽器裡玩，可切換中文、英文或對照 | Play in the browser, in Chinese, English or both |
+| p³ 兩段間隔的比 | 只用整數得 2 : 3（0.667）。磷實測 0.648，氮只有 0.500 | [規則 7](THEORY.md#規則-7p-殼層的能量只看-kls) |
+| 氮為什麼不準 | 再乘一個多項式，得 0.493，沒有可調參數；但有一部分是運氣 | [第六部](THEORY.md#第六部多項式相乘) |
+| 118 個元素的卦 | 32 種卦。依序填入的 83 個元素與實測基態全部相符，19 個例外只對 1 個 | [規則 9](THEORY.md#規則-9依次序填入得到週期表) |
+| 氫與氧的游離能 | 由展開式一步一步加修正，到 13.598 與 13.622 eV；實測 13.598 與 13.618 | [綜合例題](THEORY.md#綜合例題氫與氧的游離能從兩邊打通隧道) |
+| 118 個元素的第一游離能 | 有實測的 103 個，初估平均差 11%。四個修正以後，不用來定尺的 90 個由 12% 降到 6% | [第五部](THEORY.md#第五部118-個元素的第一游離能) |
 
-不用安裝，不用連網，電腦和手機都能用。MIT 授權，歡迎拿去教學、修改和分享。
-No installation and no internet needed; it works on computers and phones. MIT license: teach with it, change it and share it.
+![118 個元素第一游離能初估的誤差，修正前與修正後](docs/pictures/9_errors_zh.png)
+
+三件事要一起看：
+
+- 83 個元素的比對是**一致性檢查，不是預測**。填入次序（規則 9）、洪德規則（規則 8）與實測基態都是輸入；檢查的是「一個卦加兩條已知規則」能不能重現教科書結果，不是推導出新事實。
+- 游離能的尺由 13 個元素的實測值定出，另外多用八個數；採用哪些修正是看過結果才決定的。
+- 修正前誤差在 5% 以內的 30 個，有 28 個其實是兩個以上的誤差互相抵消。
+
+![以爻卦表示的週期表](docs/periodic_table.svg)
 
 ## 三個主要簡化
 
 1. **係數不用查表。** 電子互斥的 120 個整數，全部由二項式係數以一條公式算出。
 2. **上下卦之間，每一階只要一次乘法。** 能量 = s(下卦) + s(上卦) + w(下卦) × w(上卦)。f 殼層原本有 16,384 個卦，只需列 128 個半卦。這種上下分開的作法有前例，見[規則 4](THEORY.md#規則-4每個半卦只留兩個數)。
-3. **118 個元素只用 32 種卦。** 也就是長式週期表的 32 欄。依序填入的 83 個元素，由一個卦讀出的基態與實測逐一相符；19 個排布例外中只有 1 個相符。
-   這是**一致性檢查，不是預測**：填入次序（規則 9）與洪德規則（規則 8）都是輸入，實測基態也是輸入。檢查的是「一個卦 + 兩條已知規則」能不能重現教科書結果，而不是推導出新事實。
+3. **118 個元素只用 32 種卦。** 也就是長式週期表的 32 欄。
 
-![以爻卦表示的週期表](docs/periodic_table.svg)
-
-## 把算法變成圖
-
-卦是電子的站位，箭頭是兩個電子的碰撞。圖把矩陣畫出來，幫助理解；能階仍要解方程才得到。
+卦是電子的站位，箭頭是兩個電子的碰撞，圖把矩陣畫出來；能階仍要解方程才得到。見[規則 10](THEORY.md#規則-10把矩陣畫成圖)。
 
 ![氮的三個卦與三個能階](docs/pictures/3_nitrogen_zh.png)
 
-![氫分子的四種站位與化學鍵](docs/pictures/4_bond_zh.png)
+## 動手玩
 
-前五張圖見 [規則 10](THEORY.md#規則-10把矩陣畫成圖)；第六張畫相對論怎樣扭曲 (x+y)⁶，見 [THEORY](THEORY.md)。
+**電子格子**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
 
-想看從展開式一步一步算到實驗值，見[綜合例題：氫與氧的游離能](THEORY.md#綜合例題氫與氧的游離能從兩邊打通隧道)。
+[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
+
+1. [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮。
+2. 打開 `docs` 資料夾，點兩下 `index.html`。
+3. 在瀏覽器裡玩，可切換中文、英文或對照。
+
+不用安裝，不用連網，電腦和手機都能用。
 
 ## 內容
 
 | 位置 | 說明 |
 | --- | --- |
-| [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則的推導、例子與界線 |
+| [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則、兩個例題、118 個元素、修正與界線 |
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
-| [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
-| [`docs/pictures/`](docs/pictures) | 七張圖，中文與英文各一套 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 | [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，下載後可離線使用 |
+| [`docs/pictures/`](docs/pictures) | 九張圖，中文與英文各一套 |
+| [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | 118 個元素的卦、推出的基態與實測基態 |
+| [`data/first_ionization.csv`](data/first_ionization.csv) | 118 個元素第一游離能的初估、修正、實測、誤差與誤差來源 |
+| [`data/first_ionization_hf.csv`](data/first_ionization_hf.csv) | 同上，用高斯函數（Hartree–Fock）算出的值 |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | 19 個 p³ 原子與離子的實測能階 |
 | [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | 氧與氧離子的電子關聯計算，供綜合例題使用 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 
 ## 使用
 
@@ -89,12 +94,20 @@ energy((1, 1, 0, 1, 0, 0))     # (-6,)
 terms(1, 3)                    # [('4S', 1), ('2D', 1), ('2P', 1)]
 p_term_energy(3, L=2, S=0.5)   # -6.0
 
+# 第一游離能，eV：沒有實測值的規則、初估、四個修正以後（需要 numpy）
+from yao_orbitals.first_ionization import corrected, estimate, simple
+[round(f(16), 2) for f in (simple, estimate, corrected)]   # 硫 [9.29, 9.51, 9.99]，實測 10.36
+
 # 以二項式係數代替高斯函數解氦（需要 numpy、scipy）
 from yao_orbitals.atoms import SINGLET, helium
 helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 ```
 
-## 資料來源
+## 界線
+
+物理內容與標準量子力學相同，不宣稱首創。能量的大小（F₂、F₄、F₆）與填入次序是輸入，不是結果。不含可調參數的比值可以直接和實測比較，例如 p³ 的 2 : 3；原因與離子的檢驗見 [THEORY](THEORY.md#2--3-為什麼會變成接近-1--2)。118 個元素的游離能是初估，要精確仍須用量子力學，見[第七部](THEORY.md#第七部交給量子力學)。
+
+## 資料來源與前人的工作
 
 - 基態與電子排布：W. C. Martin，Review of Particle Physics 1998，[Electronic structure of the elements](https://ccwww.kek.jp/pdg/1998/elecstrpp.pdf)
 - 能階：[NIST Atomic Spectra Database](https://physics.nist.gov/asd)
@@ -110,13 +123,14 @@ helium(SINGLET, h=0.005)[-1]   # 約 -2.9033 Hartree，精確值 -2.9037
 - 氦的精確能量：[arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
 - 離散諧振子與氫原子模型：[arXiv:quant-ph/0401087](https://arxiv.org/abs/quant-ph/0401087)
 - pⁿ、fⁿ 能階公式：[arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
-
-## 界線
-
-物理內容與標準量子力學相同，不宣稱首創。能量的大小（F₂、F₄、F₆）與填入次序是輸入，不是結果。不含可調參數的比值可以直接和實測比較，例如 p³ 的 2 : 3（0.667），氮的實測只有 0.500；原因與離子的檢驗見 [THEORY](THEORY.md#2--3-為什麼會變成接近-1--2)。
+- 屏蔽與有效主量子數：J. C. Slater，[Atomic Shielding Constants](https://doi.org/10.1103/PhysRev.36.57)，*Phys. Rev.* **36**, 57 (1930)
+- 多項式相乘，即同一主量子數的組態混合：D. Layzer，*Ann. Phys.* **8**, 271 (1959)；G. Friesecke、B. D. Goddard，[arXiv:0807.0628](https://arxiv.org/abs/0807.0628)
+- 第一游離能：NIST ASD；鐨、鍆取自 T. K. Sato 等人，*J. Am. Chem. Soc.* **140**, 14609 (2018)；104 號以後的理論值，出處逐列寫在 [`first_ionization.csv`](data/first_ionization.csv)
 
 ## 引用與授權
 
 > Chen, C.-T. (2026). 從二項式的各級展開到高斯函數，再到週期表中電子的表示 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25718361
 
-這個 DOI 永遠指向 Zenodo 上的最新版；0.3.0 版是 [10.5281/zenodo.25718362](https://doi.org/10.5281/zenodo.25718362)。0.1.0 版在另一筆紀錄 [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316)，不再更新；0.3.0 壓縮檔內寫的舊 DOI 指向那一筆。機器可讀的格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權。
+這個 DOI 永遠指向 Zenodo 上的最新版；0.3.0 版是 [10.5281/zenodo.25718362](https://doi.org/10.5281/zenodo.25718362)。0.1.0 版在另一筆紀錄 [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316)，不再更新；0.3.0 壓縮檔內寫的舊 DOI 指向那一筆。
+
+機器可讀的格式見 [`CITATION.cff`](CITATION.cff)。程式與文件採 MIT 授權，歡迎拿去教學、修改和分享。

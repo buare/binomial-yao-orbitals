@@ -6,78 +6,126 @@
 
 Author: Chi-Tsung Chen (buare)
 
-Expand (x+y)ⁿ without collecting like terms, and each path is a string of 0s and 1s: 1 is an electron, 0 is an empty place. For n = 2, 6, 10 and 14 these are exactly the s, p, d and f shells. This is the occupation number representation of quantum mechanics. Starting from here, ten rules organize the electron repulsion energies, spectral terms, ground states and periodic table, and turn the calculation into pictures.
+Expand (x+y)ⁿ without collecting like terms, and each path is a string of 0s and 1s: **1 is an electron, 0 is an empty place.** For n = 2, 6, 10 and 14 these are exactly the s, p, d and f shells. This is the occupation number representation of quantum mechanics. Once normalized, the coefficients give ratios of energies.
 
-The drawing is borrowed from the I Ching: 1 is a solid line and 0 is a broken line. A traditional hexagram has six lines, which matches the p shell; 2, 10 and 14 lines are an extension. Only the form is used, not the texts or divination; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
+The drawing is borrowed from the I Ching: 1 is a solid (yang) line and 0 is a broken (yin) line. A traditional hexagram has six lines, which matches the p shell; 2, 10 and 14 lines are an extension. Only the form is used, not the texts or divination; see [Purpose](PURPOSE.en.md#about-the-hexagrams).
 
-**The full derivation is in [`THEORY.en.md`](THEORY.en.md).**
+**The full derivation is in [`THEORY.en.md`](THEORY.en.md).** Start with the [guide](THEORY.en.md#guide-image-principle-number), which walks through one example on a single page.
 
-## 動手玩 Try it
+## What has been computed
 
-**電子格子 Electron Cells**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
-Click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
-
-[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
-
-| | 中文 | English |
+| Question | Result | Details |
 | --- | --- | --- |
-| 1 | [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮 | [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it |
-| 2 | 打開 `docs` 資料夾，點兩下 `index.html` | Open the `docs` folder and double-click `index.html` |
-| 3 | 在瀏覽器裡玩，可切換中文、英文或對照 | Play in the browser, in Chinese, English or both |
+| Ratio of the two gaps of p³ | Integers alone give 2 : 3 (0.667). Phosphorus is measured at 0.648, nitrogen at only 0.500 | [Rule 7](THEORY.en.md#rule-7-p-shell-energies-depend-only-on-k-l-s) |
+| Why nitrogen fails | One more polynomial gives 0.493 with no adjustable parameter, but part of this is luck | [Part 6](THEORY.en.md#part-6-products-of-polynomials) |
+| Codes for 118 elements | 32 codes. All 83 elements that fill in order agree with the observed ground state; of the 19 exceptions only 1 does | [Rule 9](THEORY.en.md#rule-9-fill-in-order-to-obtain-the-periodic-table) |
+| Ionization energies of hydrogen and oxygen | Corrections added step by step to the expansion lead to 13.598 and 13.622 eV; measured 13.598 and 13.618 | [Worked example](THEORY.en.md#worked-example-the-ionization-energies-of-hydrogen-and-oxygen-a-tunnel-dug-from-both-sides) |
+| First ionization energies of 118 elements | For the 103 measured ones the estimate is off by 11% on average. For the 90 that set no ruler, four corrections bring 12% down to 6% | [Part 5](THEORY.en.md#part-5-first-ionization-energies-of-118-elements) |
 
-不用安裝，不用連網，電腦和手機都能用。MIT 授權，歡迎拿去教學、修改和分享。
-No installation and no internet needed; it works on computers and phones. MIT license: teach with it, change it and share it.
+![Errors of the estimated first ionization energies of 118 elements, before and after the corrections](docs/pictures/9_errors_en.png)
+
+Three things belong with these results:
+
+- The comparison of 83 elements is a **consistency check, not a prediction**. The filling order (Rule 9), Hund's rules (Rule 8) and the observed ground states are all inputs. What is checked is whether one code plus two known rules reproduces the textbook result, not whether anything new is derived.
+- The rulers for the ionization energies come from the measured values of 13 elements, and eight more numbers were used; which corrections to keep was decided after seeing the results.
+- Of the 30 elements within 5% before the corrections, 28 are there because two or more errors cancel.
+
+![The periodic table written in hexagram lines](docs/periodic_table.svg)
 
 ## Three main simplifications
 
 1. **No table of coefficients.** All 120 integers of electron repulsion come from binomial coefficients through one formula.
-2. **One multiplication per order between the two halves.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed. Splitting the two halves has precedents; see [Rule 4](THEORY.en.md).
-3. **32 codes for 118 elements.** These are the 32 columns of the long-form periodic table. For the 83 elements that fill in order, the ground state read from one code agrees with observation in every case. Of the 19 exceptions, only one agrees.
-   This is a **consistency check, not a prediction**: the filling order (Rule 9), Hund's rules (Rule 8) and the observed ground states are all inputs. What is checked is whether one code plus two known rules reproduces the textbook result, not whether anything new is derived.
+2. **One multiplication per order between the two halves.** Energy = s(lower) + s(upper) + w(lower) × w(upper). The f shell has 16,384 codes, but only 128 half-codes need to be listed. Splitting the two halves has precedents; see [Rule 4](THEORY.en.md#rule-4-each-half-code-keeps-two-numbers).
+3. **32 codes for 118 elements.** These are the 32 columns of the long-form periodic table.
 
-![The periodic table written in hexagram lines](docs/periodic_table.svg)
-
-## Turning algorithms into pictures
-
-A code is where the electrons stand, and an arrow is a collision of two electrons. The picture draws the matrix and helps in understanding it; the levels still come from solving the equation.
+A code is where the electrons stand, an arrow is a collision of two electrons, and the picture draws the matrix; the levels still come from solving the equation. See [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture).
 
 ![Three hexagrams and three levels of nitrogen](docs/pictures/3_nitrogen_en.png)
 
-![Four patterns of H2 and the chemical bond](docs/pictures/4_bond_en.png)
+## Try it
 
-The first five pictures are in [Rule 10](THEORY.en.md#rule-10-draw-the-matrix-as-a-picture). The sixth shows how relativity distorts (x+y)⁶; see [THEORY](THEORY.en.md).
+**Electron Cells**: click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
 
-To follow the calculation step by step from the expansion to a measured value, see the [worked example on hydrogen and oxygen](THEORY.en.md#worked-example-the-ionization-energies-of-hydrogen-and-oxygen-a-tunnel-dug-from-both-sides).
+[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
+
+1. [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it.
+2. Open the `docs` folder and double-click `index.html`.
+3. Play in the browser, in Chinese, English or both.
+
+No installation and no internet needed; it works on computers and phones.
 
 ## Contents
 
 | Location | Description |
 | --- | --- |
-| [`THEORY.en.md`](THEORY.en.md) | The ten rules, with examples and limits |
-| [`PURPOSE.en.md`](PURPOSE.en.md) | Purpose, motivation, division of work between human and AI |
+| [`THEORY.en.md`](THEORY.en.md), [中文](THEORY.md) | Ten rules, two worked atoms, 118 elements, corrections and limits |
+| [`PURPOSE.en.md`](PURPOSE.en.md), [中文](PURPOSE.md) | Purpose, motivation, division of work between human and AI |
+| [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 | [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
-| [`docs/pictures/`](docs/pictures) | Seven pictures, in Chinese and in English |
+| [`docs/pictures/`](docs/pictures) | Nine pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
 | [`data/periodic_table.csv`](data/periodic_table.csv) | Code, derived ground state and observed ground state of 118 elements |
+| [`data/first_ionization.csv`](data/first_ionization.csv) | First ionization energies of 118 elements: estimate, correction, measurement, errors and their sources |
+| [`data/first_ionization_hf.csv`](data/first_ionization_hf.csv) | The same energies computed with Gaussian functions (Hartree–Fock) |
 | [`data/np3_ions.csv`](data/np3_ions.csv) | Observed levels of 19 p³ atoms and ions |
 | [`data/oxygen_correlation.csv`](data/oxygen_correlation.csv) | Electron correlation of O and O⁺, used in the worked example |
-| [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 
-Commands, code examples, data sources and references are in the [Chinese README](README.md#使用).
+## Usage
 
-## Main references
+```bash
+# Python 3.10 or later
+cd python
+pip install -e ".[test]"
+pytest
+yao Fe          # the code of iron, the derived ground state and elements with the same code
 
-- J. C. Slater, [The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293), *Phys. Rev.* **34**, 1293 (1929)
-- Spectral terms from generating functions: R. F. Curl Jr. and J. E. Kilpatrick, [Atomic Term Symbols by Group Theory](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory), *Am. J. Phys.* **28**, 357 (1960); K. E. Hyde, *J. Chem. Educ.* **52**, 87 (1975)
-- 3j coefficients from invariants and binomials: B. L. van der Waerden, *Die gruppentheoretische Methode in der Quantenmechanik* (1932); D. Ritchie ([2011](https://tel.archives-ouvertes.fr/tel-00587962)); R. W. Donley Jr. and W. G. Kim, [arXiv:1707.03022](https://arxiv.org/abs/1707.03022); an overview is in [arXiv:2011.05184](https://arxiv.org/abs/2011.05184)
-- An earlier comparison of hexagrams with the periodic table: 雷元星 (Lei Yuanxing), [blog article in Chinese](https://blog.sina.com.cn/s/blog_4a47c67301000525.html) (2006). It compares the sizes of electron shells and works differently from this project
-- Exact helium energies: [arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
-- Energy formulas for pⁿ and fⁿ: [arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
+# Lean: install elan first
+cd ../lean
+lake build
+```
+
+```python
+from yao_orbitals import code, coefficients, energy, p_term_energy, terms
+
+code(7)                        # '2p 111000'
+coefficients(1, 2)[0]          # [1, -2, 1], from binomial coefficients
+energy((1, 1, 0, 1, 0, 0))     # (-6,)
+terms(1, 3)                    # [('4S', 1), ('2D', 1), ('2P', 1)]
+p_term_energy(3, L=2, S=0.5)   # -6.0
+
+# First ionization energy, eV: rule without measured values, estimate, four corrections (needs numpy)
+from yao_orbitals.first_ionization import corrected, estimate, simple
+[round(f(16), 2) for f in (simple, estimate, corrected)]   # sulfur [9.29, 9.51, 9.99], measured 10.36
+
+# Helium with binomial coefficients in place of Gaussians (needs numpy, scipy)
+from yao_orbitals.atoms import SINGLET, helium
+helium(SINGLET, h=0.005)[-1]   # about -2.9033 Hartree, exact -2.9037
+```
 
 ## Limits
 
-The physical content is that of standard quantum mechanics. The size of the energies and the order of filling are inputs, not results. No priority is claimed. Ratios without adjustable parameters can be compared directly with experiment. One is the 2 : 3 (0.667) of p³, for which nitrogen is observed at only 0.500; the cause and a test with ions are in [THEORY](THEORY.en.md#why-2--3-becomes-close-to-1--2).
+The physical content is that of standard quantum mechanics, and no priority is claimed. The size of the energies (F₂, F₄, F₆) and the order of filling are inputs, not results. Ratios without adjustable parameters can be compared directly with experiment. One is the 2 : 3 of p³; the cause of its deviation and a test with ions are in [THEORY](THEORY.en.md#why-2--3-becomes-close-to-1--2). The ionization energies of 118 elements are estimates, and exact values still need quantum mechanics; see [Part 7](THEORY.en.md#part-7-over-to-quantum-mechanics).
+
+## Data sources and earlier work
+
+- Ground states and configurations: W. C. Martin, Review of Particle Physics 1998, [Electronic structure of the elements](https://ccwww.kek.jp/pdg/1998/elecstrpp.pdf)
+- Levels: [NIST Atomic Spectra Database](https://physics.nist.gov/asd)
+- Configurations beyond element 103: the Python package [mendeleev](https://pypi.org/project/mendeleev/) 1.4.0; darmstadtium (6d⁸7s²) and roentgenium (6d⁹7s²) follow the calculations of B. G. C. Lackenby et al., [arXiv:1910.01414](https://arxiv.org/abs/1910.01414), and M. Y. Kaygorodov et al., [arXiv:2202.08304](https://arxiv.org/abs/2202.08304), and have not been measured
+- Hexagrams grouped by yin and yang lines: Zhu Xi, *Zhouyi Benyi*, [hexagram-change diagram](https://zh.wikisource.org/wiki/%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%BA%8F)
+- Combinations studied with hexagrams in the Qing dynasty: A. Bréard, [Divination with Hexagrams as Combinatorial Practice](https://doi.org/10.3726/ZhouyiStudies11_171), *Zhouyi Studies* 1 (2024) 171–189
+- Jia Xian's triangle: 莊國彰 (in Chinese), [賈憲三角及其應用](https://mathseed.ntue.edu.tw/resoures/96/970122-25-11.pdf)
+- Slater determinants and the diagonal sum rule: J. C. Slater, [The Theory of Complex Spectra](https://doi.org/10.1103/PhysRev.34.1293), *Phys. Rev.* **34**, 1293 (1929)
+- Spectral terms from generating functions: R. F. Curl Jr. and J. E. Kilpatrick, [Atomic Term Symbols by Group Theory](https://pubs.aip.org/aapt/ajp/article-abstract/28/4/357/1036679/Atomic-Term-Symbols-by-Group-Theory), *Am. J. Phys.* **28**, 357 (1960); K. E. Hyde, *J. Chem. Educ.* **52**, 87 (1975)
+- 3j coefficients from invariants and binomials: B. L. van der Waerden, *Die gruppentheoretische Methode in der Quantenmechanik* (1932); D. Ritchie ([2011](https://tel.archives-ouvertes.fr/tel-00587962)); R. W. Donley Jr. and W. G. Kim, [arXiv:1707.03022](https://arxiv.org/abs/1707.03022); an overview is in [arXiv:2011.05184](https://arxiv.org/abs/2011.05184)
+- An earlier comparison of hexagrams with the periodic table: 雷元星 (Lei Yuanxing), [blog article in Chinese](https://blog.sina.com.cn/s/blog_4a47c67301000525.html) (2006). It compares the sizes of electron shells and works differently from this project
+- Teaching notes on the diagonal sum rule: [MIT 5.73](https://ocw.mit.edu/courses/5-73-quantum-mechanics-i-fall-2018/1a8c595d7c95840fda2a6f9744bd972a_MIT5_73F18_Lec35.pdf)
+- Exact helium energies: [arXiv:1810.11288](https://arxiv.org/abs/1810.11288)
+- Discrete models of the harmonic oscillator and the hydrogen atom: [arXiv:quant-ph/0401087](https://arxiv.org/abs/quant-ph/0401087)
+- Energy formulas for pⁿ and fⁿ: [arXiv:2505.03107](https://arxiv.org/abs/2505.03107)
+- Screening and the effective principal quantum number: J. C. Slater, [Atomic Shielding Constants](https://doi.org/10.1103/PhysRev.36.57), *Phys. Rev.* **36**, 57 (1930)
+- Products of polynomials, that is, mixing of configurations with the same principal quantum number: D. Layzer, *Ann. Phys.* **8**, 271 (1959); G. Friesecke and B. D. Goddard, [arXiv:0807.0628](https://arxiv.org/abs/0807.0628)
+- First ionization energies: NIST ASD; Fm and Md from T. K. Sato et al., *J. Am. Chem. Soc.* **140**, 14609 (2018); the sources of the theoretical values beyond element 103 are given row by row in [`first_ionization.csv`](data/first_ionization.csv)
 
 ## Citation and license
 
@@ -85,4 +133,4 @@ The physical content is that of standard quantum mechanics. The size of the ener
 
 This DOI always points to the latest version on Zenodo. Version 0.3.0 is [10.5281/zenodo.25718362](https://doi.org/10.5281/zenodo.25718362). Version 0.1.0 is a separate record, [10.5281/zenodo.25677316](https://doi.org/10.5281/zenodo.25677316), which is no longer updated; the older DOI printed inside the 0.3.0 archive points to that record.
 
-MIT license.
+A machine-readable form is in [`CITATION.cff`](CITATION.cff). Code and documents are under the MIT license: teach with them, change them and share them.

@@ -39,8 +39,6 @@ This row of numbers was already written down in two places in Song-dynasty China
 
 Bréard also notes where they stopped: Wang Lai and Jiao Xun were close friends, yet Wang never connected his own calculation to the arithmetic triangle, neither text contains 1023 = 2¹⁰ − 1 or any generalization such as Sₙ = 2ⁿ − 1, and neither normalizes the coefficients into probabilities.
 
-The idea that hexagrams are combinations is therefore not new here. This work began from the hexagram-change diagram, and what it does is follow the same line further, to Gaussian functions and to the way electrons occupy orbitals.
-
 A form is neither right nor wrong; it only fits a use well or badly. Aristotle's physics was overturned, but his logical forms passed through Boolean algebra and became the basis of circuits and computers, and Boole knew nothing of circuits. The ancient Greeks knew nothing of electrons, but atomism left behind the habit of breaking things into basic units. In the same way, the ancients knew nothing of quantum mechanics, yet the way electrons occupy orbitals happens to be one that the form of the hexagrams can represent, compute and teach.
 
 The claim here is that **a method can be general**, not that the ancients foresaw modern physics. The formal part is checked by proof, claims about nature are tested against measurement, and the cases that fail are listed as they are.
@@ -56,6 +54,20 @@ Three observations changed this:
 3. If like terms are not collected, and x is written as 0 and y as 1, each path of the expansion is an n-yao code, that is, a stack of n solid or broken lines.
 
 This led to a conjecture: the ancient notation of hexagram lines may be a ready-made way to describe how electrons occupy orbitals.
+
+## Image, principle, number
+
+The author draws the whole approach as one line:
+
+```text
+                     algebraic invariants
+                              ↑
+image (cells) ⟷ principle (expansion) ⟷ number (normalized coefficients → ratios of spectra or energies)
+                              ↓
+                         group theory
+```
+
+The cells are only an image, a way to see where the electrons stand: a yang line is an electron and a yin line is an empty place. The real content comes after: **once the coefficients of the expansion are normalized they give ratios of energies, and these can be compared with measurement.** The bridge in the middle is the polynomial.
 
 ## Why pictures
 
@@ -74,13 +86,16 @@ Counting out spectra with 0s and 1s is closer to the spirit of Slater: **do not 
 
 ## Aims
 
-To extract from an ancient combinatorial form the part that can be stated rigorously:
+**The first step is translation, not the prediction of something new.** High-school and university students can enter quantum chemistry by asking whether a cell holds an electron. The calculation starts from the simplest algebra. Where it works, the pattern is studied; where it fails, the errors are listed and corrected step by step. This takes an old method as far as it goes. It is not meant to replace modern theory, and the text says where quantum mechanics has to take over.
+
+More concretely, the aim is to extract from an ancient combinatorial form the part that can be stated rigorously:
 
 1. **Derive:** start from (x+y)ⁿ and obtain rules shared by the s, p, d and f shells.
 2. **Simplify:** make the rules as few and as short as possible, so that hand calculation replaces table lookup wherever it can.
 3. **Verify:** prove the mathematical part in Lean 4, and compare the physical part with public atomic data.
 4. **Rewrite the periodic table:** give each of the 118 elements a code, and state what a code can and cannot determine.
 5. **Draw pictures:** let students see where energy levels and chemical bonds come from without working through matrices.
+6. **Calculate until it fails:** estimate the first ionization energies of 118 elements with one set of rules, list every error, derive the corrections that work, and give the quantum-mechanical cause where none does.
 
 The results are in [`THEORY.en.md`](THEORY.en.md).
 
