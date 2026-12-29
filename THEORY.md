@@ -336,7 +336,7 @@ s(半卦) 是其中各對陽爻的成對值之和，w(半卦) 是各陽爻的權
 
 #### 動手玩
 
-[`docs/index.html`](docs/index.html) 是互動網頁，可以[線上使用](https://buare.github.io/binomial-yao-orbitals/)，也可以離線：自己點格子放電子，立刻看到能撞到哪些卦、能階在哪裡，也可以把氫分子拉開。下載方法見 [README](README.md)。
+[電子格子](docs/pages/electron-cells.html) 是互動網頁，可以[線上使用](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)，也可以離線：自己點格子放電子，立刻看到能撞到哪些卦、能階在哪裡，也可以把氫分子拉開。下載方法見 [README](README.md)。
 
 #### 讀圖時要注意
 

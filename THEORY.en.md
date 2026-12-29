@@ -338,7 +338,7 @@ As the atoms are pulled apart, the share with both electrons on one atom falls f
 
 #### Try it yourself
 
-[`docs/index.html`](docs/index.html) is an interactive page, usable [online](https://buare.github.io/binomial-yao-orbitals/) or offline. Place electrons by clicking cells, see at once which codes they can reach and where the levels are, and pull H₂ apart. The [README](README.en.md) explains how to download it.
+[Electron Cells](docs/pages/electron-cells.html) is an interactive page, usable [online](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html) or offline. Place electrons by clicking cells, see at once which codes they can reach and where the levels are, and pull H₂ apart. The [README](README.en.md) explains how to download it.
 
 #### How to read the pictures
 

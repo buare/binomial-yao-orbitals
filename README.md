@@ -47,11 +47,11 @@
 
 **電子格子**：點格子放電子，畫面立刻畫出能撞到哪些卦、能階在哪裡。
 
-[![電子格子 Electron Cells](docs/pictures/app.png)](https://buare.github.io/binomial-yao-orbitals/)
+[![電子格子 Electron Cells](docs/pictures/app.png)](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)
 
-**線上直接看，不用下載**（[全部網頁](https://buare.github.io/binomial-yao-orbitals/pages/)）：
+**線上直接看，不用下載**（[首頁](https://buare.github.io/binomial-yao-orbitals/)）：
 
-- [電子格子](https://buare.github.io/binomial-yao-orbitals/)：中英對照
+- [電子格子](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)：中英對照
 - [用初等代數估第一游離能](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html)：從氫一路算到 118 號
 - [118 個元素的第一游離能總表](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization-table.html)
 - [第一、第二游離能：三把尺，三級展開](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html)
@@ -60,7 +60,7 @@
 想離線使用，就下載：
 
 1. [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮。
-2. 打開 `docs` 資料夾，點兩下 `index.html`。
+2. 打開 `docs` 資料夾，點兩下 `index.html`，再點「電子格子」。
 3. 在瀏覽器裡玩，可切換中文、英文或對照。
 
 不用安裝，不用連網，電腦和手機都能用。
@@ -72,8 +72,8 @@
 | [`THEORY.md`](THEORY.md)、[English](THEORY.en.md) | 十條規則、兩個例題、118 個元素、修正與界線 |
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
-| [`docs/index.html`](docs/index.html) | 互動網頁「電子格子」，線上或下載後都能用 |
-| [`docs/pages/`](docs/pages) | 可以線上直接看的網頁，中文 |
+| [`docs/index.html`](docs/index.html) | 網站首頁，列出全部網頁，線上或下載後都能用 |
+| [`docs/pages/`](docs/pages) | 互動網頁「電子格子」與四頁游離能，後者只有中文 |
 | [`docs/pictures/`](docs/pictures) | 十張圖，中文與英文各一套 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |

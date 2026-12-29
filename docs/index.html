@@ -3,285 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>電子格子 Electron Cells</title>
+<title>從二項式到週期表</title>
 <style>
-:root{color-scheme:light;--ink:#1b1b1b;--sub:#575757;--line:#d3d6db;--el:#c2410c;--ar:#1d4e89;--arbg:#e9eff7;--ok:#1f6b3a}
+:root{color-scheme:light;--ink:#1a1a1a;--sub:#5a5a5a;--line:#d8d4cc;--link:#1d4e89}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 system-ui,"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
-header,main,footer{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-h1{font-size:30px;line-height:1.2;margin:0}
-h2{font-size:18px;line-height:1.35;margin:0 0 8px}
-p{margin:0 0 10px}
-.lead{max-width:44em;margin-top:8px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ar);outline-offset:2px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:6px 12px;font-size:14px}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:4px 26px;border-bottom:1px solid var(--line);margin:18px 0 22px}
-nav button{border:0;background:none;padding:8px 0 10px;border-bottom:3px solid transparent;font-weight:600;text-align:left;line-height:1.3}
-nav button[aria-selected=true]{border-color:var(--el)}
-.cols{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:28px 40px;align-items:start}
-.cols>*{min-width:0}
-.board{display:grid;gap:6px;align-items:center;justify-content:start;margin:6px 0 14px}
-.board .h{color:var(--sub);font-size:14px;line-height:1.25}
-.board .c{text-align:center}
-.cell{width:84px;height:84px;border:1.5px solid #8a8f98;border-radius:4px;background:#fff;font-size:30px;line-height:1;color:#fff}
-.cell:hover{border-color:var(--el)}
-.cell[aria-pressed=true]{background:var(--el);border-color:var(--el)}
-.now{display:flex;gap:18px;align-items:center;margin:0 0 14px}
-.now b{font-size:20px}
-.facts{margin:0;padding:0;list-style:none}
-.muted{color:var(--sub);font-size:14px}
-.note{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.btns button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;font-size:14px;line-height:1.35}
-.btns button:hover{border-color:var(--ink)}
-.btns button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-svg{display:block;width:100%;height:auto;max-width:620px}
-svg text{font-family:inherit;fill:var(--ink)}
-.node{cursor:pointer}
-.node:hover .box{stroke:var(--el)}
-.tasks{padding:0;margin:0;list-style:none}
-.tasks li{padding:7px 0 7px 30px;position:relative;border-top:1px solid var(--line)}
-.tasks li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border:1.5px solid #8a8f98;border-radius:3px}
-.tasks li.done::before{background:var(--ok);border-color:var(--ok)}
-.tasks li.done::after{content:"✓";position:absolute;left:4px;top:7px;color:#fff;font-size:14px}
-input[type=range]{width:100%;accent-color:var(--el)}
-footer{margin-top:34px;padding-top:14px;padding-bottom:30px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
-a{color:var(--ar)}
-[hidden]{display:none!important}
-.en{color:inherit}
-body.both .en{display:block;font-size:.86em;color:var(--sub);line-height:1.4}
-body.both h1 .en{font-size:.6em;font-weight:500}
-body.both .i .en{display:inline;font-size:1em;color:inherit;margin-left:.35em}
-body.zh .en,body.eng .zh{display:none}
-@media(max-width:800px){.cols{grid-template-columns:1fr}.cell{width:72px;height:72px}h1{font-size:25px}}
+body{margin:0;background:#fbfaf7;color:var(--ink);font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 .5rem}
+p{margin:.5rem 0}
+ul{list-style:none;padding:0;margin:1.8rem 0;border-top:1px solid var(--line)}
+li{padding:1rem 0;border-bottom:1px solid var(--line)}
+li a{font-size:1.12rem;font-weight:700}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.sub{color:var(--sub);font-size:.95rem}
 </style>
 </head>
-<body class="both">
-<header>
-  <div><h1 id="title"></h1><p class="lead" id="lead"></p></div>
-  <div class="seg" id="lang" role="group" aria-label="語言 Language">
-    <button data-l="both">中英對照</button><button data-l="zh">中文</button><button data-l="eng">English</button></div>
-</header>
+<body>
 <main>
-  <nav role="tablist" id="tabs"></nav>
-
-  <section id="p-atom" role="tabpanel" class="cols">
-    <div>
-      <h2 id="a-h"></h2><div class="btns" id="a-el"></div>
-      <div class="board" id="a-board" style="grid-template-columns:auto repeat(3,auto)"></div>
-      <div class="now"><svg id="a-gua" viewBox="0 0 60 78" style="width:60px;flex:none" aria-hidden="true"></svg><ul class="facts" id="a-facts"></ul></div>
-      <h2 id="a-th"></h2><ul class="tasks" id="a-tasks"></ul>
-    </div>
-    <div>
-      <h2 id="a-gh"></h2><p id="a-gt" class="muted"></p><svg id="a-graph" role="group"></svg>
-      <h2 id="a-lh" style="margin-top:20px"></h2><p id="a-lt" class="muted"></p><svg id="a-levels" role="img"></svg>
-      <p class="muted note" id="a-note"></p>
-    </div>
-  </section>
-
-  <section id="p-h2" role="tabpanel" class="cols" hidden>
-    <div>
-      <h2 id="h-h"></h2>
-      <div class="board" id="h-board"></div>
-      <ul class="facts" id="h-facts" style="margin-bottom:14px"></ul>
-      <label for="R" id="h-rl"></label><input type="range" id="R" min="0.8" max="6" step="0.1" value="1.4">
-      <p class="muted note" id="h-note"></p>
-    </div>
-    <div>
-      <h2 id="h-gh"></h2><p id="h-gt" class="muted"></p><svg id="h-graph" role="group"></svg>
-      <h2 id="h-ch" style="margin-top:20px"></h2><svg id="h-curve" role="img"></svg>
-    </div>
-  </section>
-
-  <section id="p-shape" role="tabpanel" class="cols" hidden>
-    <div><h2 id="s-h"></h2><p id="s-t"></p><label for="N" id="s-nl"></label><input type="range" id="N" min="1" max="20" step="1" value="3"><p id="s-d" class="note"></p></div>
-    <div><svg id="s-plot" role="img"></svg></div>
-  </section>
+<h1>從二項式到週期表</h1>
+<p>點開就能看，不用下載，手機也可以。</p>
+<p class="sub" lang="en">Open in the browser, nothing to download. Electron Cells is in Chinese and English; the other pages are in Chinese only.</p>
+<ul>
+<li><a href="pages/electron-cells.html">電子格子 Electron Cells</a><br>點格子放電子，看電子能撞到哪些卦、能階在哪裡。中英對照。</li>
+<li><a href="pages/first-ionization.html">用初等代數估第一游離能</a><br>從一條二次式算出氫，一路算到 118 號。先算，再看偏差，最後才修正。</li>
+<li><a href="pages/first-ionization-table.html">118 個元素的第一游離能總表</a><br>每個元素的卦、係數、初估、實測和誤差。</li>
+<li><a href="pages/two-ionizations.html">第一、第二游離能：三把尺，三級展開</a><br>再拿走第二顆電子，舊的尺還準不準？週期表可以切換著看。</li>
+<li><a href="pages/retro.html">骨董車加渦輪：不用量子力學，能算到哪裡</a><br>研究紀錄。從 1925 年以前的物理出發，加上二項式和連分數，走過的彎路也留著。</li>
+</ul>
+<p>完整推導在 <a href="https://github.com/buare/binomial-yao-orbitals/blob/main/THEORY.md">THEORY</a>（<a href="https://github.com/buare/binomial-yao-orbitals/blob/main/THEORY.en.md">English</a>），程式和資料在 <a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a>。</p>
+<p class="sub">作者 Chi-Tsung Chen（buare）。計算與程式由 Claude（Anthropic 的 AI 模型）協助。MIT 授權。</p>
 </main>
-<footer id="foot"></footer>
-
-<script>
-"use strict";
-/* ---------- 計算 Physics (same method as python/src/yao_orbitals/pictures.py) ---------- */
-const r3=Math.sqrt(3),r6=Math.sqrt(6);
-const C2={"1,1":-1,"-1,-1":-1,"0,0":2,"1,0":r3,"0,1":-r3,"0,-1":-r3,"-1,0":r3,"1,-1":-r6,"-1,1":-r6};
-const PL=[];for(const s of[0,1])for(const m of[1,0,-1])PL.push([m,s]);
-function pRep(p,q,r,s){const[a,x]=PL[p],[b,y]=PL[q],[c,z]=PL[r],[d,t]=PL[s];return x===z&&y===t&&a+b===c+d?C2[a+","+c]*C2[d+","+b]:0}
-function move(st,out,into){let d=st.slice(),sg=1;for(const o of out){const i=d.indexOf(o);if(i<0)return null;if(i%2)sg=-sg;d.splice(i,1)}
-  for(const o of into){if(d.includes(o))return null;const i=d.filter(e=>e<o).length;if(i%2)sg=-sg;d.splice(i,0,o)}return[d,sg]}
-function combos(n,k){const o=[];(function f(i,a){if(a.length===k){o.push(a);return}for(let j=i;j<n;j++)f(j+1,a.concat(j))})(0,[]);return o}
-const toCode=(d,n)=>Array.from({length:n},(_,i)=>d.includes(i)?"1":"0").join("");
-function matrix(n,k,two,one){const S=combos(n,k),codes=S.map(d=>toCode(d,n)),at={};codes.forEach((c,i)=>at[c]=i);const H=S.map(()=>S.map(()=>0));
-  S.forEach((d,j)=>{for(const r of d){if(one)for(let p=0;p<n;p++){const m=move(d,[r],[p]);if(m)H[at[toCode(m[0],n)]][j]+=m[1]*one[p][r]}
-    for(const s of d)if(r!==s)for(let p=0;p<n;p++)for(let q=0;q<n;q++)if(p!==q){const v=two(p,q,r,s);if(!v)continue;const m=move(d,[r,s],[q,p]);if(m)H[at[toCode(m[0],n)]][j]+=.5*m[1]*v}}});
-  return{codes,H}}
-function eigen(A){const n=A.length;A=A.map(r=>r.slice());const V=A.map((_,i)=>A.map((_,j)=>+(i===j)));
-  for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]**2;if(off<1e-24)break;
-    for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-15)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
-      for(let k=0;k<n;k++){const a=A[k][p],b=A[k][q];A[k][p]=c*a-s*b;A[k][q]=s*a+c*b}
-      for(let k=0;k<n;k++){const a=A[p][k],b=A[q][k];A[p][k]=c*a-s*b;A[q][k]=s*a+c*b}
-      for(let k=0;k<n;k++){const a=V[k][p],b=V[k][q];V[k][p]=c*a-s*b;V[k][q]=s*a+c*b}}}
-  return A.map((_,i)=>({e:A[i][i],w:V.map(r=>r[i]**2)})).sort((a,b)=>a.e-b.e)}
-function group(M,code){const i0=M.codes.indexOf(code),seen=[i0];for(let k=0;k<seen.length;k++)M.codes.forEach((_,b)=>{if(!seen.includes(b)&&Math.abs(M.H[seen[k]][b])>1e-9)seen.push(b)});
-  seen.sort((a,b)=>M.codes[b]<M.codes[a]?-1:1);return{codes:seen.map(i=>M.codes[i]),H:seen.map(i=>seen.map(j=>M.H[i][j]))}}
-const PS=[0,1,2,3,4,5,6].map(k=>matrix(6,k,pRep));
-const TERMS=[[["¹S",0]],[["²P",0]],[["³P",-5],["¹D",1],["¹S",10]],[["⁴S",-15],["²D",-6],["²P",0]],[["³P",-15],["¹D",-9],["¹S",0]],[["²P",-20]],[["¹S",-30]]];
-
-function erf(x){if(x<3){let s=x,t=x;for(let n=1;n<120;n++){t*=-x*x/n;s+=t/(2*n+1)}return 2/Math.sqrt(Math.PI)*s}let f=0;for(let k=60;k>0;k--)f=k/2/(x+f);return 1-Math.exp(-x*x)/Math.sqrt(Math.PI)/(x+f)}
-const F0=t=>t<1e-10?1:.5*Math.sqrt(Math.PI/t)*erf(Math.sqrt(t));
-const AL=[3.42525091,.62391373,.1688554],CO=[.15432897,.53532814,.44463454].map((c,i)=>c*(2*AL[i]/Math.PI)**.75);
-function h2(R){const X=[0,R],P=[[],[]],S=[[0,0],[0,0]],h=[[0,0],[0,0]],pi=Math.PI;
-  for(const i of[0,1])for(const j of[0,1]){P[i][j]=[];AL.forEach((a,u)=>AL.forEach((b,v)=>{const p=a+b,m=a*b/p,x=(a*X[i]+b*X[j])/p,c=CO[u]*CO[v]*Math.exp(-m*(X[i]-X[j])**2);P[i][j].push([p,x,c]);
-    const s=(pi/p)**1.5*c;S[i][j]+=s;h[i][j]+=m*(3-2*m*(X[i]-X[j])**2)*s;for(const Y of X)h[i][j]-=2*pi/p*c*F0(p*(x-Y)**2)}))}
-  const I=[0,1],G=I.map(i=>I.map(j=>I.map(k=>I.map(l=>{let g=0;for(const[p,x,c]of P[i][j])for(const[q,y,d]of P[k][l])g+=2*pi**2.5/(p*q*Math.sqrt(p+q))*c*d*F0(p*q/(p+q)*(x-y)**2);return g}))));
-  const s=S[0][1],a=(1/Math.sqrt(1+s)+1/Math.sqrt(1-s))/2,b=(1/Math.sqrt(1+s)-1/Math.sqrt(1-s))/2,T=[[a,b],[b,a]];
-  const hh=I.map(p=>I.map(q=>{let v=0;for(const i of I)for(const j of I)v+=T[i][p]*h[i][j]*T[j][q];return v}));
-  const GG=I.map(p=>I.map(q=>I.map(r=>I.map(t=>{let v=0;for(const i of I)for(const j of I)for(const k of I)for(const l of I)v+=T[i][p]*T[j][q]*T[k][r]*T[l][t]*G[i][j][k][l];return v}))));
-  const one=[0,1,2,3].map(p=>[0,1,2,3].map(r=>p>>1===r>>1?hh[p&1][r&1]:0));
-  const M=matrix(4,2,(p,q,r,s)=>p>>1===r>>1&&q>>1===s>>1?GG[p&1][r&1][q&1][s&1]:0,one);M.H.forEach((r,i)=>r[i]+=1/R);return M}
-function comb(n,k){let c=1;for(let i=1;i<=k;i++)c=c*(n-k+i)/i;return Math.round(c)}
-if(typeof module!=="undefined")module.exports={PS,TERMS,eigen,group,h2,comb};
-
-/* ---------- 文字 Text ---------- */
-const TRI=["111","110","101","100","011","010","001","000"];
-const GZ="乾 夬 大有 大壯 小畜 需 大畜 泰 履 兌 睽 歸妹 中孚 節 損 臨 同人 革 離 豐 家人 既濟 賁 明夷 无妄 隨 噬嗑 震 益 屯 頤 復 姤 大過 鼎 恆 巽 井 蠱 升 訟 困 未濟 解 渙 坎 蒙 師 遯 咸 旅 小過 漸 蹇 艮 謙 否 萃 晉 豫 觀 比 剝 坤".split(" ");
-const GP="Qian,Guai,Da You,Da Zhuang,Xiao Xu,Xu,Da Xu,Tai,Lü,Dui,Kui,Gui Mei,Zhong Fu,Jie,Sun,Lin,Tong Ren,Ge,Li,Feng,Jia Ren,Ji Ji,Bi,Ming Yi,Wu Wang,Sui,Shi He,Zhen,Yi,Zhun,Yi,Fu,Gou,Da Guo,Ding,Heng,Xun,Jing,Gu,Sheng,Song,Kun,Wei Ji,Xie,Huan,Kan,Meng,Shi,Dun,Xian,Lü,Xiao Guo,Jian,Jian,Gen,Qian,Pi,Cui,Jin,Yu,Guan,Bi,Bo,Kun".split(",");
-const gi=c=>TRI.indexOf(c.slice(0,3))*8+TRI.indexOf(c.slice(3));
-if(typeof document!=="undefined"){
-const $=id=>document.getElementById(id);
-let lang="both";
-const L=(z,e)=>`<span class="zh">${z}</span><span class="en">${e}</span>`;
-let W0=620;const narrow=()=>W0<500;const width=()=>{W0=Math.round(Math.max(330,Math.min(620,document.querySelector("section:not([hidden]) svg[role]").parentNode.clientWidth)))};
-const S=(z,e)=>lang==="zh"||(lang==="both"&&narrow())?z:lang==="eng"?e:z+" "+e;             // SVG 內的單行文字
-const gname=(c,full)=>lang==="zh"||(lang==="both"&&!full&&narrow())?GZ[gi(c)]:lang==="eng"?GP[gi(c)]:GZ[gi(c)]+" "+GP[gi(c)];
-const num=(x,d=0)=>{let s=Math.abs(x).toFixed(d);return(x<0&&+s?"−":"")+s};
-const set=(id,z,e)=>$(id).innerHTML=L(z,e);
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const tx=(x,y,s,o="")=>`<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
-
-/* 箭頭 arrow between two node boxes */
-function arrow(a,b,w,h,label,sw,off=.5){let dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n;
-  const t=Math.min(ux?(w/2)/Math.abs(ux):1e9,uy?(h/2)/Math.abs(uy):1e9)+7,x1=a[0]+ux*t,y1=a[1]+uy*t,x2=b[0]-ux*t,y2=b[1]-uy*t,k=6+sw;
-  const head=(x,y,s)=>`<path d="M${x},${y} L${x-s*ux*k*1.5-uy*k*.8},${y-s*uy*k*1.5+ux*k*.8} L${x-s*ux*k*1.5+uy*k*.8},${y-s*uy*k*1.5-ux*k*.8}Z" fill="#1d4e89"/>`;
-  const c=k*1.2,mx=x1+(x2-x1)*off,my=y1+(y2-y1)*off,ww=label.length*8.6+12;
-  return`<line x1="${x1+ux*c}" y1="${y1+uy*c}" x2="${x2-ux*c}" y2="${y2-uy*c}" stroke="#1d4e89" stroke-width="${sw}"/>`+head(x2,y2,1)+head(x1,y1,-1)+
-    (label?`<rect x="${mx-ww/2}" y="${my-13}" width="${ww}" height="26" fill="#fff"/>`+tx(mx,my+6,label,'text-anchor="middle" font-size="17" font-weight="600" style="fill:#1d4e89"'):"")}
-function mini(code,cx,y,cols,z){let s="";for(let i=0;i<code.length;i++){const c=i%cols,r=i<cols?1:0,x=cx-cols*z/2+c*z,yy=y+r*z,on=code[i]==="1";
-  s+=`<rect x="${x+1}" y="${yy+1}" width="${z-2}" height="${z-2}" rx="2" fill="${on?"#c2410c":"#fff"}" stroke="${on?"#c2410c":"#8a8f98"}"/>`+(on?tx(x+z/2,yy+z*.72,i<cols?"↑":"↓",`text-anchor="middle" font-size="${z*.62}" style="fill:#fff"`):"")}return s}
-function nodes(svg,list,cur,pick){svg.querySelectorAll(".node").forEach(n=>{const go=()=>pick(n.dataset.c);n.onclick=go;n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
-
-/* ---------- 原子 Atom ---------- */
-let atom="110010",tasks=[false,false,false];
-const EL=[["—","empty"],["硼 B","boron"],["碳 C","carbon"],["氮 N","nitrogen"],["氧 O","oxygen"],["氟 F","fluorine"],["氖 Ne","neon"]];
-const FILL=["000000","100000","110000","111000","111100","111110","111111"];
-function drawAtom(){
-  width();
-  const k=[...atom].filter(c=>c==="1").length,M=PS[k],g=group(M,atom),ev=eigen(g.H),n=g.codes.length;
-  $("a-el").innerHTML=EL.map((e,i)=>i?`<button class="i" data-k="${i}" aria-pressed="${i===k}">${L(e[0],i===k||lang==="eng"?e[1]:e[1])}</button>`:"").join("")+`<button class="i" data-k="0">${L("清空","clear")}</button>`;
-  $("a-el").querySelectorAll("button").forEach(b=>b.onclick=()=>{atom=FILL[b.dataset.k];drawAtom()});
-  let h="";for(const r of[1,0]){h+=`<div class="h">${r?L("自旋下 ↓","spin down"):L("自旋上 ↑","spin up")}</div>`;for(let c=0;c<3;c++){const i=r*3+c,on=atom[i]==="1";h+=`<button class="cell" data-i="${i}" aria-pressed="${on}" aria-label="${r?"↓":"↑"} m=${1-c}">${on?(r?"↓":"↑"):""}</button>`}}
-  h+=`<div class="h">${L("方向 m","direction m")}</div>`+["+1","0","−1"].map(m=>`<div class="h c">${m}</div>`).join("");
-  const had=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;$("a-board").innerHTML=h;
-  $("a-board").querySelectorAll(".cell").forEach(b=>{b.onclick=()=>{const a=[...atom];a[b.dataset.i]=a[b.dataset.i]==="1"?"0":"1";atom=a.join("");drawAtom()};if(had!=null&&b.dataset.i===had)b.focus()});
-  $("a-gua").innerHTML=[...atom].map((c,i)=>{const y=68-i*12;return c==="1"?`<rect x="2" y="${y}" width="56" height="7" fill="#c2410c"/>`:`<rect x="2" y="${y}" width="23" height="7" fill="#a9adb4"/><rect x="35" y="${y}" width="23" height="7" fill="#a9adb4"/>`}).join("");
-  const Mt=[...atom].reduce((s,c,i)=>s+(c==="1"?1-i%3:0),0),sp=[...atom].reduce((s,c,i)=>s+(c==="1"?(i<3?1:-1):0),0);
-  const spin=sp%2?`${num(sp)}/2`:num(sp/2);
-  $("a-facts").innerHTML=`<li><b>${gname(atom,1)}</b> ${atom}</li><li class="i">${L("總方向","total direction")} ${num(Mt)}</li><li class="i">${L("總自旋","total spin")} ${spin}</li>`;
-  /* 圖 graph */
-  const w=narrow()?112:lang==="both"?158:128,hh=116,q0=w/2+(narrow()?3:40),P=n===1?[[W0/2,66]]:n===2?[[q0,66],[W0-q0,66]]:[[q0,66],[W0/2,268],[W0-q0,66]];
-  let order=g.codes.map((_,i)=>i);if(n===3){const mid=order.reduce((b,i)=>g.H[i][i]<g.H[b][b]?i:b,0);order=order.filter(i=>i!==mid);order.splice(1,0,mid)}
-  const at={};order.forEach((i,p)=>at[i]=P[p]);let s="";
-  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(g.H[i][j])>1e-9)s+=arrow(at[i],at[j],w,hh,num(g.H[i][j]),1.5+Math.abs(g.H[i][j])*.6);
-  g.codes.forEach((c,i)=>{const[x,y]=at[i],cur=c===atom;s+=`<g class="node" tabindex="0" role="button" data-c="${c}" aria-label="${gname(c)} ${c}"><rect class="box" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="6" fill="#fff" stroke="${cur?"#1b1b1b":"#c4c8ce"}" stroke-width="${cur?2.5:1.3}"/>`+mini(c,x,y-hh/2+9,3,24)+tx(x,y+hh/2-36,gname(c),'text-anchor="middle" font-size="15" font-weight="600"')+tx(x,y+hh/2-14,S("自身","own")+" "+num(g.H[i][i]),'text-anchor="middle" font-size="14"')+"</g>"});
-  const G=$("a-graph");G.setAttribute("viewBox",`0 0 ${W0} ${n===3?334:132}`);G.innerHTML=s;nodes(G,g.codes,atom,c=>{atom=c;drawAtom()});
-  if(n===1)set("a-gt","沒有箭頭：同樣電子數的其他站位，總方向或總自旋都不同，撞不過去。","No arrows: every other pattern with this many electrons has a different total direction or spin, so no collision can reach it.");
-  else set("a-gt",`${n} 個站位可以互相碰撞。點任何一個，就移到那裡。`,`${n} patterns can collide with one another. Click one to move there.`);
-  /* 能階 levels */
-  const T=TERMS[k],lo=Math.min(...T.map(t=>t[1])),hi=Math.max(...T.map(t=>t[1])),span=hi-lo||1,Hh=T.length>1?250:80,Y=e=>T.length>1?38+(hi-e)/span*178:40,bx=narrow()?122:222;let v="";
-  T.forEach(([t,e])=>{const m=ev.find(q=>Math.abs(q.e-e)<1e-6),y=Y(e),col=m?"#1b1b1b":"#8a8f98";
-    v+=tx(4,y+6,`${t}   ${num(e)}`,`font-size="17" font-weight="${m?700:400}" style="fill:${m?"#1b1b1b":"#666"}"`)+`<line x1="84" x2="${bx-14}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="${m?4:1.5}" ${m?"":'stroke-dasharray="5 4"'}/>`;
-    if(m){let x=bx;const W=W0-bx-8;order.forEach((i,p)=>{const q=m.w[i],ww=q*W;if(ww<.5)return;const lb=gname(g.codes[i])+" "+Math.round(q*100)+"%",sh=ww>lb.length*8.8?lb:ww>GZ[gi(g.codes[i])].length*16+42?(lang==="eng"?"":GZ[gi(g.codes[i])]+" ")+Math.round(q*100)+"%":Math.round(q*100)+"%";
-      v+=`<rect x="${x}" y="${y-15}" width="${Math.max(ww-2,1)}" height="30" fill="${["#d5e2f1","#f6dccd","#dfe8d6"][p]}"/>`+tx(x+ww/2-1,y+5,sh,'text-anchor="middle" font-size="14"');x+=ww})}
-    else v+=tx(bx,y+5,S("這組站位到不了","not reached from here"),'font-size="14" style="fill:#666"')});
-  const V=$("a-levels");V.setAttribute("viewBox",`0 0 ${W0} ${Hh}`);V.innerHTML=v;V.setAttribute("aria-label",T.map(t=>t[0]+" "+t[1]).join(", "));
-  if(k===3&&n===1&&ev[0].e<-14)tasks[0]=true;if(n===3)tasks[1]=true;if(k===2&&ev.some(q=>Math.abs(q.e-10)<1e-6))tasks[2]=true;
-  $("a-tasks").innerHTML=[["放 3 個電子，找出能量最低、又沒有箭頭的站位。","Place 3 electrons. Find the pattern with the lowest energy and no arrows."],["找出一組三個站位互相碰撞的圖。","Find a picture in which three patterns collide with one another."],["放 2 個電子，找出能到達最高能階 ¹S 的站位。","Place 2 electrons. Find a pattern that reaches the highest level, ¹S."]].map((t,i)=>`<li class="${tasks[i]?"done":""}">${L(...t)}</li>`).join("");
-}
-/* ---------- 氫分子 H2 ---------- */
-let hc="1001",last=[0,3];const curveR=[];for(let r=.8;r<6.01;r+=.1)curveR.push(+r.toFixed(1));
-const cache={};const H2=R=>cache[R]||(cache[R]=h2(R));
-const pairE=(R,c)=>eigen(group(H2(R),c).H);let CUR=null;
-function drawH2(){
-  width();
-  const R=+$("R").value,M=H2(R),g=group(M,hc),ev=eigen(g.H),same=g.codes.length===1,gap=Math.round(8+(R-.8)*22);
-  let h=`<div></div><div class="h c">${L("原子 A","atom A")}</div><div></div><div class="h c">${L("原子 B","atom B")}</div>`;
-  for(const r of[1,0]){h+=`<div class="h">${r?L("自旋下 ↓","spin down"):L("自旋上 ↑","spin up")}</div>`;for(const c of[0,1]){const i=r*2+c,on=hc[i]==="1";if(c)h+="<div></div>";h+=`<button class="cell" data-i="${i}" aria-pressed="${on}" aria-label="${c?"B":"A"} ${r?"↓":"↑"}">${on?(r?"↓":"↑"):""}</button>`}}
-  const B=$("h-board");B.style.gridTemplateColumns=`auto auto ${gap}px auto`;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;B.innerHTML=h;
-  B.querySelectorAll(".cell").forEach(b=>{b.onclick=()=>{const i=+b.dataset.i;if(!last.includes(i)){last=[last[1],i];hc=toCode(last,4);drawH2()}};if(f!=null&&b.dataset.i===f)b.focus()});
-  set("h-rl",`兩個原子的距離：${R.toFixed(1)} Bohr（${(R*.529177).toFixed(2)} Å）`,`Distance between the atoms: ${R.toFixed(1)} Bohr (${(R*.529177).toFixed(2)} Å)`);
-  const far=2*pairE(40,"1001")[0].e/2,E=ev[0].e,d=E-far;
-  $("h-facts").innerHTML=`<li class="i">${L("能量","energy")} <b>${num(E,3)}</b> Hartree</li><li>${d<-.0005?L(`比兩個分開的氫低 ${num(-d,3)}：會結合。`,`Lower than two separate atoms by ${num(-d,3)}: they bond.`):d>.0005?L(`比兩個分開的氫高 ${num(d,3)}：互相推開。`,`Higher than two separate atoms by ${num(d,3)}: they push apart.`):L("和兩個分開的氫幾乎一樣。","About the same as two separate atoms.")}</li>`;
-  const w=narrow()?108:132,hh=118,xl=w/2+(narrow()?3:44),xr=W0-xl;let s="";const G=$("h-graph");
-  if(same){G.setAttribute("viewBox",`0 0 ${W0} 132`);s=node(hc,W0/2,66,1);set("h-gt","兩個電子自旋相同，同一格不能放兩個，跳過去的格子都被占了，所以沒有箭頭，也沒有化學鍵。","Both electrons have the same spin. The cell each would hop into is already taken, so there are no arrows and no bond.")}
-  else{G.setAttribute("viewBox",`0 0 ${W0} 336`);const at={"1001":[xl,66],"0110":[xl,268],"1010":[xr,66],"0101":[xr,268]},v=c=>g.codes.indexOf(c);
-    [["1001","1010",.5],["0110","0101",.5],["1001","0101",.3],["0110","1010",.3]].forEach(([a,b,o])=>{const x=g.H[v(a)][v(b)];s+=arrow(at[a],at[b],w,hh,o<.5&&narrow()?"":num(x,2),1+Math.abs(x)*7,o)});
-    for(const c in at)s+=node(c,...at[c],ev[0].w[v(c)]);
-    const ion=ev[0].w[v("1010")]+ev[0].w[v("0101")];set("h-gt",`左邊各在一個原子，共 ${((1-ion)*100).toFixed(1)}%；右邊擠在同一原子，共 ${(ion*100).toFixed(1)}%。`,`Left: one electron on each atom, ${((1-ion)*100).toFixed(1)}% in total. Right: both on one atom, ${(ion*100).toFixed(1)}% in total.`)}
-  function node(c,x,y,q){const cur=c===hc;return`<g class="node" tabindex="0" role="button" data-c="${c}" aria-label="${c}"><rect class="box" x="${x-w/2}" y="${y-hh/2}" width="${w}" height="${hh}" rx="6" fill="#fff" stroke="${cur?"#1b1b1b":"#c4c8ce"}" stroke-width="${cur?2.5:1.3}"/>`+mini(c,x,y-hh/2+10,2,32)+tx(x,y+hh/2-14,`${c}   ${(q*100).toFixed(1)}%`,'text-anchor="middle" font-size="15"')+"</g>"}
-  G.innerHTML=s;nodes(G,g.codes,hc,c=>{hc=c;last=[...c].map((q,i)=>q==="1"?i:-1).filter(i=>i>=0);drawH2()});
-  if(!CUR)CUR={b:curveR.map(r=>pairE(r,"1001")[0].e),a:curveR.map(r=>pairE(r,"1100")[0].e)};
-  const x9=W0-24,X=r=>64+(r-.8)/5.2*(x9-64),Yy=e=>18+(-.6-e)/.6*230,path=a=>a.map((e,i)=>[X(curveR[i]),Yy(e)]).filter(p=>p[1]>=14).map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("");
-  let q="";for(const e of[-.6,-.8,-1,-1.2])q+=`<line x1="64" x2="${x9}" y1="${Yy(e)}" y2="${Yy(e)}" stroke="#e3e5e9"/>`+tx(56,Yy(e)+5,num(e,1),'text-anchor="end" font-size="14"');
-  for(let r=1;r<=6;r++)q+=tx(X(r),268,String(r),'text-anchor="middle" font-size="14"');
-  q+=`<line x1="64" x2="${x9}" y1="${Yy(far)}" y2="${Yy(far)}" stroke="#6b7078" stroke-dasharray="5 4"/>`+tx((64+x9)/2,292,S("距離","distance")+" (Bohr)",'text-anchor="middle" font-size="14"');
-  q+=`<path d="${path(CUR.a)}" fill="none" stroke="#1d4e89" stroke-width="2.5" stroke-dasharray="8 4"/><path d="${path(CUR.b)}" fill="none" stroke="#c2410c" stroke-width="3"/>`;
-  q+=tx(X(2.7),Yy(-.80),S("自旋相同：推開","same spin: repel"),'font-size="15" style="fill:#1d4e89"')+tx(X(2.5),Yy(-1.12),S("自旋相反：結合","opposite spins: bond"),'font-size="15" style="fill:#a8380a"');
-  if(Yy(E)>=8)q+=`<circle cx="${X(R)}" cy="${Yy(E)}" r="7" fill="${same?"#1d4e89":"#c2410c"}" stroke="#fff" stroke-width="2"/>`;
-  const C=$("h-curve");C.setAttribute("viewBox",`0 0 ${W0} 300`);C.innerHTML=q;C.setAttribute("aria-label","energy versus distance");
-}
-/* ---------- 形狀 Shape ---------- */
-function drawShape(){
-  width();const m=+$("N").value,n=2*m,mx=comb(n,m),x0=62,W=W0-x0-10,base=330,top=20,sc=(base-top)/mx,cw=W/(n+1);let s="";
-  let step=10**Math.floor(Math.log10(mx/5));step=Math.max(1,[1,2,5,10].map(q=>q*step).find(q=>mx/q<=5));
-  const kf=v=>v>=1e9?v/1e9+"B":v>=1e6?v/1e6+"M":v>=1e4?v/1e3+"k":String(v);
-  for(let v=0;v<=mx;v+=step)s+=`<line x1="${x0}" x2="${x0+W}" y1="${base-v*sc}" y2="${base-v*sc}" stroke="#e3e5e9"/>`+tx(x0-8,base-v*sc+5,kf(v),'text-anchor="end" font-size="14"');
-  let err=0;for(let j=-m;j<=m;j++){const c=comb(n,m+j),x=x0+(j+m)*cw;err=Math.max(err,Math.abs(c/mx-Math.exp(-j*j/m)));
-    if(mx<=20)for(let i=0;i<c;i++)s+=`<rect x="${x+cw*.06}" y="${base-(i+1)*sc+sc*.06}" width="${cw*.88}" height="${sc*.88}" fill="#d9683a"/>`;
-    else s+=`<rect x="${x+cw*.06}" y="${base-c*sc}" width="${cw*.88}" height="${c*sc}" fill="#d9683a"/>`;
-    if((narrow()?m<=4||j%(m>12?10:m>7?5:2)===0:m<=8||j%(m>14?4:2)===0))s+=tx(x+cw/2,base+20,num(j),'text-anchor="middle" font-size="14"')}
-  let d="";for(let i=0;i<=200;i++){const j=-m-.5+i/200*(n+1);d+=(i?"L":"M")+(x0+(j+m+.5)*cw).toFixed(1)+","+(base-Math.exp(-j*j/m)*mx*sc).toFixed(1)}
-  s+=`<path d="${d}" fill="none" stroke="#1b1b1b" stroke-width="2.5"/>`+tx(x0+W/2,base+44,S("位置 j","position j"),'text-anchor="middle" font-size="14"');
-  const P=$("s-plot");P.setAttribute("viewBox",`0 0 ${W0} 384`);P.innerHTML=s;P.setAttribute("aria-label",`C(${n}, ${m}+j)`);
-  set("s-nl",`展開次數 n = ${n}，共 ${(2**n).toLocaleString("en")} 條路徑`,`Power n = ${n}, with ${(2**n).toLocaleString("en")} paths`);
-  set("s-d",`黑線是高斯函數 exp(−j²/${m})。兩者最多相差高度的 ${(err*100).toFixed(1)}%。`,`The black line is the Gaussian exp(−j²/${m}). The largest gap is ${(err*100).toFixed(1)}% of the height.`)}
-
-/* ---------- 版面 Page ---------- */
-let tab="atom";const TAB=[["atom","原子","Atom"],["h2","氫分子","Hydrogen molecule"],["shape","軌域的形狀","Shape of an orbital"]];
-function page(){
-  document.body.className=lang;document.documentElement.lang=lang==="eng"?"en":"zh-Hant";
-  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  set("title","電子格子","Electron Cells");
-  set("lead","點格子，放電子。看電子能撞到哪裡，能階就從碰撞中出現。","Click a cell to place an electron. See where collisions can take it, and energy levels appear.");
-  $("tabs").innerHTML=TAB.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${L(t[1],t[2])}</button>`).join("");
-  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;page()});
-  TAB.forEach(t=>$("p-"+t[0]).hidden=t[0]!==tab);
-  set("a-h","在 p 殼層放電子","Place electrons in the p shell");set("a-th","試試看","Try this");set("a-gh","能撞到哪些卦","Which hexagrams can be reached");set("a-lh","能階","Energy levels");
-  set("a-lt","越低越穩定，單位 F₂。色條是每個站位所占的比例。","Lower is more stable; the unit is F₂. The bar shows the share of each pattern.");
-  set("a-note","箭頭是兩個電子碰撞一次，數字是強度；總方向與總自旋碰撞前後不變。能階是所有碰撞同時平衡的結果，不是電子一次接一次相撞。","An arrow is one collision of two electrons and the number is its strength. Total direction and total spin never change. A level is all collisions in balance at once, not one hit after another.");
-  set("h-h","兩個原子，兩個電子","Two atoms, two electrons");set("h-gh","電子怎麼跳","How the electrons hop");set("h-ch","能量隨距離的變化（Hartree）","Energy against distance (Hartree)");
-  set("h-note","每個原子只用一個軌域，是教學用的簡化模型，能量不是精確值。虛線是兩個分開的氫原子。","One orbital per atom: a simplified teaching model, so the energies are not exact. The grey dashed line is two separate hydrogen atoms.");
-  set("s-h","路徑疊成軌域","Paths stack into an orbital");set("s-t","把 (x+y)ⁿ 展開但不合併，每一條路徑放一格。n 越大，形狀越接近高斯函數，也就是量子化學計算軌域的工具。","Expand (x+y)ⁿ without collecting terms and give each path one cell. As n grows the shape approaches a Gaussian, the tool quantum chemistry uses for orbitals.");
-  $("foot").innerHTML=L("作者 Chi-Tsung Chen（buare）。計算與程式由 Claude（Anthropic 的 AI 模型）協助。MIT 授權，歡迎自由下載、教學與修改。","By Chi-Tsung Chen (buare), with computation and code assisted by Claude, an AI model by Anthropic. MIT license: free to download, teach with and modify.")+`<div><a href="pages/index.html">${L("更多網頁：118 個元素的游離能","More pages, in Chinese: ionization energies of 118 elements")}</a></div><div><a href="https://github.com/buare/binomial-yao-orbitals">github.com/buare/binomial-yao-orbitals</a> · <a href="https://doi.org/10.5281/zenodo.25718361">DOI 10.5281/zenodo.25718361</a></div>`;
-  ({atom:drawAtom,h2:drawH2,shape:drawShape})[tab]()}
-document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;page()});
-$("R").oninput=drawH2;$("N").oninput=drawShape;page();
-let rt,ow=innerWidth;addEventListener("resize",()=>{if(innerWidth===ow)return;ow=innerWidth;clearTimeout(rt);rt=setTimeout(page,120)});
-}
-</script>
 </body>
 </html>

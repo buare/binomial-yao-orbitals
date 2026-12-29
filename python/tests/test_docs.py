@@ -59,6 +59,10 @@ def test_web_pages_stand_alone():
             if not link.startswith(("http", "#")):
                 target = (page.parent / link).resolve()
                 assert (target / "index.html" if target.is_dir() else target).exists(), (page.name, link)
+    home = (docs / "index.html").read_text(encoding="utf-8")                # 首頁是目錄，每一頁都列
+    listed = set(re.findall(r'href="pages/([^"]+)"', home))
+    assert listed == {p.name for p in (docs / "pages").glob("*.html")} - {"index.html"}
+    assert "url=../" in (docs / "pages" / "index.html").read_text(encoding="utf-8")     # 舊網址轉回首頁
     for name in FILES:
         for path in re.findall(r"https://buare\.github\.io/binomial-yao-orbitals/([^)\s]*)", text(name)):
             target = docs / path
