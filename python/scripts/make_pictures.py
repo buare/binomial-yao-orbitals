@@ -1,4 +1,4 @@
-"""畫出規則十的五張圖與相對論的一張圖（中文與英文）。需要 matplotlib 與一套中文字型。用法：python make_pictures.py [輸出資料夾 [只畫哪幾張，如 6_relativity]]"""
+"""畫出規則十的五張圖、相對論的一張圖與第一游離能的兩張圖（中文與英文）。需要 matplotlib 與一套中文字型。用法：python make_pictures.py [輸出資料夾 [只畫哪幾張，如 6_relativity]]"""
 import sys
 from math import comb
 from pathlib import Path
@@ -10,6 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 
+from yao_orbitals import ELEMENTS
+from yao_orbitals import first_ionization as fi
 from yao_orbitals.pictures import h2, h2_ground, p_shell
 from yao_orbitals.weighted import evaluate, spin_orbit_weights, weighted_expansion
 
@@ -202,7 +204,69 @@ def relativity(t, q=1.285):
     return fig
 
 
-ALL = {"1_shape": shape, "2_collision": collision, "3_nitrogen": nitrogen, "4_bond": bond, "5_stretch": stretch, "6_relativity": relativity}
+# 誤差的顏色：藍是算得太低，紅是算得太高，六級
+LOW = ["#efefef", "#dce8f5", "#b9d1ec", "#8cb4e0", "#5a92d0", "#4a86c8"]
+HIGH = ["#efefef", "#fbe2de", "#f5c3bb", "#ec9b90", "#e0685c", "#d9564a"]
+
+
+def ionization(t):
+    fig, ax = plt.subplots(figsize=(13, 5.2))
+    Z, known = range(1, 119), fi.measured()
+    ax.plot(Z, [fi.simple(z) for z in Z], color="#9a9a9a", lw=1.6, ls=(0, (4, 3)), label=t("規則一：氫的電子雲", "First rule: hydrogen's clouds"))
+    ax.plot(Z, [fi.estimate(z) for z in Z], color=EL, lw=1.8, marker="o", ms=3.2, label=t("初估：加上一把尺", "Estimate: one ruler added"))
+    ax.plot(known, [fi.MEASURED[z]["ie"] for z in known], color=INK, lw=1.8, marker="o", ms=3.2, label=t("實測", "Measured"))
+    for z in (2, 10, 18, 36, 54, 86, 3, 11, 19, 37, 55, 87, 30, 48, 80):
+        e, noble = ELEMENTS[z - 1]["symbol"], z in fi.PERIOD_ENDS or z in (30, 48, 80)
+        v = max(fi.MEASURED[z]["ie"], fi.estimate(z)) if noble else min(fi.MEASURED[z]["ie"], fi.estimate(z))
+        ax.annotate(e, (z, v), (0, 6 if noble else -16), textcoords="offset points", ha="center", color=INK, fontsize=12)
+    ax.set(xlim=(0, 119), ylim=(0, 27), xticks=range(0, 119, 10), xlabel=t("原子序", "Atomic number"), ylabel=t("第一游離能（eV）", "First ionization energy (eV)"))
+    ax.grid(axis="y", color="#e2e2e2", lw=.8)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper right", frameon=False)
+    ax.set_title(t("118 個元素的第一游離能：104 號以後沒有實測", "First ionization energies of 118 elements: none measured beyond 103"))
+    return fig
+
+
+def place(e):
+    """週期表上的 (直行, 橫列)；f 區另放兩列。"""
+    row, l, k = fi.period(e["Z"]) - 1, e["l"], e["k"]
+    if l == 0:
+        return (17 if e["Z"] == 2 else k - 1), row
+    return (11 + k, row) if l == 1 else (1 + k, row) if l == 2 else (1 + k, row + 2.35)
+
+
+def errors(t):
+    fig, axes = plt.subplots(2, 1, figsize=(13, 15.6))
+    known = set(fi.measured())
+    for ax, value, title in ((axes[0], fi.estimate, t("初估的誤差（%）", "Error of the estimate (%)")),
+                             (axes[1], fi.corrected, t("加上四個修正以後（%）", "After the four corrections (%)"))):
+        for e in ELEMENTS:
+            x, y = place(e)
+            err = fi.error(value(e["Z"]), e["Z"]) if e["Z"] in known else None
+            ruler = e["symbol"] in fi.RULER_ELEMENTS
+            fc = "white" if err is None else (LOW if err < 0 else HIGH)[fi.band(err)]
+            ax.add_patch(Rectangle((x + .03, -y + .03), .94, .94, fc=fc, ec=INK if ruler else "#c9c9c9", lw=1.8 if ruler else .8))
+            ax.text(x + .08, -y + .9, e["Z"], fontsize=7.5, va="top", color=GREY)
+            ax.text(x + .5, -y + .56, e["symbol"], fontsize=13, ha="center", va="center", color=INK)
+            label = "–" if err is None else "0" if round(err) == 0 else f"{err:+.0f}".replace("-", "−")
+            ax.text(x + .5, -y + .2, label, fontsize=11, ha="center", va="center", color=INK)
+        for i, name in enumerate(("≤ 5", "5–10", "10–15", "15–33", "33–50", "> 50")):
+            x = 3.1 + 1.85 * i
+            ax.add_patch(Rectangle((x, .45), .32, .32, fc=LOW[i], ec="#c9c9c9", lw=.8))
+            ax.add_patch(Rectangle((x + .32, .45), .32, .32, fc=HIGH[i], ec="#c9c9c9", lw=.8))
+            ax.text(x + .72, .6, name, va="center", fontsize=10.5)
+        ax.text(3.1, .12, t("藍：算得太低　紅：算得太高　粗框：定尺用的元素　–：沒有實測",
+                            "Blue: too low   Red: too high   Thick frame: ruler elements   –: not measured"), va="center", fontsize=10.5, color=GREY)
+        ax.set(xlim=(-.05, 18.05), ylim=(-8.45, 1.05))
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(title)
+    fig.subplots_adjust(hspace=.06)
+    return fig
+
+
+ALL = {"1_shape": shape, "2_collision": collision, "3_nitrogen": nitrogen, "4_bond": bond, "5_stretch": stretch, "6_relativity": relativity,
+       "8_ionization": ionization, "9_errors": errors}
 
 
 def main(out, only=()):
@@ -214,7 +278,7 @@ def main(out, only=()):
             if only and name not in only:
                 continue
             fig = f(t)
-            fig.savefig(out / f"{name}_{lang}.png")
+            fig.savefig(out / f"{name}_{lang}.png", dpi=130 if name[0] in "89" else 200)
             plt.close(fig)
 
 
