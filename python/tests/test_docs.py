@@ -46,3 +46,20 @@ def test_links_resolve(name):
         target = path or name
         assert (ROOT / target).exists(), link
         assert not part or unquote(part) in anchors[target], link
+
+
+def test_web_pages_stand_alone():
+    """docs/ 直接當網站：不載入外部檔案，站內連結都在，README 的網址都有對應的檔。"""
+    docs = ROOT / "docs"
+    for page in [docs / "index.html", *sorted((docs / "pages").glob("*.html"))]:
+        html = page.read_text(encoding="utf-8")
+        assert 'name="viewport"' in html, page.name
+        assert not re.search(r"<(?:script|img|iframe)[^>]*\ssrc=|<link[^>]*\shref=|@import|url\(\s*['\"]?http", html), page.name
+        for link in re.findall(r'href="([^"$]+)"', html):
+            if not link.startswith(("http", "#")):
+                target = (page.parent / link).resolve()
+                assert (target / "index.html" if target.is_dir() else target).exists(), (page.name, link)
+    for name in FILES:
+        for path in re.findall(r"https://buare\.github\.io/binomial-yao-orbitals/([^)\s]*)", text(name)):
+            target = docs / path
+            assert (target / "index.html" if target.is_dir() else target).exists(), (name, path)

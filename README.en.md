@@ -47,7 +47,17 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 
 **Electron Cells**: click a cell to place an electron, and see at once which hexagrams it can reach and where the energy levels are.
 
-[![電子格子 Electron Cells](docs/pictures/app.png)](docs/index.html)
+[![電子格子 Electron Cells](docs/pictures/app.png)](https://buare.github.io/binomial-yao-orbitals/)
+
+**Read online, nothing to download** ([all pages](https://buare.github.io/binomial-yao-orbitals/pages/); every page but the first is in Chinese only):
+
+- [Electron Cells](https://buare.github.io/binomial-yao-orbitals/), in Chinese and English
+- [Estimating first ionization energies with elementary algebra](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html), from hydrogen to element 118 (in Chinese)
+- [Table of the first ionization energies of 118 elements](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization-table.html) (in Chinese)
+- [First and second ionization energies: three rulers, three levels of expansion](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html) (in Chinese)
+- [Vintage car with a turbocharger](https://buare.github.io/binomial-yao-orbitals/pages/retro.html), how far one gets without quantum mechanics, a research log (in Chinese)
+
+To use it offline, download it:
 
 1. [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it.
 2. Open the `docs` folder and double-click `index.html`.
@@ -62,7 +72,8 @@ No installation and no internet needed; it works on computers and phones.
 | [`THEORY.en.md`](THEORY.en.md), [中文](THEORY.md) | Ten rules, two worked atoms, 118 elements, corrections and limits |
 | [`PURPOSE.en.md`](PURPOSE.en.md), [中文](PURPOSE.md) | Purpose, motivation, division of work between human and AI |
 | [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
-| [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable offline |
+| [`docs/index.html`](docs/index.html) | The interactive page Electron Cells, usable online or offline |
+| [`docs/pages/`](docs/pages) | Pages to read online, in Chinese |
 | [`docs/pictures/`](docs/pictures) | Ten pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |
