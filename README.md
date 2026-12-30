@@ -54,6 +54,7 @@
 - [電子格子](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)：中英對照
 - [用初等代數估第一游離能](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html)：從氫一路算到 118 號
 - [118 個元素的第一游離能總表](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization-table.html)
+- [118 個元素的第一、第二游離能，每一步都寫清楚](https://buare.github.io/binomial-yao-orbitals/pages/ionization-step-by-step.html)：二項式係數加最小平方，每個數都寫來歷
 - [第一、第二游離能：三把尺，三級展開](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html)
 - [骨董車加渦輪](https://buare.github.io/binomial-yao-orbitals/pages/retro.html)：不用量子力學能算到哪裡，研究紀錄
 
@@ -73,7 +74,7 @@
 | [`PURPOSE.md`](PURPOSE.md)、[English](PURPOSE.en.md) | 目的、動機、人與 AI 的分工 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 各版更新說明 |
 | [`docs/index.html`](docs/index.html) | 網站首頁，列出全部網頁，線上或下載後都能用 |
-| [`docs/pages/`](docs/pages) | 互動網頁「電子格子」與四頁游離能，後者只有中文 |
+| [`docs/pages/`](docs/pages) | 互動網頁「電子格子」與五頁游離能，後者只有中文 |
 | [`docs/pictures/`](docs/pictures) | 十張圖，中文與英文各一套 |
 | [`lean/`](lean) | 數學部分的 Lean 4 證明，不需要 Mathlib |
 | [`python/`](python) | 套件 `yao-orbitals` 與測試 |

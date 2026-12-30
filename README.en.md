@@ -54,6 +54,7 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 - [Electron Cells](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html), in Chinese and English
 - [Estimating first ionization energies with elementary algebra](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html), from hydrogen to element 118 (in Chinese)
 - [Table of the first ionization energies of 118 elements](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization-table.html) (in Chinese)
+- [First and second ionization energies of 118 elements, every step written out](https://buare.github.io/binomial-yao-orbitals/pages/ionization-step-by-step.html), binomial coefficients and least squares (in Chinese)
 - [First and second ionization energies: three rulers, three levels of expansion](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html) (in Chinese)
 - [Vintage car with a turbocharger](https://buare.github.io/binomial-yao-orbitals/pages/retro.html), how far one gets without quantum mechanics, a research log (in Chinese)
 
@@ -73,7 +74,7 @@ No installation and no internet needed; it works on computers and phones.
 | [`PURPOSE.en.md`](PURPOSE.en.md), [中文](PURPOSE.md) | Purpose, motivation, division of work between human and AI |
 | [`CHANGELOG.md`](CHANGELOG.md) | Changes in each version |
 | [`docs/index.html`](docs/index.html) | Home page of the site, a list of all pages, usable online or offline |
-| [`docs/pages/`](docs/pages) | The interactive page Electron Cells, and four pages on ionization energies in Chinese only |
+| [`docs/pages/`](docs/pages) | The interactive page Electron Cells, and five pages on ionization energies in Chinese only |
 | [`docs/pictures/`](docs/pictures) | Ten pictures, in Chinese and in English |
 | [`lean/`](lean) | Lean 4 proofs of the mathematical part, without Mathlib |
 | [`python/`](python) | The package `yao-orbitals` and its tests |

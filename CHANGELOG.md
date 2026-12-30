@@ -14,6 +14,7 @@
 - 新增誤差來源與群論、不變量的適用範圍（THEORY 第七部）。
 - 新增第二游離能與折衷尺（THEORY 第五部最後一節）：舊尺算第二游離能平均差 51%。把尺寫成一條直線，斜率取在 1/n 與 1/n\* 之間，第一差 7%、第二差 9%。折衷尺多用金與鈣兩個實測值，而且是看過結果才想到的；拿第三游離能再考，差 14%。舊尺與四個修正不變，`estimate` 與 `corrected` 的結果相同。附 `two_ionizations.py`、`two_ionizations.csv`、一張圖與測試。
 - 網頁可以在 GitHub Pages 線上直接看，不用下載：電子格子之外，新增游離能的四頁中文網頁（`docs/pages/`）。網站首頁改為目錄，「電子格子」由 `docs/index.html` 移到 `docs/pages/electron-cells.html`。
+- 新增網頁「118 個元素的第一、第二游離能，每一步都寫清楚」（`docs/pages/ionization-step-by-step.html`，只有中文）：25 個全表共用的數由最小平方定出。可比的 201 個數有 199 個在 10% 以內；鉭與釙的第二游離能沒過，兩者的對照值都是推估。逐一蓋住元素再猜，198 個過 190 個。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
@@ -26,6 +27,7 @@
 - New: where the remaining errors come from, and how far groups and invariants reach (THEORY, Part 7).
 - New: the second ionization energy and a middle ruler (last section of THEORY, Part 5). The old ruler is off by 51% on average for the second ionization energy. Written as a straight line with a slope between 1/n and 1/n\*, the ruler is off by 7% for the first and 9% for the second. The middle ruler uses two more measured values, from gold and calcium, and was found after seeing the results; on third ionization energies it is off by 14%. The old ruler and the four corrections are unchanged, and `estimate` and `corrected` give the same results. Includes `two_ionizations.py`, `two_ionizations.csv`, a picture and tests.
 - Pages can be read online through GitHub Pages without downloading: besides Electron Cells there are four new pages on ionization energies, in Chinese (`docs/pages/`). The home page is now the list of pages, and Electron Cells moves from `docs/index.html` to `docs/pages/electron-cells.html`.
+- New page, "First and second ionization energies of 118 elements, every step written out" (`docs/pages/ionization-step-by-step.html`, Chinese only): 25 numbers shared by the whole table are set by least squares. Of the 201 values that can be compared, 199 are within 10%; the second ionization energies of tantalum and polonium are not, and both reference values are estimates. With each element held out in turn, 190 of 198 are within 10%.
 
 ## 0.3.0（2026-12-28）
 
