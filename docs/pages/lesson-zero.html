@@ -202,7 +202,7 @@ function chart(w){
  for(let [d,c,isM] of [[measured,'#a63c20',false],[model,'#006b60',true]]){
  s+='<polyline points="'+d.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.5" '+(isM?'':'stroke-dasharray="5 4"')+'/>';
  d.forEach((v,i)=>{s+='<g transform="translate('+X(i)+' '+Y(v)+')"><title>'+v.toFixed(3)+' eV</title>'+(isM?'<circle r="4.3" fill="'+c+'"/>':'<path d="M0 -7L7 0L0 7L-7 0Z" stroke="'+c+'" stroke-width="2" fill="#fffef9"/>')+'</g>';
- if(i==2||i==3)s+=label(X(i),isM?Math.min(Y(model[i]),Y(measured[i]))-14:Math.max(Y(model[i]),Y(measured[i]))+24,v.toFixed(2),c,17)})
+ if(i==2||i==3)s+=label(X(i),isM?Math.min(Y(model[i]),Y(measured[i]))-20:Math.max(Y(model[i]),Y(measured[i]))+32,v.toFixed(2),c,17)})
  }
  Array.from('鋁矽磷硫氯氬').forEach((t,i)=>s+=label(X(i),231,t,'#192f38',17));
  el('chart').innerHTML=s+'</svg>';

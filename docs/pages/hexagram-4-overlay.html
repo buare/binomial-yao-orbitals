@@ -4,6 +4,19 @@
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.h{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:92px;line-height:1.5}.h small{color:var(--mu);font-size:13px;white-space:nowrap}.ya{fill:var(--ac)}.yi{fill:var(--mu)}.fig{width:100%;max-width:560px;display:block;margin:12px 0}.t1{font-size:15px;font-weight:700;fill:var(--fg)}.t2{font-size:14px;fill:var(--mu)}.ln{fill:none;stroke:var(--mu);stroke-width:1.2}.q{background:var(--dg);padding:10px 14px;border-radius:8px;margin:14px 0}.mu{color:var(--mu)}.wide{width:100%;display:block;margin:12px 0}.fr{fill:none;stroke:var(--ln)}.bk{fill:none;stroke:var(--fg);stroke-width:1.4}.c0{fill:#878787}.c2{fill:#5DCAA5}.c4{fill:#D85A30}.t3{font-size:13px;fill:var(--fg)}.k{display:inline-block;width:12px;height:12px;margin:0 5px 0 12px;vertical-align:-1px}details{border:1px solid var(--ln);border-radius:8px;padding:8px 14px;margin:12px 0}summary{cursor:pointer}.row .h svg{}.sw{display:none;color:var(--mu);font-size:14px;margin:12px 0 0}@media(max-width:720px){.sw{display:block}}</style><style>.site{font:14px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-bottom:1px solid #d8d4cc;background:#fff;color:#444}.site a{color:#1d4e89;margin-right:1.2em}@media print{.site{display:none}}</style></head><body><nav class="site" aria-label="專案"><a href="../index.html">全部網頁</a><a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a><span>Chi-Tsung Chen（buare），MIT 授權</span></nav><main><nav class="nv" style="display:flex;gap:16px;font-size:15px;margin:0 0 12px">第四課　<a style="color:var(--ac)" href="hexagram-lessons.html">目錄</a> <a style="color:var(--ac)" href="hexagram-3-symmetry.html">上一課</a> <a style="color:var(--ac)" href="hexagram-5-tree.html">下一課</a></nav>
 <h1>兩張卦變圖疊起來：數單身，算出整排元素的能階種數</h1>
 <p>把卦變圖印兩張，一張轉 180 度，疊在另一張上面。這一課只用三個動作：<b>疊、數、減</b>。最後會得到一張小表，把硼、碳、氮、氧、氟的能階種數一次排完，不必一個一個元素去解矩陣。最後再把六爻加到十爻，試試鈦、釩、鉻、錳的 d 軌域。</p>
+<aside class="ex" style="border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:8px;padding:12px 16px;margin:20px 0"><p style="margin:0 0 6px"><b>先和展開式對一對：把 (陽＋陰)⁶ 看成三個 (陽＋陰)²</b></p>
+<p style="margin:6px 0">陽＝有電子，陰＝空位。每一對「應」有上下兩個位子，就是一個 (陽＋陰)²。</p>
+<div class="eq" style="font-size:15px">(陽＋陰)² ＝ 陽² ＋ <b>2陽陰</b> ＋ 陰²
+陽² 是坐滿，2陽陰 是單身，陰² 是全空
+
+碳要湊出陽²：
+單身 0 對：一個括號挑陽²，3 種
+單身 2 對：三選二，各挑 2陽陰，3 × 2 × 2 ＝ 12 種
+合計 3 ＋ 12 ＝ 15
+
+再減掉「少兩顆的加一對」：碳 15 − 1 ＝ 14，氮 20 − 6 ＝ 14</div>
+<p style="margin:6px 0"><b>展開式不知道的：</b>加一對電子為什麼不算新花樣，每一組的能量又是多少。前者靠第六節的規則，後者靠互斥。</p>
+<p class="mu" style="margin:6px 0 0;font-size:15px">第一次看到這種寫法，先讀<a style="color:var(--ac)" href="lesson-zero.html">第零課</a>。那裡的 x 是電子、y 是空位，這裡寫成陽和陰。</p></aside>
 <h2 id="s1">體例</h2>
 <div class="sc"><table class="tb"><tr><th>寫法</th><th>意思</th></tr><tr><td>陽爻／陰爻</td><td>那個位子有電子／沒有電子</td></tr><tr><td>初、二、三爻</td><td>方向 −1、0、＋1，自旋向下</td></tr><tr><td>四、五、上爻</td><td>方向 −1、0、＋1，自旋向上</td></tr><tr><td>應</td><td>初和上、二和五、三和四，各是一對</td></tr><tr><td>錯、綜、錯綜</td><td>陰陽全換、上下顛倒、兩個都做</td></tr></table></div>
 <p class="mu">前三課的方向用 x、y、z，這一課改用 −1、0、＋1，意思是繞圈的方向和快慢。所以同一個卦名，在這一課代表的坐法和前三課不同，但每個元素的能階種數不變。改用 −1、0、＋1 有個好處：相應的兩爻剛好方向相反、自旋也相反，綜卦就正好是把時間倒過來，不必再換軸。</p>

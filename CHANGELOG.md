@@ -18,6 +18,7 @@
 - 新增六課課文「卦變圖與電子」（`docs/pages/hexagram-lessons.html` 與 `hexagram-1` 到 `hexagram-6`，只有中文）：碳、氮的能階，卦變圖的對稱，疊圖數單身，主幹樹和週期表，分子的形狀。各課分開列出哪些是圖裡有的、哪些要加規則、哪些靠實測；這種讀法有沒有前人，還沒有查清楚。
 - 「卦變圖與電子」加上第七課「碳的三種接法」（`docs/pages/hexagram-7-carbon-bonds.html`，只有中文）：乙烷、乙烯、乙炔、鑽石、石墨與苯。鍵長、層距用實測；彎鍵、苯與石墨的算法都有前人，頁中列出。
 - 新增「第零課：磷和硫，誰先放手？」（`docs/pages/lesson-zero.html`，只有中文）：把 (x+y)ⁿ 的 x、y、n、指數與係數逐項對上填電子，分開列出展開式不知道的事（填入次序、洪德規則、例外、能量大小），再逐步手算磷與硫的第一游離能。這一頁用 x 記電子，THEORY 用 y。
+- 「卦變圖與電子」七課開頭各加一個小框「先和展開式對一對」，寫明這一課用到哪一條展開式、對到什麼，以及展開式不知道什麼。第零課折線圖的數字移開，不再碰到線。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
@@ -34,6 +35,7 @@
 - New: six lessons, "Hexagram charts and electrons" (`docs/pages/hexagram-lessons.html` and `hexagram-1` to `hexagram-6`, Chinese only): the levels of carbon and nitrogen, the symmetries of Zhu Xi's chart, counting single electrons, the tree and the periodic table, and the shapes of molecules. Each lesson separates what the chart contains from added rules and measured values. Whether anyone has read the chart this way before has not been fully checked.
 - "Hexagram charts and electrons" gains a seventh lesson, "Three ways to join carbon" (`docs/pages/hexagram-7-carbon-bonds.html`, Chinese only): ethane, ethylene, acetylene, diamond, graphite and benzene. The single-bond length and the layer spacing are measured values; the bent-bond, benzene and graphite calculations follow earlier work, which the page names.
 - New: "Lesson zero: phosphorus or sulfur, which lets go first?" (`docs/pages/lesson-zero.html`, Chinese only). It matches x, y, n, the exponents and the coefficients of (x+y)ⁿ with the filling of electrons, lists what the expansion does not know (filling order, Hund's rule, exceptions, the size of the energies), and works out the first ionization energies of phosphorus and sulfur step by step. This page writes x for an electron; THEORY writes y.
+- Each of the seven lessons on hexagram charts now opens with a box that names the expansion it uses, what it matches, and what the expansion does not know. In lesson zero, the numbers in the line chart no longer touch the lines.
 
 ## 0.3.0（2026-12-28）
 
