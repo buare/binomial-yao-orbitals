@@ -51,6 +51,7 @@
 
 **線上直接看，不用下載**（[首頁](https://buare.github.io/binomial-yao-orbitals/)）：
 
+- [第零課：磷和硫，誰先放手？](https://buare.github.io/binomial-yao-orbitals/pages/lesson-zero.html)：第一次來從這裡開始，看 (x+y)ⁿ 怎麼對上填電子
 - [電子格子](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)：中英對照
 - [用初等代數估第一游離能](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html)：從氫一路算到 118 號
 - [118 個元素的第一游離能總表](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization-table.html)
