@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>從正四面體到穿牆：八卦裡的分子形狀</title><style>:root{--bg:#fff;--fg:#1d1d1b;--mu:#66645e;--ln:#d9d6cc;--pa:#f6f4ee;--ac:#b8461a;--dg:#fbe9df}@media(prefers-color-scheme:dark){:root{--bg:#191918;--fg:#ecebe6;--mu:#a8a69e;--ln:#3b3a36;--pa:#252422;--ac:#f0936a;--dg:#46281b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}main{max-width:760px;margin:auto;padding:32px 18px 80px}h1{font-size:28px;line-height:1.4}h2{font-size:21px;margin:44px 0 10px;border-top:1px solid var(--ln);padding-top:20px}h3{font-size:17px;margin:22px 0 6px}
+.eq{background:var(--pa);border-left:3px solid var(--ac);padding:10px 14px;margin:12px 0;white-space:pre-wrap;overflow-x:auto;font-variant-numeric:tabular-nums}.sc{overflow-x:auto;margin:12px 0}table{border-collapse:collapse}.tb td,.tb th{border:1px solid var(--ln);padding:6px 12px;text-align:left}.tb th{background:var(--pa)}.mt td,.mt th{padding:8px 16px;text-align:center;white-space:nowrap}.mt td{border:1px solid var(--ln)}.dg{background:var(--dg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.h{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-width:92px;line-height:1.5}.h small{color:var(--mu);font-size:13px;white-space:nowrap}.ya{fill:var(--ac)}.yi{fill:var(--mu)}.fig{width:100%;max-width:560px;display:block;margin:12px 0}.t1{font-size:15px;font-weight:700;fill:var(--fg)}.t2{font-size:14px;fill:var(--mu)}.ln{fill:none;stroke:var(--mu);stroke-width:1.2}.q{background:var(--dg);padding:10px 14px;border-radius:8px;margin:14px 0}.mu{color:var(--mu)}.wide{width:100%;display:block;margin:12px 0}.fr{fill:none;stroke:var(--ln)}.bk{fill:none;stroke:var(--fg);stroke-width:1.4}.c0{fill:#878787}.c2{fill:#5DCAA5}.c4{fill:#D85A30}.t3{font-size:13px;fill:var(--fg)}.k{display:inline-block;width:12px;height:12px;margin:0 5px 0 12px;vertical-align:-1px}details{border:1px solid var(--ln);border-radius:8px;padding:8px 14px;margin:12px 0}summary{cursor:pointer}:root{--text-accent:var(--ac);--text-warning:#c98a12;--text-muted:var(--mu);--text-secondary:var(--mu);--text-primary:var(--fg);--border:var(--ln);--surface-1:var(--pa)}svg .th{font-weight:700;font-size:14px;fill:var(--fg)}svg .t{font-size:14px;fill:var(--fg)}svg .ts{font-size:12px;fill:var(--mu)}.c-blue circle{fill:#c6daf9;stroke:#1f5fbf}.c-amber circle{fill:#f8dfa6;stroke:#a8790f}.c-gray circle{fill:#dcdad2;stroke:#66645e}svg g[class^="c-"] text{fill:#1d1d1b}button{font:inherit;padding:2px 12px}.wg{margin:14px 0}</style><style>.site{font:14px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-bottom:1px solid #d8d4cc;background:#fff;color:#444}.site a{color:#1d4e89;margin-right:1.2em}@media print{.site{display:none}}</style></head><body><nav class="site" aria-label="專案"><a href="../index.html">全部網頁</a><a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a><span>Chi-Tsung Chen（buare），MIT 授權</span></nav><main><nav class="nv" style="display:flex;gap:16px;font-size:15px;margin:0 0 12px">第六課　<a href="hexagram-lessons.html">目錄</a> <a href="hexagram-5-tree.html">上一課</a></nav>
+<h1>從正四面體到穿牆：八卦裡的分子形狀</h1>
+<p class="mu">第六課。第五課算出碳接四個氫、氮接三個、氧接兩個。這一課問：它們往哪個方向接？方向用 x、y、z。</p>
+
+<h2 id="s1">一、八卦是立方體的八個角</h2>
+<p>三爻各管一個方向：初爻是 x，二爻是 y，三爻是 z。陽是 ＋1，陰是 −1。八卦就成了八個點，正好是立方體的八個角。差一爻的兩卦，是相鄰的角。</p>
+<div class="sc"><table class="tb"><tr><th></th><th>x</th><th>y</th><th>z</th><th>陽爻</th></tr><tr><td>乾</td><td>＋1</td><td>＋1</td><td>＋1</td><td>3</td></tr><tr><td>震</td><td>＋1</td><td>−1</td><td>−1</td><td>1</td></tr><tr><td>坎</td><td>−1</td><td>＋1</td><td>−1</td><td>1</td></tr><tr><td>艮</td><td>−1</td><td>−1</td><td>＋1</td><td>1</td></tr><tr><td>坤</td><td>−1</td><td>−1</td><td>−1</td><td>0</td></tr><tr><td>巽</td><td>−1</td><td>＋1</td><td>＋1</td><td>2</td></tr><tr><td>離</td><td>＋1</td><td>−1</td><td>＋1</td><td>2</td></tr><tr><td>兌</td><td>＋1</td><td>＋1</td><td>−1</td><td>2</td></tr></table></div>
+<p>把陽爻是奇數的挑出來，是乾、震、坎、艮，古書叫<b>陽卦</b>。剩下的坤、巽、離、兌是<b>陰卦</b>。《繫辭》說「陽卦奇，陰卦耦」，就是這個分法。</p>
+<p>同一組裡，任兩卦都差兩爻。差兩爻的距離是立方體一面的對角線，所以六條邊全部等長。四個點、六條等長的邊，就是<b>正四面體</b>。</p>
+<div class="wg"><div id="tt" style="touch-action:none;cursor:grab"><svg width="100%" viewBox="0 0 680 430" role="img" aria-label="八卦是立方體的八個角，陽卦四個和陰卦四個各成一個正四面體"><line x1="391.7" y1="39.7" x2="170.9" y2="79.9" style="stroke:var(--text-muted);stroke-width:1"/><line x1="391.7" y1="39.7" x2="509.1" y2="115.2" style="stroke:var(--text-muted);stroke-width:1"/><line x1="391.7" y1="39.7" x2="391.7" y2="274.6" style="stroke:var(--text-muted);stroke-width:1"/><line x1="509.1" y1="350.1" x2="288.3" y2="390.3" style="stroke:var(--text-muted);stroke-width:1"/><line x1="509.1" y1="350.1" x2="509.1" y2="115.2" style="stroke:var(--text-muted);stroke-width:1"/><line x1="509.1" y1="350.1" x2="391.7" y2="274.6" style="stroke:var(--text-muted);stroke-width:1"/><line x1="170.9" y1="314.8" x2="288.3" y2="390.3" style="stroke:var(--text-muted);stroke-width:1"/><line x1="170.9" y1="314.8" x2="170.9" y2="79.9" style="stroke:var(--text-muted);stroke-width:1"/><line x1="170.9" y1="314.8" x2="391.7" y2="274.6" style="stroke:var(--text-muted);stroke-width:1"/><line x1="288.3" y1="155.4" x2="288.3" y2="390.3" style="stroke:var(--text-muted);stroke-width:1"/><line x1="288.3" y1="155.4" x2="170.9" y2="79.9" style="stroke:var(--text-muted);stroke-width:1"/><line x1="288.3" y1="155.4" x2="509.1" y2="115.2" style="stroke:var(--text-muted);stroke-width:1"/><line x1="391.7" y1="39.7" x2="509.1" y2="350.1" style="stroke:var(--text-accent);stroke-width:3"/><line x1="391.7" y1="39.7" x2="170.9" y2="314.8" style="stroke:var(--text-accent);stroke-width:3"/><line x1="391.7" y1="39.7" x2="288.3" y2="155.4" style="stroke:var(--text-accent);stroke-width:3"/><line x1="509.1" y1="350.1" x2="170.9" y2="314.8" style="stroke:var(--text-accent);stroke-width:3"/><line x1="509.1" y1="350.1" x2="288.3" y2="155.4" style="stroke:var(--text-accent);stroke-width:3"/><line x1="170.9" y1="314.8" x2="288.3" y2="155.4" style="stroke:var(--text-accent);stroke-width:3"/><line x1="340" y1="215" x2="391.7" y2="39.7" style="stroke:var(--text-primary);stroke-width:2" stroke-dasharray="5 4"/><line x1="340" y1="215" x2="509.1" y2="350.1" style="stroke:var(--text-primary);stroke-width:2" stroke-dasharray="5 4"/><line x1="340" y1="215" x2="170.9" y2="314.8" style="stroke:var(--text-primary);stroke-width:2" stroke-dasharray="5 4"/><line x1="340" y1="215" x2="288.3" y2="155.4" style="stroke:var(--text-primary);stroke-width:2" stroke-dasharray="5 4"/><g class="c-gray"><circle cx="340" cy="215" r="14"/><text class="th" x="340" y="220" text-anchor="middle">碳</text></g><g class="c-amber"><circle cx="391.7" cy="274.6" r="19"/><text class="th" x="391.7" y="279.6" text-anchor="middle">兌</text></g><g class="c-blue"><circle cx="391.7" cy="39.7" r="19"/><text class="th" x="391.7" y="44.7" text-anchor="middle">乾</text></g><g class="c-blue"><circle cx="170.9" cy="314.8" r="19"/><text class="th" x="170.9" y="319.8" text-anchor="middle">坎</text></g><g class="c-amber"><circle cx="170.9" cy="79.9" r="19"/><text class="th" x="170.9" y="84.9" text-anchor="middle">巽</text></g><g class="c-blue"><circle cx="509.1" cy="350.1" r="19"/><text class="th" x="509.1" y="355.1" text-anchor="middle">震</text></g><g class="c-amber"><circle cx="509.1" cy="115.2" r="19"/><text class="th" x="509.1" y="120.2" text-anchor="middle">離</text></g><g class="c-amber"><circle cx="288.3" cy="390.3" r="19"/><text class="th" x="288.3" y="395.3" text-anchor="middle">坤</text></g><g class="c-blue"><circle cx="288.3" cy="155.4" r="19"/><text class="th" x="288.3" y="160.4" text-anchor="middle">艮</text></g></svg></div>
+<div style="display:flex;gap:16px;align-items:center;justify-content:center;font-size:13px;color:var(--text-secondary);flex-wrap:wrap"><label>轉動 <input id="ta" type="range" min="0" max="360" value="28"></label><label><input id="t1" type="checkbox" checked> 陽卦四面體</label><label><input id="t2" type="checkbox"> 陰卦四面體</label></div>
+<script>(function(){
+var G=[['乾',1,1,1],['震',1,-1,-1],['坎',-1,1,-1],['艮',-1,-1,1],['坤',-1,-1,-1],['巽',-1,1,1],['離',1,-1,1],['兌',1,1,-1]],e=20;
+function $(i){return document.getElementById(i)}
+function draw(){var a=$('ta').value*Math.PI/180,b=e*Math.PI/180,s=125,P=G.map(function(g){var x=g[1]*Math.cos(a)-g[2]*Math.sin(a),y=g[1]*Math.sin(a)+g[2]*Math.cos(a),z=g[3];return[340+s*x,215-s*(z*Math.cos(b)+y*Math.sin(b)*-1*-1),y*Math.cos(b)-z*Math.sin(b)]});
+var h='<svg width="100%" viewBox="0 0 680 430" role="img" aria-label="八卦是立方體的八個角，陽卦四個和陰卦四個各成一個正四面體">',i,j;
+function L(i,j,st){h+='<line x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[j][0].toFixed(1)+'" y2="'+P[j][1].toFixed(1)+'" style="'+st+'"/>'}
+for(i=0;i<8;i++)for(j=i+1;j<8;j++){var d=0;for(var k=1;k<4;k++)d+=G[i][k]!=G[j][k];if(d==1)L(i,j,'stroke:var(--text-muted);stroke-width:1')}
+[[0,'t1','var(--text-accent)'],[4,'t2','var(--text-warning)']].forEach(function(q){if($(q[1]).checked){for(i=q[0];i<q[0]+4;i++)for(j=i+1;j<q[0]+4;j++)L(i,j,'stroke:'+q[2]+';stroke-width:3')}});
+if($('t1').checked){for(i=0;i<4;i++)h+='<line x1="340" y1="215" x2="'+P[i][0].toFixed(1)+'" y2="'+P[i][1].toFixed(1)+'" style="stroke:var(--text-primary);stroke-width:2" stroke-dasharray="5 4"/>';h+='<g class="c-gray"><circle cx="340" cy="215" r="14"/><text class="th" x="340" y="220" text-anchor="middle">碳</text></g>'}
+P.map(function(p,i){return i}).sort(function(a,b){return P[b][2]-P[a][2]}).forEach(function(i){var g=G[i],x=P[i][0],y=P[i][1];h+='<g class="'+(i<4?'c-blue':'c-amber')+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="19"/><text class="th" x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle">'+g[0]+'</text></g>'});
+$('tt').innerHTML=h+'</svg>'}
+['ta','t1','t2'].forEach(function(i){$(i).addEventListener('input',draw)});
+var p=null;$('tt').addEventListener('pointerdown',function(v){p=[v.clientX,+$('ta').value,v.clientY,e]});addEventListener('pointermove',function(v){if(!p)return;$('ta').value=((p[1]+(v.clientX-p[0])*.6)%360+360)%360;e=Math.max(-60,Math.min(60,p[3]+(v.clientY-p[2])*.4));draw()});addEventListener('pointerup',function(){p=null});
+draw()})()</script>
+</div>
+<p class="mu">可以拉滑桿或直接拖著轉。藍是陽卦，黃是陰卦。</p>
+<p>兩個四面體互相穿插，而且互為錯卦：乾對坤，震對巽，坎對離，艮對兌。</p>
+
+<h2 id="s2">二、碳的四個鍵</h2>
+<p>碳的四座是 s、x、y、z。四個氫都一樣，所以四個鍵也該一樣，每個鍵都要把四座平均混合。能變的只有正負號，而正負號就是卦：</p>
+<div class="eq">乾　½(s ＋ x ＋ y ＋ z)
+震　½(s ＋ x − y − z)
+坎　½(s − x ＋ y − z)
+艮　½(s − x − y ＋ z)</div>
+<p>四個鍵不能互相重疊，也就是兩兩相乘相加要是 0。試乾和震：</p>
+<div class="eq">¼(1 × 1 ＋ 1 × 1 − 1 × 1 − 1 × 1) ＝ 0</div>
+<p>其他五對也都是 0。所以碳的鍵就指著陽卦的四面體。夾角用內積算：</p>
+<div class="eq">乾 · 震 ＝ 1 × 1 ＋ 1 × (−1) ＋ 1 × (−1) ＝ −1
+長度　√(1 ＋ 1 ＋ 1) ＝ √3，兩個相乘是 3
+cos θ ＝ −1/3　→　θ ＝ 109.5°</div>
+<p>這就是甲烷的鍵角。</p>
+<div class="q">為什麼 s 和 p 要平均混合，圖自己不會說。那是因為四個氫一樣。有了這個條件，四面體就是逼出來的。</div>
+<p>第五課說過，四座各坐一顆的 16 種，內卦是否、泰、漸、歸妹、隨、蠱、既濟、未濟。它們說的是每顆電子朝上還是朝下，不是空間的方向，別和四面體的角弄混。</p>
+
+<h2 id="s3">三、一條公式管所有的角</h2>
+<p>不一定要平均混合。讓一個鍵裡 s 占 a，p 占 1 − a。兩個一樣的鍵不重疊，條件是：</p>
+<div class="eq">a ＋ (1 − a) cos θ ＝ 0
+cos θ ＝ −a ÷ (1 − a)</div>
+<div class="sc"><table class="tb"><tr><th>s 占的份量 a</th><th>cos θ</th><th>夾角</th><th>形狀</th></tr><tr><td>0</td><td>0</td><td>90°</td><td>純 p，兩兩垂直</td></tr><tr><td>1/4</td><td>−1/3</td><td>109.5°</td><td>正四面體</td></tr><tr><td>1/3</td><td>−1/2</td><td>120°</td><td>平面三向</td></tr><tr><td>1/2</td><td>−1</td><td>180°</td><td>一直線</td></tr></table></div>
+<p>反過來，量到角度，就能算出 s 占多少：</p><div class="eq">a ＝ c ÷ (1 ＋ c)，其中 c ＝ −cos θ</div>
+<div class="wg"><div id="wa"><svg width="100%" viewBox="0 0 680 392" role="img" aria-label="鍵角和 s 份量的關係"><line x1="70" x2="650" y1="309.5" y2="309.5" style="stroke:var(--border)"/><text class="ts" x="62" y="313.5" text-anchor="end">90°</text><line x1="70" x2="650" y1="268.5" y2="268.5" style="stroke:var(--border)"/><text class="ts" x="62" y="272.5" text-anchor="end">100°</text><line x1="70" x2="650" y1="227.5" y2="227.5" style="stroke:var(--border)"/><text class="ts" x="62" y="231.5" text-anchor="end">110°</text><line x1="70" x2="650" y1="186.5" y2="186.5" style="stroke:var(--border)"/><text class="ts" x="62" y="190.5" text-anchor="end">120°</text><line x1="70" x2="650" y1="145.50000000000003" y2="145.50000000000003" style="stroke:var(--border)"/><text class="ts" x="62" y="149.50000000000003" text-anchor="end">130°</text><line x1="70" x2="650" y1="104.50000000000003" y2="104.50000000000003" style="stroke:var(--border)"/><text class="ts" x="62" y="108.50000000000003" text-anchor="end">140°</text><line x1="70" x2="650" y1="63.5" y2="63.5" style="stroke:var(--border)"/><text class="ts" x="62" y="67.5" text-anchor="end">150°</text><text class="ts" x="70" y="352" text-anchor="middle">0%</text><text class="ts" x="176" y="352" text-anchor="middle">10%</text><text class="ts" x="282" y="352" text-anchor="middle">20%</text><text class="ts" x="388" y="352" text-anchor="middle">30%</text><text class="ts" x="494" y="352" text-anchor="middle">40%</text><path d="M70.0 309.5L80.6 307.1L91.2 304.7L101.8 302.2L112.4 299.7L123.0 297.1L133.6 294.5L144.2 291.8L154.8 289.0L165.4 286.2L176.0 283.3L186.6 280.4L197.2 277.4L207.8 274.3L218.4 271.1L229.0 267.8L239.6 264.5L250.2 261.0L260.8 257.5L271.4 253.9L282.0 250.1L292.6 246.3L303.2 242.3L313.8 238.2L324.4 234.0L335.0 229.7L345.6 225.2L356.2 220.5L366.8 215.7L377.4 210.7L388.0 205.5L398.6 200.0L409.2 194.4L419.8 188.5L430.4 182.4L441.0 175.9L451.6 169.2L462.2 162.0L472.8 154.5L483.4 146.6L494.0 138.1L504.6 129.0L515.2 119.3L525.8 108.7L536.4 97.2L547.0 84.4" style="fill:none;stroke:var(--text-muted);stroke-width:2"/><text class="t" x="360" y="378" text-anchor="middle">一個鍵裡 s 占多少</text><text class="t" x="14" y="24">兩個鍵的夾角</text><circle cx="81.0" cy="307.0" r="5" style="fill:var(--text-secondary)"/><text class="t" x="77.0" y="283.0">H₂Se 90.6°</text><circle cx="107.4" cy="300.9" r="5" style="fill:var(--text-secondary)"/><text class="t" x="113.4" y="324.9">H₂S 92.1°</text><circle cx="282.2" cy="250.1" r="8" style="fill:var(--text-accent)"/><text class="th" x="290.2" y="274.1">H₂O 104.5°</text><circle cx="335.0" cy="229.7" r="5" style="fill:var(--text-secondary)"/><text class="t" x="345.0" y="251.7">CH₄ 109.5°</text><circle cx="423.3" cy="186.5" r="5" style="fill:var(--text-secondary)"/><text class="t" x="435.3" y="200.5">平面三向 120°</text></svg></div><script>(function(){
+function A(a){return Math.acos(-a/(1-a))*180/Math.PI}function X(a){return 70+a*1060}function Y(t){return 330-(t-85)*4.1}
+var h='<svg width="100%" viewBox="0 0 680 392" role="img" aria-label="鍵角和 s 份量的關係">',i,d='';
+[90,100,110,120,130,140,150].forEach(function(t){h+='<line x1="70" x2="650" y1="'+Y(t)+'" y2="'+Y(t)+'" style="stroke:var(--border)"/><text class="ts" x="62" y="'+(Y(t)+4)+'" text-anchor="end">'+t+'°</text>'});
+[0,.1,.2,.3,.4].forEach(function(a){h+='<text class="ts" x="'+X(a)+'" y="352" text-anchor="middle">'+a*100+'%</text>'});
+for(i=0;i<=45;i++)d+=(i?'L':'M')+X(i/100).toFixed(1)+' '+Y(A(i/100)).toFixed(1);
+h+='<path d="'+d+'" style="fill:none;stroke:var(--text-muted);stroke-width:2"/><text class="t" x="360" y="378" text-anchor="middle">一個鍵裡 s 占多少</text><text class="t" x="14" y="24">兩個鍵的夾角</text>';
+[[.0104,'H₂Se 90.6°',-4,-24],[.0353,'H₂S 92.1°',6,24],[.2002,'H₂O 104.5°',8,24],[.25,'CH₄ 109.5°',10,22],[1/3,'平面三向 120°',12,14]].forEach(function(p){var o=p[0]==.2002;h+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(A(p[0])).toFixed(1)+'" r="'+(o?8:5)+'" style="fill:var('+(o?'--text-accent':'--text-secondary')+')"/><text class="'+(o?'th':'t')+'" x="'+(X(p[0])+p[2]).toFixed(1)+'" y="'+(Y(A(p[0]))+p[3]).toFixed(1)+'">'+p[1]+'</text>'});
+document.getElementById('wa').innerHTML=h+'</svg>'})()</script>
+</div>
+
+<h2 id="s4">四、水：104.5°</h2>
+<div class="eq">c ＝ −cos 104.5° ＝ 0.250
+a ＝ 0.250 ÷ 1.250 ＝ 0.200
+s 總共一份　1 − 2 × 0.200 ＝ 0.600
+分給兩對不成鍵的電子，每對 0.300</div>
+<p>每個鍵裡 s 占五分之一。為什麼停在這裡？和同一直行的比一比：</p>
+<div class="sc"><table class="tb"><tr><th>分子</th><th>角度</th><th>s 占</th><th>鍵長（埃）</th><th>如果是 90°，兩個氫隔多遠</th></tr><tr><td>H₂O</td><td>104.5°</td><td>0.200</td><td>0.96</td><td>0.96 × √2 ＝ 1.35</td></tr><tr><td>H₂S</td><td>92.1°</td><td>0.035</td><td>1.34</td><td>1.34 × √2 ＝ 1.89</td></tr><tr><td>H₂Se</td><td>90.6°</td><td>0.010</td><td>1.46</td><td>1.46 × √2 ＝ 2.06</td></tr></table></div>
+<ul><li><b>s 想留給成對的電子：</b>s 比 p 低，成對的電子坐 s 最省，鍵就用純 p，角度是 90°。硫和硒幾乎就是這樣</li><li><b>氧太小：</b>90° 的話兩個氫只隔 1.35 埃，擠得很，於是撐開到 1.51 埃，角度變成 104.5°</li></ul>
+<p>常見的說法是從 109.5° 出發，被不成鍵的電子壓小。那樣說得通水，卻說不通硫為什麼是 92°。</p>
+
+<h2 id="s5">五、氨：106.7°</h2>
+<div class="eq">c ＝ −cos 106.7° ＝ 0.2874
+a ＝ 0.2874 ÷ 1.2874 ＝ 0.223
+三個鍵　3 × 0.223 ＝ 0.670
+剩下　1 − 0.670 ＝ 0.330，給那一對不成鍵的電子</div>
+<div class="sc"><table class="tb"><tr><th>分子</th><th>角度</th><th>每個鍵的 s</th><th>不成鍵的每對</th><th>互相擠的氫</th></tr><tr><td>甲烷</td><td>109.5°</td><td>0.250</td><td>沒有</td><td>6 對</td></tr><tr><td>氨</td><td>106.7°</td><td>0.223</td><td>0.330</td><td>3 對</td></tr><tr><td>水</td><td>104.5°</td><td>0.200</td><td>0.300</td><td>1 對</td></tr></table></div>
+<p>氫愈多，擠的對數愈多，角度愈大。同一直行的磷也符合：PH₃ 是 93.3°，a 只有 0.054，因為鍵長 1.42 埃，兩個氫本來就隔 2.01 埃，不擠。</p>
+<h3>不擬合，讓電腦直接找最低能量</h3>
+<p>不放進任何實測，只憑薛丁格方程找能量最低的角度：</p>
+<div class="sc"><table class="tb"><tr><th></th><th>水</th><th>氨</th></tr><tr><td>最粗的算法</td><td>100.0°</td><td>104.2°</td></tr><tr><td>軌域給得夠細</td><td>106.0°</td><td>107.6°</td></tr><tr><td>再算電子互相閃躲</td><td>103.6°</td><td>105.6°</td></tr><tr><td>實測</td><td>104.5°</td><td>106.7°</td></tr></table></div>
+<p>來回擺著靠近，最後都差約 1°，是軌域還給得不夠細。</p>
+
+<h2 id="s6">六、氨會翻傘</h2>
+<p>把不成鍵的那對放在乾，三個氫就在震、坎、艮。這三卦都是一陽二陰，地位相同，所以三個角相同。</p>
+<p>現在把氨壓平。平的時候夾角 120°，a ＝ 1/3，三個鍵剛好把 s 用完，不成鍵的那對成了純 p，上下一樣大。再壓過頭，就翻到另一邊：</p>
+<div class="wg"><div id="fl"><svg width="100%" viewBox="0 0 680 590" role="img" aria-label="氨分子像傘一樣翻過去，下面是能量曲線"><text class="th" x="14" y="22">分子（藍＝氮，灰＝氫）</text><ellipse cx="340" cy="93.2" rx="27.6" ry="44.0" style="fill:var(--text-warning);opacity:.35"/><ellipse cx="340" cy="143.8" rx="9.2" ry="6.6" style="fill:var(--text-warning);opacity:.35"/><line x1="340" y1="137.2" x2="331.2" y2="173.0" style="stroke:var(--text-secondary);stroke-width:5"/><g class="c-gray"><circle cx="331.2" cy="173.0" r="13.0"/><text class="th" x="331.2" y="178.0" text-anchor="middle">H</text></g><g class="c-blue"><circle cx="340" cy="137.2" r="22"/><text class="th" x="340" y="142.2" text-anchor="middle">N</text></g><line x1="340" y1="137.2" x2="448.1" y2="224.6" style="stroke:var(--text-secondary);stroke-width:5"/><g class="c-gray"><circle cx="448.1" cy="224.6" r="15.9"/><text class="th" x="448.1" y="229.6" text-anchor="middle">H</text></g><line x1="340" y1="137.2" x2="240.7" y2="229.2" style="stroke:var(--text-secondary);stroke-width:5"/><g class="c-gray"><circle cx="240.7" cy="229.2" r="16.1"/><text class="th" x="240.7" y="234.2" text-anchor="middle">H</text></g><g class="c-blue"><circle cx="340" cy="137.2" r="22"/><text class="th" x="340" y="142.2" text-anchor="middle">N</text></g><text class="th" x="14" y="322">能量（電子伏特）</text><line x1="70" x2="620" y1="545" y2="545" style="stroke:var(--border)"/><text class="ts" x="62" y="549" text-anchor="end">0</text><line x1="70" x2="620" y1="485" y2="485" style="stroke:var(--border)"/><text class="ts" x="62" y="489" text-anchor="end">0.1</text><line x1="70" x2="620" y1="425" y2="425" style="stroke:var(--border)"/><text class="ts" x="62" y="429" text-anchor="end">0.2</text><line x1="70" x2="620" y1="365" y2="365" style="stroke:var(--border)"/><text class="ts" x="62" y="369" text-anchor="end">0.3</text><path d="M223.9 499.1L228.2 493.1L232.5 486.8L236.8 480.5L241.1 474.1L245.4 467.6L249.7 461.2L254.0 454.7L258.3 448.4L262.6 442.2L266.9 436.1L271.2 430.2L275.5 424.5L279.8 419.0L284.1 413.8L288.4 408.9L292.7 404.2L297.0 399.9L301.3 396.0L305.6 392.4L309.9 389.2L314.2 386.4L318.5 384.0L322.8 382.0L327.1 380.5L331.4 379.4L335.7 378.7L340.0 378.5L344.3 378.7L348.6 379.4L352.9 380.5L357.2 382.0L361.5 384.0L365.8 386.4L370.1 389.2L374.4 392.4L378.7 396.0L383.0 399.9L387.3 404.2L391.6 408.9L395.9 413.8L400.2 419.0L404.5 424.5L408.8 430.2L413.1 436.1L417.4 442.2L421.7 448.4L426.0 454.7L430.3 461.2L434.6 467.6L438.9 474.1L443.2 480.5L447.5 486.8L451.8 493.1L456.1 499.1L460.4 504.8L219.6 504.8Z" style="fill:var(--surface-1)"/><path d="M88.5 367.7L92.8 388.1L97.1 407.1L101.4 424.6L105.7 440.9L110.0 455.7L114.3 469.3L118.6 481.7L122.9 492.8L127.2 502.7L131.5 511.5L135.8 519.1L140.1 525.7L144.4 531.2L148.7 535.8L153.0 539.4L157.3 542.0L161.6 543.8L165.9 544.8L170.2 545.0L174.5 544.4L178.8 543.2L183.1 541.3L187.4 538.8L191.7 535.7L196.0 532.1L200.3 528.0L204.6 523.5L208.9 518.6L213.2 513.4L217.5 507.9L221.8 502.1L226.1 496.1L230.4 490.0L234.7 483.7L239.0 477.3L243.3 470.8L247.6 464.4L251.9 457.9L256.2 451.6L260.5 445.3L264.8 439.1L269.1 433.1L273.4 427.3L277.7 421.7L282.0 416.4L286.3 411.3L290.6 406.5L294.9 402.1L299.2 397.9L303.5 394.2L307.8 390.8L312.1 387.8L316.4 385.2L320.7 383.0L325.0 381.2L329.3 379.9L333.6 379.0L337.9 378.6L342.2 378.6L346.5 379.0L350.8 379.9L355.1 381.2L359.4 383.0L363.7 385.2L368.0 387.8L372.3 390.8L376.6 394.2L380.9 397.9L385.2 402.1L389.5 406.5L393.8 411.3L398.1 416.4L402.4 421.7L406.7 427.3L411.0 433.1L415.3 439.1L419.6 445.3L423.9 451.6L428.2 457.9L432.5 464.4L436.8 470.8L441.1 477.3L445.4 483.7L449.7 490.0L454.0 496.1L458.3 502.1L462.6 507.9L466.9 513.4L471.2 518.6L475.5 523.5L479.8 528.0L484.1 532.1L488.4 535.7L492.7 538.8L497.0 541.3L501.3 543.2L505.6 544.4L509.9 545.0L514.2 544.8L518.5 543.8L522.8 542.0L527.1 539.4L531.4 535.8L535.7 531.2L540.0 525.7L544.3 519.1L548.6 511.5L552.9 502.7L557.2 492.8L561.5 481.7L565.8 469.3L570.1 455.7L574.4 440.9L578.7 424.6L583.0 407.1L587.3 388.1L591.6 367.7" style="fill:none;stroke:var(--text-secondary);stroke-width:2.5"/><line x1="103.49999999999997" x2="576.5" y1="504.8" y2="504.8" style="stroke:var(--text-accent);stroke-width:1.5" stroke-dasharray="6 4"/><text class="ts" x="626" y="508.8">0.067</text><text class="t" x="340" y="473" text-anchor="middle">牆</text><text class="t" x="168" y="576" text-anchor="middle">氮在下</text><text class="t" x="512" y="576" text-anchor="middle">氮在上</text><text class="t" x="340" y="576" text-anchor="middle">平的</text><circle cx="512.0" cy="504.8" r="9" style="fill:var(--text-accent)"/></svg></div>
+<div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--text-secondary)"><button id="fb">暫停</button><label>自己翻 <input id="fs" type="range" min="-55" max="55" value="40" style="width:200px"></label></div>
+<div id="fi" style="min-height:26px;text-align:center;color:var(--text-secondary);font-size:14px;margin-top:4px">鍵角 105.5°，每個鍵 s 占 0.211，不成鍵的那對 s 占 0.368</div>
+<script>(function(){
+function $(i){return document.getElementById(i)}
+var C=[-3.7109,13.7019,-8.8815,2.8533],B=.2775,q=Math.PI/2,on=true,last=0,h=.4;
+function V(x){var u=x*x;return B+u*(C[0]+u*(C[1]+u*(C[2]+u*C[3])))}
+function R(x){var u=x*x;return .9954+u*(.0806+u*(.2654-u*.107))}
+function X(x){return 340+x*430}function Y(v){return 545-v*600}
+function draw(){var r=R(h),s=Math.sqrt(r*r-h*h),k=112,cy=150,ny=cy-h*k*.178*1.6,hy=cy+h*k*.822*1.6,b=.3,H=[0,1,2].map(function(i){var t=i*2.0944+.45;return[340+s*k*1.15*Math.cos(t),hy+s*k*1.15*b*Math.sin(t),Math.sin(t)]});
+var o='<svg width="100%" viewBox="0 0 680 590" role="img" aria-label="氨分子像傘一樣翻過去，下面是能量曲線">',g=Math.max(-1,Math.min(1,h/.4)),up=46+34*g,dn=46-34*g;
+o+='<text class="th" x="14" y="22">分子（藍＝氮，灰＝氫）</text>';
+[[up,-1],[dn,1]].forEach(function(l){o+='<ellipse cx="340" cy="'+(ny+l[1]*l[0]*.55).toFixed(1)+'" rx="'+(6+l[0]*.27).toFixed(1)+'" ry="'+(l[0]*.55).toFixed(1)+'" style="fill:var(--text-warning);opacity:.35"/>'});
+function hy_(p){o+='<line x1="340" y1="'+ny.toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" style="stroke:var(--text-secondary);stroke-width:5"/><g class="c-gray"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(15+2*p[2]).toFixed(1)+'"/><text class="th" x="'+p[0].toFixed(1)+'" y="'+(p[1]+5).toFixed(1)+'" text-anchor="middle">H</text></g>'}
+H.sort(function(a,b){return a[2]-b[2]});H.filter(function(p){return p[2]<0}).forEach(hy_);var nn='<g class="c-blue"><circle cx="340" cy="'+ny.toFixed(1)+'" r="22"/><text class="th" x="340" y="'+(ny+5).toFixed(1)+'" text-anchor="middle">N</text></g>';o+=nn;H.filter(function(p){return p[2]>=0}).forEach(hy_);
+o+=nn;
+o+='<text class="th" x="14" y="322">能量（電子伏特）</text>';
+[0,.1,.2,.3].forEach(function(v){o+='<line x1="70" x2="620" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:var(--border)"/><text class="ts" x="62" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'});
+var p='',w='',e=.067,x;for(x=-.585;x<=.586;x+=.01)p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(V(x)).toFixed(1);
+for(x=-.29;x<=.291;x+=.01)if(V(x)>e)w+=(w?'L':'M')+X(x).toFixed(1)+' '+Y(V(x)).toFixed(1);
+o+='<path d="'+w+'L'+X(.28)+' '+Y(e)+'L'+X(-.28)+' '+Y(e)+'Z" style="fill:var(--surface-1)"/><path d="'+p+'" style="fill:none;stroke:var(--text-secondary);stroke-width:2.5"/><line x1="'+X(-.55)+'" x2="'+X(.55)+'" y1="'+Y(e)+'" y2="'+Y(e)+'" style="stroke:var(--text-accent);stroke-width:1.5" stroke-dasharray="6 4"/><text class="ts" x="626" y="'+(Y(e)+4)+'">0.067</text><text class="t" x="340" y="'+(Y(.12))+'" text-anchor="middle">牆</text>';
+o+='<text class="t" x="'+X(-.4)+'" y="576" text-anchor="middle">氮在下</text><text class="t" x="'+X(.4)+'" y="576" text-anchor="middle">氮在上</text><text class="t" x="340" y="576" text-anchor="middle">平的</text><circle cx="'+X(h).toFixed(1)+'" cy="'+(on?Y(e):Y(V(h))).toFixed(1)+'" r="9" style="fill:var(--text-accent)"/>';
+$('fl').innerHTML=o+'</svg>';var t=2*Math.asin(Math.sqrt(3)/2*s/r),c=-Math.cos(t);$('fi').textContent='鍵角 '+(t*180/Math.PI).toFixed(1)+'°，每個鍵 s 占 '+(c/(1+c)).toFixed(3)+'，不成鍵的那對 s 占 '+Math.max(0,1-3*c/(1+c)).toFixed(3)}
+function tick(n){if(on){var d=last?Math.min(50,n-last):0;q+=d*.0011;h=.4*Math.sin(q);$('fs').value=h*100;draw();requestAnimationFrame(tick)}last=n}
+$('fb').addEventListener('click',function(){on=!on;last=0;this.textContent=on?'暫停':'播放';if(on){q=Math.asin(Math.max(-1,Math.min(1,h/.4)));requestAnimationFrame(tick)}else draw()});
+$('fs').addEventListener('input',function(){on=false;$('fb').textContent='播放';h=this.value/100;draw()});
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){on=false;$('fb').textContent='播放'}
+draw();if(on)requestAnimationFrame(tick)})()</script>
+</div>
+<p class="mu">球只是示意。真的分子不是一顆球在走，而是同時散在兩個坑裡。拉滑桿時，球沿著能量曲線走。</p>
+<p>翻過去以後，那對電子從乾跑到正對面的坤。把分子繞著這根軸再轉半圈，三個氫就從震坎艮落到巽離兌，三爻全變，就是<b>錯卦</b>。轉半圈不改變分子的形狀，所以這樣讀沒有問題。陽卦的四面體換成陰卦的四面體，氨在兩個之間來回跑。</p>
+
+<h2 id="s7">七、它是穿過去的</h2>
+<p>平的時候能量最高，像一道牆。我算出牆高 0.2775 電子伏特，而分子最低的能量是 0.0669。照平常的道理，它該困在一邊。可是氫很輕，有波的性質，會滲過去。滲得多快，可以手算。</p>
+<h3>第一步：多重</h3>
+<p>氮和三個氫相對著動，合起來等於一個重量：</p>
+<div class="eq">μ ＝ 3 × 1.008 × 14.003 ÷ (3 × 1.008 ＋ 14.003)
+　＝ 42.35 ÷ 17.027 ＝ 2.487</div>
+<h3>第二步：牆裡每一處縮多快</h3>
+<p>波在牆裡不會停，但每走一埃就縮一截。縮的快慢是：</p>
+<div class="eq">κ ＝ √( μ ×(牆高 − 0.0669) ÷ 0.00209 )</div>
+<p>0.00209 是普朗克常數換成電子伏特和埃以後的數。從正中間每 0.05 埃取一點：</p>
+<div class="sc"><table class="tb"><tr><th>離中間（埃）</th><th>牆高</th><th>減 0.0669</th><th>κ</th></tr><tr><td>0.00</td><td>0.2775</td><td>0.2106</td><td>15.83</td></tr><tr><td>0.05</td><td>0.2683</td><td>0.2014</td><td>15.48</td></tr><tr><td>0.10</td><td>0.2418</td><td>0.1749</td><td>14.43</td></tr><tr><td>0.15</td><td>0.2009</td><td>0.1340</td><td>12.63</td></tr><tr><td>0.20</td><td>0.1504</td><td>0.0835</td><td>9.97</td></tr><tr><td>0.25</td><td>0.0970</td><td>0.0301</td><td>5.98</td></tr><tr><td>0.28</td><td>0.0669</td><td>0</td><td>0，牆邊</td></tr></table></div>
+<h3>第三步：整面牆加起來</h3>
+<p>用梯形，頭尾各算一半。最後一小段用拋物線的 2/3：</p>
+<div class="eq">0 到 0.25　　0.05 ×(7.92 ＋ 15.48 ＋ 14.43 ＋ 12.63 ＋ 9.97 ＋ 2.99) ＝ 3.17
+0.25 到 0.28　2/3 × 5.98 × 0.03 ＝ 0.12
+半面牆　　　3.29
+整面牆　　　S ＝ 6.58
+剩下的波　　e 的 −6.58 次方 ＝ 0.00139</div>
+<h3>第四步：乘上撞牆的次數</h3>
+<p>最低能量是半份振動，一份就是 2 × 0.0669 ＝ 0.1338：</p>
+<div class="eq">每秒振動　ν ＝ 0.1338 ÷ (4.136 × 10⁻¹⁵) ＝ 3.235 × 10¹³
+每秒來回　ν ÷ π × 0.00139 ＝ 1.43 × 10¹⁰</div>
+<p>約 <b>143 億次</b>。用電腦解同一條曲線，也是 143 億。</p>
+<h3>π 從哪裡來</h3>
+<p>有兩個坑，所以最低能階分成很近的兩個：一個波在兩坑同號，一個反號。兩者的能量差，就決定來回多快。差多少，看波在牆正中央還剩多少。</p>
+<p>波在坑裡的高度，和它待在那裡多久有關：走得愈慢的地方愈高，所以高度平方和 1 ÷ 速度成正比，寫成 A² ÷ v，波起伏的平均再乘 ½。整個坑加起來要等於 1，而從坑的一頭走到另一頭，正好是<b>半圈</b>：</p>
+<div class="eq">把 1 ÷ v 沿著坑加起來 ＝ 走一趟的時間 ＝ 半個週期 ＝ π ÷ ω
+½ A² × π ÷ ω ＝ 1　→　A² ＝ 2ω ÷ π</div>
+<p>π 就是這半圈帶進來的。進了牆以後，高度再乘 ½，並縮到 e 的 −S/2 次方。所以正中央的高度平方是：</p>
+<div class="eq">ψ² ＝ (2ω ÷ π) × ¼ ÷ v × e⁻ˢ ＝ ω ÷ (2πv) × e⁻ˢ，其中 v ＝ ħκ ÷ μ</div>
+<p>兩個能階的差是 2ħ²κψ² ÷ μ，代進去，κ、μ、v 全部消掉：</p>
+<div class="eq">差 ＝ (2ħ²κ ÷ μ) × ω × μ ÷ (2πħκ) × e⁻ˢ ＝ ħω ÷ π × e⁻ˢ
+除以 h，每秒來回 ＝ ν ÷ π × e⁻ˢ</div>
+<p class="mu">進牆時乘 ½，以及「差是 2ħ²κψ² ÷ μ」，這兩條是直接採用的，要從波怎麼接起來推，留給大學的課。</p>
+
+<h2 id="s8">八、和實測差在哪</h2>
+<p>實測是每秒 239 億次，算的只有六成。S 在次方上，牆差一點，速度就差很多。把牆整個降低，再讓電腦解：</p>
+<div class="sc"><table class="tb"><tr><th>牆</th><th>每秒來回</th></tr><tr><td>0.278，算出來的</td><td>143 億</td></tr><tr><td>降 5%</td><td>175 億</td></tr><tr><td>降 10%，約 0.25</td><td>216 億</td></tr><tr><td>實測</td><td>239 億</td></tr></table></div>
+<p>實測的牆約 0.25，補回了大半。</p>
+<h3>換成重的氫，就知道是不是在穿牆</h3>
+<p>氘的化學和氫一樣，只是重一倍。牆不變，μ 從 2.49 變成 4.22。如果是翻過牆，速度差不了多少；如果是穿牆，κ 變大又在次方上，會慢很多：</p>
+<div class="sc"><table class="tb"><tr><th></th><th>氫</th><th>氘</th><th>慢幾倍</th></tr><tr><td>算的</td><td>143 億</td><td>6.6 億</td><td>約 22</td></tr><tr><td>實測</td><td>239 億</td><td>約 16 億</td><td>約 15</td></tr></table></div>
+<p>同一面牆，只換重量就慢十幾倍。這就是穿牆的證據。1949 年最早的原子鐘，用的就是氨的這個節拍。</p>
+
+<h2 id="s9">九、哪些在圖裡，哪些不在</h2>
+<ul><li><b>圖自己就有的：</b>立方體、兩個四面體、陽卦陰卦互為錯卦</li><li><b>加一個條件就有的：</b>四個氫一樣，鍵就指向乾震坎艮，角是 109.5°</li><li><b>圖給不出來的：</b>從 90° 撐到 104.5° 和 106.7°、牆多高、穿得多快，這些靠距離和能量</li></ul>
+<p>四個鍵的正負號組合是鮑林用過的，立方體裡有兩個四面體也早就知道。我們的部分是把它們和陽卦、陰卦、錯卦對起來。有沒有人先這樣對過，還沒查。</p>
+
+<h2 id="s10">習題</h2>
+<ol><li>驗算坎和艮的兩個鍵不重疊。</li><li>BF₃ 是平的，三個角都是 120°。每個鍵 s 占多少？剩下多少？</li><li>H₂S 的角是 92.1°，cos 92.1° ＝ −0.0366。不成鍵的兩對，每對 s 占多少？</li><li>如果 S 從 6.58 減到 6.08，每秒來回變成幾倍？</li></ol>
+<details><summary>看答案</summary><p><b>第 1 題：</b>¼(1 × 1 ＋ (−1)(−1) ＋ 1 × (−1) ＋ (−1) × 1) ＝ ¼(1 ＋ 1 − 1 − 1) ＝ 0。</p><p><b>第 2 題：</b>c ＝ 1/2，a ＝ (1/2) ÷ (3/2) ＝ 1/3。三個鍵用掉 1，剩 0。</p><p><b>第 3 題：</b>a ＝ 0.0366 ÷ 1.0366 ＝ 0.035。剩 1 − 0.070 ＝ 0.930，每對 0.465。</p><p><b>第 4 題：</b>多乘 e 的 0.5 次方 ＝ 1.65 倍，約 236 億，已經很接近實測。S 只差 0.5，約 8%。</p></details>
+<nav class="nv" style="display:flex;gap:16px;font-size:15px;margin:32px 0 0">第六課　<a href="hexagram-lessons.html">目錄</a> <a href="hexagram-5-tree.html">上一課</a></nav></main></body></html>

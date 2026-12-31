@@ -57,7 +57,7 @@ def test_web_pages_stand_alone():
         assert not re.search(r"<(?:script|img|iframe)[^>]*\ssrc=|<link[^>]*\shref=|@import|url\(\s*['\"]?http", html), page.name
         for link in re.findall(r'href="([^"$]+)"', html):
             if not link.startswith(("http", "#")):
-                target = (page.parent / link).resolve()
+                target = (page.parent / link.partition("#")[0]).resolve()
                 assert (target / "index.html" if target.is_dir() else target).exists(), (page.name, link)
     home = (docs / "index.html").read_text(encoding="utf-8")                # 首頁是目錄，每一頁都列
     listed = set(re.findall(r'href="pages/([^"]+)"', home))
