@@ -16,6 +16,7 @@
 - 網頁可以在 GitHub Pages 線上直接看，不用下載：電子格子之外，新增游離能的四頁中文網頁（`docs/pages/`）。網站首頁改為目錄，「電子格子」由 `docs/index.html` 移到 `docs/pages/electron-cells.html`。
 - 新增網頁「118 個元素的第一、第二游離能，每一步都寫清楚」（`docs/pages/ionization-step-by-step.html`，只有中文）：25 個全表共用的數由最小平方定出。可比的 201 個數有 199 個在 10% 以內；鉭與釙的第二游離能沒過，兩者的對照值都是推估。逐一蓋住元素再猜，198 個過 190 個。
 - 新增六課課文「卦變圖與電子」（`docs/pages/hexagram-lessons.html` 與 `hexagram-1` 到 `hexagram-6`，只有中文）：碳、氮的能階，卦變圖的對稱，疊圖數單身，主幹樹和週期表，分子的形狀。各課分開列出哪些是圖裡有的、哪些要加規則、哪些靠實測；這種讀法有沒有前人，還沒有查清楚。
+- 「卦變圖與電子」加上第七課「碳的三種接法」（`docs/pages/hexagram-7-carbon-bonds.html`，只有中文）：乙烷、乙烯、乙炔、鑽石、石墨與苯。鍵長、層距用實測；彎鍵、苯與石墨的算法都有前人，頁中列出。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
@@ -30,6 +31,7 @@
 - Pages can be read online through GitHub Pages without downloading: besides Electron Cells there are four new pages on ionization energies, in Chinese (`docs/pages/`). The home page is now the list of pages, and Electron Cells moves from `docs/index.html` to `docs/pages/electron-cells.html`.
 - New page, "First and second ionization energies of 118 elements, every step written out" (`docs/pages/ionization-step-by-step.html`, Chinese only): 25 numbers shared by the whole table are set by least squares. Of the 201 values that can be compared, 199 are within 10%; the second ionization energies of tantalum and polonium are not, and both reference values are estimates. With each element held out in turn, 190 of 198 are within 10%.
 - New: six lessons, "Hexagram charts and electrons" (`docs/pages/hexagram-lessons.html` and `hexagram-1` to `hexagram-6`, Chinese only): the levels of carbon and nitrogen, the symmetries of Zhu Xi's chart, counting single electrons, the tree and the periodic table, and the shapes of molecules. Each lesson separates what the chart contains from added rules and measured values. Whether anyone has read the chart this way before has not been fully checked.
+- "Hexagram charts and electrons" gains a seventh lesson, "Three ways to join carbon" (`docs/pages/hexagram-7-carbon-bonds.html`, Chinese only): ethane, ethylene, acetylene, diamond, graphite and benzene. The single-bond length and the layer spacing are measured values; the bent-bond, benzene and graphite calculations follow earlier work, which the page names.
 
 ## 0.3.0（2026-12-28）
 
