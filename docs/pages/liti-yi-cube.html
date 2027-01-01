@@ -20,7 +20,8 @@ button[aria-pressed=true],button.go{background:var(--a);border-color:var(--a);co
 button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 svg.cube{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--bg);border-radius:10px}svg.cube:active{cursor:grabbing}
 svg text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;text-anchor:middle;pointer-events:none}
-svg [data-g]{cursor:pointer}
+svg [data-g],svg [data-h]{cursor:pointer}
+svg.cube line,svg.cube polygon,.ring,.dot,.tip{pointer-events:none}
 .ed{stroke:var(--mu);stroke-width:1.2;opacity:.55}.cp{stroke:var(--post);stroke-width:5;stroke-linecap:round}.cn{stroke:var(--b);stroke-width:4.5;stroke-dasharray:9 7}
 .fp{fill:var(--post);opacity:.17}.fn{fill:url(#hat);opacity:.75}
 .np{fill:var(--pos);stroke:var(--post);stroke-width:2.5}.nn{fill:var(--neg);stroke:var(--b);stroke-width:2.5;stroke-dasharray:5 4}
@@ -42,10 +43,11 @@ table{border-collapse:collapse}.sc{overflow-x:auto}
 @media(max-width:520px){main{padding:22px 10px 60px}.tool{padding:10px 6px}.wt{font-size:.85rem}.wt small{font-size:.66rem}.vals{grid-template-columns:repeat(4,minmax(0,1fr))}.eq{padding:10px;font-size:.9rem}.tb{font-size:.88rem}.tb td,.tb th{padding:6px 4px}.kk small{font-size:.62rem}}
 .nw{white-space:nowrap}
 #cubeE .ed{opacity:.75;stroke-width:1.5}.dot{fill:var(--mu);opacity:.45}.bg{fill:var(--bg)}.me{fill:var(--post);stroke:var(--post);stroke-width:2.6}.mo{fill:var(--post);stroke:var(--mu);stroke-width:1.2;stroke-dasharray:3 3}
-.ev{fill:var(--fg);font-size:15px;font-weight:700}.ev.s{font-size:12.5px}.el{fill:var(--post);font-size:14px;font-weight:700}.halo{stroke:var(--bg);stroke-width:4px;fill:var(--bg)}.way{stroke:var(--b);stroke-width:5;stroke-linecap:round}.jump{stroke-dasharray:10 8;stroke-width:4}
-.own{stroke:var(--a);stroke-width:3}.tip{fill:var(--bg);stroke:var(--a);stroke-width:2.5}.tip.on{fill:var(--a)}.tn{fill:var(--fg);font-size:16px;font-weight:700}#cubeE .halo{fill:var(--bg)}
+.ev{fill:var(--fg);font-size:18.5px;font-weight:700}.ev.s{font-size:15.5px}.el{fill:var(--post);font-size:17px;font-weight:700}.halo{stroke:var(--bg);stroke-width:4px;fill:var(--bg)}.way{stroke:var(--b);stroke-width:5;stroke-linecap:round}.jump{stroke-dasharray:10 8;stroke-width:4}
+.own{stroke:var(--a);stroke-width:3}.tip{fill:var(--bg);stroke:var(--a);stroke-width:2.5}.tip.on{fill:var(--a)}.tn{fill:var(--fg);font-size:21px;font-weight:700}#cubeE .halo{fill:var(--bg)}
 svg [data-e]{cursor:pointer}.sm button{min-height:38px;padding:4px 10px;font-size:.9rem}
 .kb{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--mu);margin:6px 0}
+@media(max-width:520px){#cubeE{width:calc(100% + 12px);margin:0 -6px}}@media(max-width:350px){.ev{font-size:20px}.ev.s{font-size:16.5px}.el{font-size:18.5px}}
 @media(max-width:520px){#eTen,#eTwo,#eSum,#eLay{font-size:.8rem}#eTen td,#eTen th,#eTwo td,#eTwo th,#eSum td,#eSum th{padding:5px 3px}}
 </style><style>.site{font:14px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--card);color:var(--mu)}.site a{color:var(--b);margin-right:1.2em}@media print{.site{display:none}}</style></head><body><nav class="site" aria-label="專案"><a href="../index.html">全部網頁</a><a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a><span>Chi-Tsung Chen（buare），MIT 授權</span></nav><main>
 <h1>可以轉的立體易：沃爾什函數表 W(3) 的八個角</h1>
@@ -129,7 +131,7 @@ svg [data-e]{cursor:pointer}.sm button{min-height:38px;padding:4px 10px;font-siz
 <li><b>變其他爻是換一個原子來比。</b>多一個同伴，核也多一個質子。所以從一個數走到另一個數，是在週期表上走，不是同一個原子在變。</li></ul>
 <div class="tool"><div class="bar sm" id="eRows"></div>
 <div class="two"><div>
-<svg id="cubeE" class="cube" viewBox="0 0 520 520" tabindex="0" role="application" aria-label="疊配立方體上的三十二個游離能。拖曳或用方向鍵轉動，點一個數選那一條線"></svg>
+<svg id="cubeE" class="cube" viewBox="0 0 520 580" tabindex="0" role="application" aria-label="疊配立方體上的三十二個游離能。拖曳或用方向鍵轉動，點一個數選那一條線"></svg>
 <div class="kb"><span>粗實圈：有實測</span><span>細虛圈：只有算出來的</span><span>底色越深，能量越高</span><span>元素旁有＊：牽涉激發態</span></div>
 <div class="bar"><button data-te="l" aria-label="向左轉">◀</button><button data-te="r" aria-label="向右轉">▶</button><button data-te="u" aria-label="往上翻">▲</button><button data-te="d" aria-label="往下翻">▼</button><button data-te="home">回到原位</button></div>
 </div><div>
@@ -203,8 +205,8 @@ const rowName=n=>n?[0,1,2].filter(k=>has(n,k)).map(k=>Y1[k]).join('×'):'不看�
 const S=v=>v>0?'＋':'−',one=v=>v>0?'(＋1)':'(−1)',cn='零一二三'.split('');
 const order=n=>[0,1,2].filter(k=>has(n,k)).length;
 const f=x=>{const r=Math.round(x*1e6)/1e6;return (r<0?'−':'')+String(Math.abs(r))};
-const st={n:5,g:5,from:null,m:0,rx:-.5,ry:-.42,set:'B',L:7,U:0,b:9,own:[1,2,3,4,5,6,7,8]};
-const HOME=[-.5,-.42];
+const st={n:5,g:5,from:null,m:0,rx:-.5,ry:-.35,set:'B',L:7,U:0,b:9,own:[1,2,3,4,5,6,7,8]};
+const HOME=[-.5,-.35];   // 這個角度，疊配的 64 點沒有一點的圓心被別的點蓋住
 // ---------- 投影：左右＝初爻、上下＝中爻、前後＝上爻（陽在右、上、後）
 const pt=(x,y,z)=>{z=-z;const cx=Math.cos(st.rx),sx=Math.sin(st.rx),cy=Math.cos(st.ry),sy=Math.sin(st.ry);
  const X=x*cy+z*sy,Z=-x*sy+z*cy,Yy=y*cx+Z*sx,D=-y*sx+Z*cx,k=9/(9-D),s=100;return[230+X*s*k,215-Yy*s*k,D,k]};
@@ -352,32 +354,42 @@ const src=(h,r)=>{ // 實測從哪裡來
  if(h in EN.GROUND){const e=EN.GROUND[h];return{e,M:EN.FIRST[r][e],t:`${f(EN.FIRST[r][e],3)} eV，${EN.NAMES[r][e]}的第一游離能，直接量到的`,g:1}}
  if(h in EN.BLIND){const[e,s,l]=EN.BLIND[h],L=EN.LEVEL[r][l];if(L==null)return null;const M=EN.FIRST[r][e]+s*L/CM;return{e,M,g:0,t:`${EN.NAMES[r][e]}的第一游離能${s<0?'減掉原子的激發能':'加上離子的激發能'}：${f(EN.FIRST[r][e],4)} ${s<0?'−':'＋'} ${L}÷8065.54 ＝ ${f(EN.FIRST[r][e],4)} ${s<0?'−':'＋'} ${f(L/CM,4)} ＝ ${f(M,4)} eV`}}
  return null};
-const HOME=[-.36,-1.13],st={h:7,r:2,u:'ls',w:'c',p:'n',from:null,rx:HOME[0],ry:HOME[1]};
-// ---- 投影：和前面兩張圖同樣的方向，只是小立方體畫大一點
-const pt=(x,y,z)=>{z=-z;const cx=Math.cos(st.rx),sx=Math.sin(st.rx),cy=Math.cos(st.ry),sy=Math.sin(st.ry),X=x*cy+z*sy,Z=-x*sy+z*cy,Yy=y*cx+Z*sx,D=-y*sx+Z*cx,k=9/(9-D),s=134;return[260+X*s*k,260-Yy*s*k,D,k]};
-const B=.69,A=.31,b1=(h,i)=>bit(h,i)*2-1;
+const HOME=[-.44,-1.2],st={h:7,r:2,u:'ls',w:'c',p:'n',from:null,rx:HOME[0],ry:HOME[1]};
+// ---- 投影：和前面兩張圖同樣的方向；大小、間隔和起始角度挑過，32 個圈一開始都不互遮
+let SC=190;                                                        // 放大的倍數，由 fit 決定
+const pt=(x,y,z)=>{z=-z;const cx=Math.cos(st.rx),sx=Math.sin(st.rx),cy=Math.cos(st.ry),sy=Math.sin(st.ry),X=x*cy+z*sy,Z=-x*sy+z*cy,Yy=y*cx+Z*sx,D=-y*sx+Z*cx,k=9/(9-D);return[260+X*SC*k,290-Yy*SC*k,D,k]};
+const B=.66,A=.25,b1=(h,i)=>bit(h,i)*2-1;
 const bead=h=>[b1(h,4)*A,b1(h,2)*B+b1(h,5)*A,b1(h,3)*B+b1(h,6)*A];   // 初爻那一軸取正中間
 const end=h=>[b1(h,1)*B+b1(h,4)*A,b1(h,2)*B+b1(h,5)*A,b1(h,3)*B+b1(h,6)*A];
+const fit=()=>{SC=1;const q=[...Array(64).keys()].map(h=>pt(...end(h)));SC=Math.min(190,252/Math.max(...q.map(p=>Math.abs(p[0]-260))),280/Math.max(...q.map(p=>Math.abs(p[1]-290))))}; // 盡量放大，轉到哪裡都不出框
 const F1=x=>x.toFixed(1);
 const lab=(c,x,y,t)=>`<text class="${c} halo" x="${F1(x)}" y="${F1(y)}">${t}</text><text class="${c}" x="${F1(x)}" y="${F1(y)}">${t}</text>`;
 const ROW=[1,3,7,57,59,63],LOOP=[1,3,7,39,55,63,59,57,25,9,1];
 let anim=null;
+const hit=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+function spot(p,w,P,bx){ // 在端點四周找一個最不遮到別的字、也不出框的位置放卦名
+ let best=null,low=1e9;for(const d of[22,30,38,48])for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,x=p[0]+Math.cos(a)*(d+w/2-10),y=p[1]+Math.sin(a)*d,b=[x-w/2,y-10,w,20];
+  let c=d*.6+i%8*.1;for(const q of bx)c+=hit(b,q)*3;for(const h in P)c+=hit(b,[P[h][0]-22,P[h][1]-22,44,44])*.15;if(b[0]<3||b[0]+w>517||b[1]<3||b[1]>557)c+=900;if(c<low){low=c;best=[x,y,b]}}
+ bx.push(best[2]);return best}
 const range=r=>{const a=BE.map(h=>calc(h,r,'ls'));return[Math.min(...a),Math.max(...a)]};
 function draw(){
- const o=[],{r,u}=st,[lo,hi]=range(r),P={};for(const h of BE)P[h]=pt(...bead(h));
- for(let h=0;h<64;h++){const q=pt(...end(h));o.push([q[2]-.03,`<circle class="dot" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(2.4*q[3])}"/>`])}
+ fit();const o=[],{r,u}=st,[lo,hi]=range(r),P={},bx=[];  // bx：已經有字的地方，選中那條線的兩個卦名要避開
+ for(const h of BE)P[h]=pt(...bead(h));
+ for(let h=0;h<64;h++){const q=pt(...end(h));o.push([q[2]-.03,`<circle class="dot" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(3*q[3])}"/>`])}
  const ln=(a,b,c,dz)=>o.push([(a[2]+b[2])/2+dz,`<line class="${c}" x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(b[0])}" y2="${F1(b[1])}"/>`]);
  for(const h of BE)for(const i of[4,5,6]){const g=h^1<<i-1;if(g>h)ln(P[h],P[g],'ed',-.02)}
  const path=st.p==='row'?ROW:st.p==='loop'?LOOP:[];
  path.slice(1).forEach((h,i)=>ln(P[path[i]],P[h],pop(h^path[i])===1?'way':'way jump',.01));
  const s=st.h,e1=pt(...end(s)),e0=pt(...end(s^1));ln(e0,e1,'own',9);
  if(st.from!==null&&st.from!==s)ln(P[st.from],P[s],'walk',9.1);
- for(const h of BE){const[x,y,z,k]=P[h],m=src(h,r),c=calc(h,r,u),q=Math.max(0,Math.min(1,((c??lo)-lo)/(hi-lo)));
-  let t=st.w==='c'?(c===null?'不標':f(c,1)):st.w==='m'?(m?f(m.M,1):'無'):st.w==='e'?(m&&c!==null?sg((c/m.M-1)*100,1):'無'):nm(h);
-  o.push([z+(h===s?20:10),`<g data-e="${h}"><circle class="bg" cx="${F1(x)}" cy="${F1(y)}" r="${F1(19*k)}"/><circle class="${m?'me':'mo'}" cx="${F1(x)}" cy="${F1(y)}" r="${F1(19*k)}" style="fill-opacity:${(c===null?0:.05+.4*q).toFixed(2)}"/><text class="ev${t.length>4?' s':''}" x="${F1(x)}" y="${F1(y+5)}">${t}</text>${h in EN.GROUND||h in EN.BLIND?lab('el',x,y+31*k,EN.NAMES[r][pop(h)-1]+(h in EN.BLIND?'＊':'')):''}</g>`])}
+ for(const h of BE){const[x,y,z,k]=P[h],m=src(h,r),c=calc(h,r,u),R0=F1(22.5+9*(k-1)),q=Math.max(0,Math.min(1,((c??lo)-lo)/(hi-lo)));
+  let t=st.w==='c'?(c===null?'不標':f(c,1)):st.w==='m'?(m?f(m.M,1):'無'):st.w==='e'?(m&&c!==null?sg((c/m.M-1)*100,1).replace('＋','+'):'無'):nm(h);
+  const e=h in EN.GROUND||h in EN.BLIND,w=t.length>2?38:t.length*18.5;bx.push([x-w/2,y-(e?14:9),w,e?40:18,h]);
+  o.push([z+(h===s?20:10),`<g data-e="${h}"><circle class="bg" cx="${F1(x)}" cy="${F1(y)}" r="${R0}"/><circle class="${m?'me':'mo'}" cx="${F1(x)}" cy="${F1(y)}" r="${R0}" style="fill-opacity:${(c===null?0:.05+.4*q).toFixed(2)}"/><text class="ev${t.length>4?' s':''}" x="${F1(x)}" y="${F1(y+(e?3:7))}">${t}</text>${e?lab('el',x,y+23,EN.NAMES[r][pop(h)-1]+(h in EN.BLIND?'＊':'')):''}</g>`])}
  let c=bead(s);if(anim){const a=bead(anim.a),b=bead(anim.b);c=a.map((t,j)=>t+(b[j]-t)*anim.t)}
- const q=pt(...c);o.push([30,`<circle class="ring" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(23*q[3])}"/>`]);
- for(const[p,h]of[[e1,s],[e0,s^1]])o.push([31,`<circle class="tip${h&1?' on':''}" cx="${F1(p[0])}" cy="${F1(p[1])}" r="6"/>${lab('tn',p[0],p[1]-11,nm(h))}`]);
+ const q=pt(...c);o.push([30,`<circle class="ring" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(27.5+9*(q[3]-1))}"/>`]);
+ bx.push([e1[0]-8,e1[1]-8,16,16],[e0[0]-8,e0[1]-8,16,16]);
+ for(const[p,h]of[[e1,s],[e0,s^1]]){const[x,y]=spot(p,nm(h).length*21,P,bx);o.push([31,`<circle class="tip${h&1?' on':''}" cx="${F1(p[0])}" cy="${F1(p[1])}" r="6"/>${lab('tn',x,y+8,nm(h))}`])}
  $('cubeE').innerHTML=o.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
 }
 const who=(h,r)=>`${nm(h)}→${nm(h^1)}`;
