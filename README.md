@@ -51,6 +51,7 @@
 
 **線上直接看，不用下載**（[首頁](https://buare.github.io/binomial-yao-orbitals/)）：
 
+- [總綱領：殊途同歸，絕招同路](https://buare.github.io/binomial-yao-orbitals/pages/orbitals-walsh.html)：從電子軌域、多項式、六十四卦、Walsh 基到矩陣力學，一頁串起全站，每一段連回原來的課文
 - [第零課：磷和硫，誰先放手？](https://buare.github.io/binomial-yao-orbitals/pages/lesson-zero.html)：第一次來從這裡開始，看 (x+y)ⁿ 怎麼對上填電子
 - [電子格子](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html)：中英對照
 - [用初等代數估第一游離能](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html)：從氫一路算到 118 號

@@ -1,0 +1,329 @@
+<!doctype html><html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>殊途同歸，絕招同路｜從一顆電子到矩陣力學</title>
+<style>
+:root{--paper:#f7f5ec;--ink:#172f35;--muted:#4c6467;--jade:#006a61;--red:#ae4024;--line:#c7d1c9;--tint:#e5eee6;--white:#fffef9;--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif}
+*{box-sizing:border-box}html{scroll-padding-top:65px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.83 system-ui,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;letter-spacing:.012em}
+main,header,nav>div,footer{max-width:990px;margin:auto;padding:0 35px}header{padding-top:24px}.top,.apart{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top{font-size:14px;font-weight:650;color:var(--jade);letter-spacing:.11em;border-top:4px solid var(--ink);padding-top:12px}
+h1,h2,h3,.lead{font-family:var(--serif);line-height:1.45;text-wrap:balance}h1{font-size:clamp(33px,5.2vw,55px);margin:19px 0 6px}h2{font-size:clamp(24px,3.4vw,33px);margin:2px 0 14px}h3{font-size:21px;margin:22px 0 10px}.lead{font-size:clamp(18px,2.5vw,23px);font-weight:600;line-height:1.7;margin:8px 0 23px}
+p{margin:12px 0}strong,a,summary{color:var(--jade)}a{text-underline-offset:4px}.red{color:var(--red)}nav{position:sticky;top:0;z-index:9;background:var(--ink);color:white}nav>div{display:flex;justify-content:space-between;overflow:auto;gap:24px}nav a{white-space:nowrap;color:white;text-decoration:none;font-size:15px;padding:11px 0;border-bottom:3px solid transparent}nav a:hover,nav a.now{color:#ffdcaa;border-color:#f2ae72}
+section{padding-top:27px;margin-bottom:35px;border-top:1px solid var(--ink)}section:first-of-type{border:0}.kicker{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--red)}.note,small,figcaption,footer{font-size:14px;line-height:1.75;color:var(--muted)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pair>*{min-width:0}
+.box,figure{background:var(--white);border:1px solid var(--line);border-radius:7px;margin:16px 0;padding:20px 23px;min-width:0}.box h3:first-child{margin-top:0}figure{margin:0}button,select,input[type=number]{font:inherit;font-size:15px;color:var(--ink);background:var(--white);border-radius:5px;border:1px solid #a7b9b3;padding:6px 12px;line-height:1.65;cursor:pointer}
+select{max-width:100%;height:40px}button:hover,select:hover{background:var(--tint)}button[aria-pressed=true],button.primary{background:var(--jade);color:white;border-color:var(--jade)}button:disabled{opacity:.38;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+input[type=range]{accent-color:var(--jade);width:min(300px,85%);height:20px}input[type=number]{width:100px}
+aside{margin:15px 0;padding:13px 18px;background:var(--tint);border-left:3px solid var(--jade)}aside.warm{background:#f6e8d8;border-color:var(--red)}aside p{margin:2px 0}
+.eq,.math{font-family:Cambria,Georgia,"Noto Serif CJK TC",serif;font-size:19px;line-height:1.9;overflow-wrap:anywhere;letter-spacing:.015em}.eq{border-left:2px solid var(--line);padding:5px 0 5px 16px;margin:10px 0}.eq b{color:var(--jade)}.mono{font:500 16px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.pill{background:var(--tint);color:var(--jade);padding:3px 8px;border-radius:4px;font-weight:650}.smallcaps{color:var(--muted);font-size:13px;letter-spacing:.08em}
+details{border-top:1px dashed #a6b4ae;margin:16px 0 0;padding:12px 0 1px}summary{cursor:pointer;font-weight:650}details p{font-size:16px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.65;margin:10px 0;font-variant-numeric:tabular-nums}th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-weight:650;color:var(--muted)}tr.hi{background:var(--tint)}.grid{display:grid;gap:6px;align-items:center}.slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}.slot{text-align:center;flex:0 1 84px;min-width:0}.orb{display:flex;border:1px solid #8da7a1;border-radius:5px;overflow:hidden}.orb button{border:0;border-radius:0;width:50%;font:600 32px/1.5 Georgia,sans-serif;padding:0;color:#97a8a6;background:#f3f5ee}.orb button.on{color:white;background:var(--jade)}.orb button.down.on{background:var(--red)}.orb button:hover{box-shadow:inset 0 0 0 3px #e4a332}
+#stateView{border-top:3px solid var(--jade)}.phaseRow{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.bargrid{display:flex;align-items:flex-end;gap:4px;height:135px;margin:5px 0 10px}.bargrid button{flex:1;min-width:0;font-size:13px;border:0;background:none;color:var(--muted);padding:0;font-variant-numeric:tabular-nums}.bargrid i{display:block;background:#a9ccc1;min-height:3px;border-radius:2px}.bargrid button.active i{background:var(--red)}.bargrid button.active{color:var(--red);font-weight:bold}.bargrid button:hover i{background:var(--jade)}
+.symbols{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}.gua{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;vertical-align:middle;width:66px}.gua i{height:7px;background:var(--ink)}.gua i.yin{background:linear-gradient(to right,var(--ink) 40%,transparent 40% 60%,var(--ink) 60%)}.gwrap{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;font-size:14px}.gwrap b{font-family:var(--serif);font-size:19px}.multi{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.tree{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;align-items:center;padding:12px 0}.tree>div{text-align:center;display:grid;justify-items:center;gap:4px;font-size:14px}.tree b{font-size:20px;font-family:var(--serif)}
+.hexgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.hexgrid button{padding:9px 0 4px;font-size:13px;display:grid;justify-items:center;align-items:center;gap:6px}.hexgrid .gua{width:min(70%,44px);gap:3px}.hexgrid .gua i{height:4px}.hexgrid .live{background:#ffe5cf;border-color:var(--red);color:var(--red)}.hexgrid .same{background:#dfede5}.hexgrid .live .gua i{--ink:var(--red)}
+.walsh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:23px;align-items:center}.walsh>*{min-width:0}canvas{display:block;max-width:100%;width:100%;image-rendering:pixelated;touch-action:manipulation;border:1px solid var(--line)}#wm{cursor:crosshair}.plus{color:var(--jade)}.minus{color:var(--red)}.nbox{border-bottom:1px solid var(--line);padding:8px 0}.mask button{font:600 15px monospace;padding:8px 10px}.mask button span{display:block;font:12px system-ui}.mat{display:inline-grid;grid-template-columns:repeat(2,auto);align-items:center;justify-items:center;gap:2px 15px;vertical-align:middle;line-height:1.45;padding:3px 10px;border-inline:2px solid currentColor;background:linear-gradient(currentColor,currentColor) left top/6px 1px no-repeat,linear-gradient(currentColor,currentColor) left bottom/6px 1px no-repeat,linear-gradient(currentColor,currentColor) right top/6px 1px no-repeat,linear-gradient(currentColor,currentColor) right bottom/6px 1px no-repeat}
+.prob{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--red);margin:9px 0}.prob i{background:var(--jade)}.dark{background:var(--ink);color:white;border-radius:6px;padding:21px 24px}.dark strong{color:#94e5ce}.dark .note{color:#c9ddda}.dark h3{margin:0 0 9px}.dark .mono{font-size:15px}.dark .eq{border-color:#547b76}footer{padding-bottom:45px}footer li{margin:7px 0}footer ol{padding-left:21px}
+@media(max-width:720px){body{font-size:16px}main,header,nav>div,footer{padding-inline:16px}.top{font-size:12px}.pair,.walsh{grid-template-columns:minmax(0,1fr);gap:12px}.pair>.box{margin:3px 0}.box,figure,.dark{padding:14px}.eq,.math{font-size:17px}.eq{padding-left:9px}button{font-size:14px;padding:7px 10px}.slots{gap:5px}.orb button{font-size:23px}.slot{flex-basis:calc(100% / var(--r) - 5px);max-width:74px}.slot small{font-size:12px}.hexgrid{gap:3px}.hexgrid button{font-size:11px}.hexgrid .gua{gap:2px}.hexgrid .gua i{height:3px}th,td{padding:7px 3px;font-size:13px;overflow-wrap:anywhere}.bargrid{gap:2px}.bargrid button{font-size:11px}.tagnum{display:none}.tree{gap:4px}.tree b{font-size:16px}.tree .gua{width:38px}.mask button{padding:6px}.row{gap:6px}.multi{gap:5px}section{margin-bottom:20px}.gwrap b{font-size:16px}.walsh canvas{max-width:400px;margin:auto}nav>div{gap:16px}nav a{font-size:14px}.mat{gap:1px 8px;padding:2px 6px}}
+@media print{nav,button:not(.orb button),.controls,select,input{display:none}body{font-size:10pt;background:white}section{break-before:page}section:first-of-type{break-before:auto}figure,.box,aside,.dark,table{break-inside:avoid}.dark{background:white;color:var(--ink);border:1px solid}.dark strong,.dark .note{color:var(--jade)}*{print-color-adjust:exact}}
+.quick{background:#eff4eb;border-radius:4px;padding:10px 13px;margin:14px 0;display:flex;align-items:center;gap:13px;justify-content:center;flex-wrap:wrap}.quick .gua{width:46px;gap:4px}.quick .gua i{height:5px}.quick .gwrap{gap:2px}.quick .math{font-size:17px}.quick .mono{font-size:14px}.quick .chain{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.quick .gwrap b{font-size:15px}.quick .math{max-width:100%}.tinyorb{white-space:nowrap;color:var(--jade);font-weight:bold;letter-spacing:1px}#pwalk tr.hi td{color:var(--jade);font-weight:bold}#pwalk button{padding:4px 10px}
+@media(max-width:520px){.quick .chain{gap:6px}.quick{gap:4px;padding:10px 6px}.quick .math{font-size:15px}#pwalk button{padding:4px 7px}.tinyorb{letter-spacing:0;font-size:12px}#pwalk th,#pwalk td{font-size:12px}.quick .mono{font-size:13px}}
+.site{font:14px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--white);color:var(--muted)}.site a{margin-right:1.2em}
+.src{margin:22px 0 4px}.src ul{margin:6px 0 2px;padding-left:20px}.src li{margin:5px 0;font-size:16px;line-height:1.7}@media print{.site{display:none}}
+</style></head>
+<body><div class="site" role="navigation" aria-label="專案"><a href="../index.html">全部網頁</a><a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a><span>Chi-Tsung Chen（buare），MIT 授權</span></div><header><div class="top"><span>從二項式到週期表　／　專題講義</span><span>殊途同歸，絕招同路</span></div>
+<h1>從一顆電子到矩陣力學</h1>
+<p class="lead">在氧原子的軌域圖上擦掉一支箭頭，哪一爻會變？把新卦換成一串正負號，還能找回那支箭頭嗎？</p></header>
+<nav><div><a href="#fill">填電子</a><a href="#poly">多項式</a><a href="#yi">爻與卦</a><a href="#basis">Walsh 基</a><a href="#matrix">Walsh 矩陣</a><a href="#physics">矩陣力學</a><a href="#back">走回起點</a></div></nav>
+<main>
+<p class="note">這一頁是總綱領，把網站各篇課文串成一圈。每一節的末尾都有連結，可以回到原來的課文看完整算法。第一次來，可以先讀<a href="lesson-zero.html">第零課</a>。</p>
+<section id="fill"><div class="kicker">起點　／　軌域佔位</div><h2>一個方框，兩個位置</h2>
+<p>從 OpenStax 的氧原子開始。1s 和 2s 各放兩顆，剩下四顆放進 2p。三個等能軌域先各放一顆同向電子，第四顆才回頭和第一顆配對。試著點掉橘色的 ↓，看看下方的式子和卦怎樣一起改變。</p>
+<div class="box" id="stateView">
+<div class="apart controls"><label for="atom"><b>中性原子範例</b></label><select id="atom"></select></div>
+<div class="row controls" id="preset" style="margin:12px 0"></div>
+<div id="config"></div>
+<div class="apart" style="margin-top:14px"><div class="row controls" id="sub"></div><div class="row controls"><button id="less" aria-label="依標準填法減一顆">− 1</button><button id="more" aria-label="依標準填法加一顆">＋ 1</button><button id="reset">依洪特規則重排</button></div></div>
+<div id="orbit"></div><div id="instant"></div><div id="stateTitle" aria-live="polite"></div>
+<div class="row controls"><button id="mix" class="primary">試看兩卦疊加</button><a href="#physics">為何需要疊加？</a></div>
+</div>
+<aside><b>三條讀圖規則</b>　遞建原理給出常用的填入順序。泡利不相容原理限制一個自旋軌域至多一顆。洪特規則告訴我們，等能軌域先單佔並讓自旋平行。左右次序與先畫 ↑ 都是本課的約定。</aside>
+<details><summary>完整填軌順序與過渡元素的例外</summary>
+<div class="eq">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p → 7s → 5f → 6d → 7p</div>
+<p>這是常用的遞建次序，能階會隨佔位與核電荷改變。鉻的基態為 [Ar] 3d⁵ 4s¹，銅為 [Ar] 3d¹⁰ 4s¹。範例收錄氫到氪，另加銪示範 4f⁷。選元素時顯示其組態，手動改圖時只調整指定副殼層，原子核不會自動換成別的元素。</p>
+<p>本課把其他副殼層當作固定背景。若要同時計入多個副殼層，先指定全體自旋軌域的順序，依序接合各段，再選取總電子數。對鉻只分析 3d 所得的自旋，不包括 4s 那一顆。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="lesson-zero.html">第零課</a>：第一次把 (x＋y)ⁿ 對上填電子，用磷和硫說明。</li><li><a href="electron-cells.html">電子格子</a>：同樣是點格子放電子，再看電子能撞到哪些卦。</li><li><a href="hexagram-5-tree.html#s12">第五課第十二節</a>：四種副殼層先後填入的次序怎麼來。</li></ul></aside>
+</section>
+<section id="poly"><div class="kicker">01　／　把每支箭頭寫進展開式</div><h2>同樣四顆電子，怎樣分辨放在哪裡？</h2>
+<p>空位寫 1，佔用第 j 位寫 z<sub>j</sub>。每一位各選一次，再把選中的因子相乘。先按軌域從左到右讀完所有 ↑，再讀所有 ↓。第 j 個變數就是第 j 個位置。</p>
+<div id="tagged" class="box"></div>
+<p>現在把所有 z<sub>j</sub> 都換成 t，原本不同的排法就會合併成同一項。係數只回答「有幾種」，想找回某一張圖，就得留下各位置的標記。</p>
+<div class="box"><div id="binomial" class="math"></div><div class="bargrid" id="bars"></div><div id="binread"></div><p class="note">點柱子選電子數，回到該數目的標準填法。橫軸是電子數，柱高是排法數。手機版大數值見上方展開式。</p></div>
+<h3>沿著一排填下去，從硼到氖</h3>
+<p>只追蹤 2p。每往下一行多填一個位置，代表項就多一個因子，卦圖就多一條陽爻。點元素可以把該行送回上方軌域圖。</p>
+<table><thead><tr><th>元素</th><th>三個軌域</th><th>代表項</th><th>排法</th><th>初爻起讀</th></tr></thead><tbody id="pwalk"></tbody></table>
+<p class="note">氮和氧是一對好例子。從氮到氧，2p 多了第四個電子，但 20 種排法減成 15 種。反過來從氧拿掉第四個電子，得到的 O⁺ 和氮有相同的 2p 佔位，核電荷仍不同。</p>
+<details><summary>保留更多資訊，分開數自旋與成對佔位</summary>
+<p>每個空間軌域有四種可能。空著、只放 ↑、只放 ↓、兩個都放，分別記為 1、u、v、uv。用 w 再標出雙佔軌域。</p>
+<div class="eq" id="spinpoly"></div><p>只數上、下箭頭就取 w = 1。再令 u = v = t，便回到二項式。保留每個軌域自己的變數，才會知道是哪一格被雙佔。</p></details>
+<details><summary>把多個副殼層合在一起，能算出哪一層先填嗎？</summary>
+<p>以 1s、2s、2p 為限，生成式是 (1+a)²(1+b)²(1+c)⁶。氧的指定組態 a²b²c⁴ 的係數為 1 × 1 × 15 = 15。若三個變數都設為 t，只指定八顆電子，則 [t⁸](1+t)¹⁰ = 45。多出的 30 種包含內層空穴。</p><p>要比較這些排法的能量，還要有物理規則或哈密頓量。多項式把候選排法列出來，並未替它們排出能量高低。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="hexagram-5-tree.html#s11">第五課第十一節</a>：(x＋y) 的 2、6、10、14 次方，一項就是樹上的一圈。</li><li><a href="hexagram-4-overlay.html#s6">第四課第五節</a>：用排列組合數單身和成對，就是這裡的 u、v、uv。那一課同一個軌域是初和上、二和五、三和四，這一頁是初和四、二和五、三和上。</li><li><a href="first-ionization.html">用初等代數估第一游離能</a>：係數怎樣變成一條二次式，再估出能量。</li></ul></aside>
+</section>
+<section id="yi"><div class="kicker">02　／　爻位編碼</div><h2>太極、兩儀、四象、八卦，再重成六十四卦</h2>
+<p>借《繫辭》的次序來讀二分法。從還沒選任何位置的一種情形出發，每多一位，就把原有的可能各分成空與有兩支。陰爻記空位 0，陽爻記佔位 1。<strong>自旋方向由爻的位置指定</strong>，所以 ↓ 也能是陽爻。</p>
+<div id="tree" class="tree"></div>
+<p class="note">圖例每層只畫一個代表。兩個三爻卦上下相重有 8 × 8 = 64 種。這是現代數學編碼，古典文獻提供的是取象與次序。</p>
+<div id="guaView" class="box"></div>
+<h3>哪一種疊法最合用？</h3>
+<p>以一個空間軌域的四象為最小完整單元，三個軌域合成一個六爻卦。這樣每組都同時保留 ↑ 和 ↓。四象在這裡只指兩位的四種組合。</p>
+<table><thead><tr><th>副殼層</th><th>自旋位置</th><th>分組</th><th>全部佔位圖</th></tr></thead><tbody id="blocks"></tbody></table>
+<details><summary>查看 64 卦全表，點一卦反查軌域</summary><p class="note">縱向逐列取上卦，橫向逐欄取下卦。兩軸都按坤、震、坎、兌、艮、離、巽、乾排列。橘色標出目前的 p 佔位，淡綠標出同電子數。點卦後改用單一 p 佔位圖。</p><div class="hexgrid" id="all"></div></details>
+<details><summary>為什麼 d、f 的畫法要重新分組？</summary><p>全局編號按所有 ↑ 在前、所有 ↓ 在後。畫圖時才把同一批軌域的兩種自旋取出來，先三軌域一組，剩下的逐軌域畫四象。例如 d 的索引分成 (1,2,3,6,7,8)、(4,9)、(5,10)。按這些索引放回即可還原。全程保留原有費米子算符次序。</p><p>張量積表達各組選擇彼此組合。例如 W₁₀ 在相同位序置換後對應 W₆ ⊗ W₂ ⊗ W₂，這裡下標是位數。若把費米子產生算符本身重排，還要另計交換符號。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="hexagram-1-carbon.html#s2">第一課</a>和<a href="hexagram-2-nitrogen.html#s2">第二課</a>：碳的 15 卦、氮的 20 卦逐一列出。那兩課把初、二、三爻記成 ↓，這一頁記成 ↑，整組對調，能量不變。</li><li><a href="liti-yi-cube.html">可以轉的立體易</a>：八卦站在立方體的八個角，兩顆立方體疊配成六十四卦。</li><li><a href="hexagram-4-overlay.html#s11">第四課第十節</a>：加到十爻，d 軌域怎麼畫。</li></ul></aside>
+</section>
+<section id="basis"><div class="kicker">03　／　Walsh 基函數</div><h2>把多項式裡的變數改填 ＋1 或 −1</h2>
+<p>先把全部排法的生成式放在一旁，取出你選的那一項。想檢查哪些位置，就把那些位置的 z 換成 −1，其餘換成 +1。乘出來的正負號只看被選中且有電子的位置共有奇數個還是偶數個。</p>
+<div class="eq">χ<sub>S</sub>(x) = ∏<sub>j∈S</sub> (−1)<sup>xⱼ</sup> = (−1)<sup>∑ⱼ sⱼ xⱼ</sup></div>
+<p>x 是佔位，s 是要檢查的位置，S 是這些位置的集合。固定 S，讓 x 走遍所有卦，就得到一個 Walsh 函數。所有 S 合起來是這個有限空間的一組正交基。</p>
+<div class="box"><div class="apart"><b>選幾個位置來測</b><div class="row"><button id="empty">全不選</button><button id="full">全選</button><button id="two">選 1、2</button></div></div><div class="row mask" id="mask" style="margin:14px 0"></div><div id="parity"></div></div>
+<aside><b>多項式直達 Walsh 的等式</b><div class="math">P<sub>c</sub>(z) = ∑<sub>x</sub> c<sub>x</sub> ∏<sub>j</sub> z<sub>j</sub><sup>xⱼ</sup>　⟹　P<sub>c</sub>((−1)<sup>s₁</sup>, …, (−1)<sup>sₘ</sup>) = (W<sub>m</sub>c)<sub>s</sub></div>
+<p>左邊保留每張圖的係數 c<sub>x</sub>，右邊把它們帶著正負號相加。單一佔位圖只有一項係數為 1。疊加態允許多個複數係數，不能先把它們平方成機率。</p></aside>
+<details><summary>如果只剩下二項式，還能得到哪些 Walsh 資訊？</summary>
+<p>若把所有恰有 k 顆電子的圖都賦予權重 1，取 r 個位置代 −1，其餘代 +1，則該層的 Walsh 總和為</p>
+<div class="eq">[tᵏ](1−t)ʳ(1+t)ᵐ⁻ʳ = ∑<sub>j</sub> (−1)ʲ C(r,j) C(m−r,k−j)。</div>
+<p id="kraw"></p><p>這是二元 Krawtchouk 多項式的一種記法。它把整層的組合計數接到 Walsh 變換。若各排法的振幅不同，就要回到帶標記的 P<sub>c</sub>。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="walsh-64.html#tool">點一卦，看 64 個係數怎樣加成游離能</a>：同一組正負號，拿來展開游離能，六個元素一個個算。</li><li><a href="liti-yi-cube.html">可以轉的立體易</a>：三爻的八個 Walsh 函數，轉著看每一個怎樣切開立方體。</li></ul></aside>
+</section>
+<section id="matrix"><div class="kicker">04　／　Walsh 矩陣</div><h2>把每一個問題排成一列</h2>
+<p>把 s 排在橫列的左端，x 排在直欄的上方。兩者交會的數值是 χ<sub>S</sub>(x)。令 m 為位數、D = 2ᵐ。從一位的正負矩陣開始，每多一位，就複製四塊並把右下塊反號。</p>
+<div class="eq">W₁ = <span class="mat"><span>1</span><span>1</span><span>1</span><span>−1</span></span>　 W<sub>m</sub> = W₁<sup>⊗m</sup>　 W<sub>m</sub>ᵀW<sub>m</sub> = D I</div>
+<div class="box walsh"><figure><canvas id="wm" width="512" height="512" tabindex="0" aria-label="Walsh 正負矩陣，鍵盤上下選列，左右選欄"></canvas><figcaption id="wcaption"></figcaption></figure>
+<div><div class="row"><label>列 s　<input id="ri" type="number" min="0"></label><label>欄 x　<input id="ci" type="number" min="0"></label></div>
+<p class="note">點矩陣或用方向鍵巡覽。列會同步上節的選位，欄只改變查閱位置。</p><div id="cell"></div><div class="row"><button id="follow">回目前佔位</button><button id="adopt">將此欄填回軌域</button></div></div></div>
+<h3>同一組正負號，三種尺度</h3>
+<div id="norm"></div>
+<p>對 p 而言，單卦指示函數的展開係數是 ±1/64，量子態在正交歸一基中的振幅是 ±1/8。兩者相差 8 倍。前者沿用均勻平均的內積，後者用向量內積。</p>
+<div class="box"><div class="apart"><b>當前狀態的 Walsh 振幅</b><button id="csv">匯出全部係數 CSV</button></div>
+<canvas id="spec" width="960" height="168" style="margin-top:12px" aria-label="當前 Walsh 振幅的實部與虛部"></canvas><div id="specinfo" class="note"></div></div>
+<details><summary>為何能夠完美還原？固定電子數會不會被改變？</summary>
+<p>若 s 與 t 不同，選一個兩者相異的位置，把所有 x 按該位翻轉配對。每一對在 χ<sub>s</sub>(x)χ<sub>t</sub>(x) 中一正一負，總和為零。相同時每項為 1，總和 D。因此 U = W/√D 滿足 U†U = I，此處 U 也等於自己的反矩陣。</p>
+<p>k 電子的子空間只有 C(m,k) 維。完整 U 通常會混合不同佔位重量，所以不能從 64 階矩陣任取 15 列、15 欄就稱為 p² 的酉變換。這裡在完整空間被動換基，粒子數算符也變成 U N̂ U†。反變換後仍只在原本的 k 電子層上。Walsh 座標的下標不是新的電子佔位。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="liti-yi-cube.html">可以轉的立體易</a>第六節：上卦、下卦各查一張 8 × 8 小表，相乘就是這張 64 × 64 的大表。</li><li><a href="walsh-64.html">點一卦</a>第五節：直著用算係數，橫著用加回來，寫的就是這裡的正反變換。</li></ul></aside>
+</section>
+<section id="physics"><div class="kicker">05　／　矩陣力學</div><h2>一條爻翻轉時，費米子還帶著一個符號</h2>
+<p>給 m 個自旋軌域固定順序。所有佔位圖對應費米 Fock 空間的一組基。用 |x⟩ 表示一個 Slater 行列式，按照編號由小到大寫出產生算符。</p>
+<div class="eq">|x⟩ = (a₁†)<sup>x₁</sup> ⋯ (a<sub>m</sub>†)<sup>xₘ</sup> |真空⟩　　n̂<sub>j</sub> = a<sub>j</sub>† a<sub>j</sub> = (I − Z<sub>j</sub>)/2</div>
+<p>Z<sub>j</sub> 在每張圖上的對角值，恰好是單爻的 Walsh 函數 (−1)<sup>xⱼ</sup>。要在第 j 位拿走電子，先檢查它有沒有被佔用，再乘上前面所有佔位的奇偶號。</p>
+<div class="eq">a<sub>j</sub>|x⟩ = x<sub>j</sub> χ<sub>{1,…,j−1}</sub>(x) |x ⊕ e<sub>j</sub>⟩</div>
+<div class="box"><div class="apart"><b>試算一次產生或湮滅</b><label>位置　<select id="opj"></select></label></div><div id="opval"></div></div>
+<aside>這是 Walsh 基與費米算符之間最直接的交會。前綴的奇偶符號就是 Jordan–Wigner 表示裡的一串 Z。若只翻轉爻位，便少了費米子交換所需的負號。</aside>
+<details><summary>從 2 × 2 小矩陣組裝出完整算符</summary>
+<div class="eq">Z = <span class="mat"><span>1</span><span>0</span><span>0</span><span>−1</span></span>　 b = |0⟩⟨1| = <span class="mat"><span>0</span><span>1</span><span>0</span><span>0</span></span></div>
+<div class="eq">a<sub>j</sub> = (∏<sub>ℓ&lt;j</sub> Z<sub>ℓ</sub>) b<sub>j</sub>　　a<sub>j</sub>† = (a<sub>j</sub>)†</div>
+<p>下標表示作用的位，其他位放單位矩陣。第 1 位權重最低，實作張量積時放最右端。bZ = −Zb，因此不同位置的湮滅算符互相反對易，且 {aᵢ,aⱼ†} = δᵢⱼ I。這種乘法與前面用來計數的普通交換多項式不同。</p>
+<p>例如同一張圖上有第 1、2 位的電子，先清空第 1 位、再清空第 2 位得到正號。反過來先清空第 2 位，它跨過第 1 位，最後就得到負號。</p></details>
+<details><summary>直接把一張卦圖寫成量子矩陣</summary>
+<p>對單一佔位 x，投影矩陣可以從每一爻的 Z 算符直接組合。每一因子留下與該爻相符的基向量，整個乘積只留下 |x⟩。</p>
+<div class="eq">|x⟩⟨x| = ∏ⱼ [I + (−1)<sup>xⱼ</sup>Zⱼ] / 2ᵐ<br>= 2⁻ᵐ ∑<sub>S</sub> χ<sub>S</sub>(x) Z<sub>S</sub>，　Z<sub>S</sub> = ∏<sub>j∈S</sub> Zⱼ</div>
+<p>對氧的代表佔位 111100，前四個因子是 I − Zⱼ，後兩個是 I + Zⱼ，總乘積除以 64。展開的 64 個係數正是大壯卦的 Walsh 函數展開係數。一般疊加態的密度矩陣還包含 |x⟩⟨y| 等非對角項。</p></details>
+<h3>真正的矩陣例子　／　屯與解的相對相位</h3>
+<p>另外取 p² 的兩個基向量，只用前兩個空間軌域 a、b。這是固定兩電子的示範。點下方按鈕，前面各節也會切換到同一組複數振幅。</p>
+<div class="pair">
+<figure><div class="symbols"><div id="tun"></div><div><b>A　屯　100010</b><br> a↑　b↓　c 空<br><span class="math">a₁† a₅† |真空⟩</span></div></div></figure>
+<figure><div class="symbols"><div id="jie"></div><div><b>B　解　010100</b><br> a↓　b↑　c 空<br><span class="math">a₂† a₄† |真空⟩</span></div></div></figure>
+</div>
+<div class="eq">|ψ⟩ = (|A⟩ + e<sup>iφ</sup>|B⟩) / √2　　 Ŝ² / ℏ² = <span class="mat"><span>1</span><span>−1</span><span>−1</span><span>1</span></span> <small>限於 A、B 子空間</small></div>
+<div class="box"><div class="row controls"><button id="p0">相加　0°</button><button id="p90">相差　90°</button><button id="p180">相減　180°</button></div>
+<div class="phaseRow" style="margin:14px 0"><label for="phase">相位 φ</label><input id="phase" type="range" min="0" max="360" step="1" value="0"><output id="phout"></output></div>
+<div id="spinres"></div>
+<p class="note">綠色是單重態機率，朱紅色是三重態機率。這個例子只改相位，量到兩張佔位圖的機率一直各為 1/2。</p></div>
+<details><summary>為什麼是相加得到單重態？從升降算符推一遍</summary>
+<p>採用 ↑ 全在前的排序，B = a†<sub>b↑</sub>a†<sub>a↓</sub>|真空⟩ = −a†<sub>a↓</sub>a†<sub>b↑</sub>|真空⟩。因此 B 和按空間軌域 a、b 寫出的第二個自旋乘積態差一個負號。這就解釋了與常見課本寫法的表面差異。</p>
+<p>用 ℏ 作單位，令 L 為空間軌域數。S₊ = ∑ᵢ aᵢ† a<sub>i+L</sub>，S₋ = S₊†，S<sub>z</sub> = (N↑ − N↓)/2。對 A、B 施 S₊ 分別得到 |110000⟩ 和 −|110000⟩。再施 S₋ 得到 A − B 與 B − A。因為這兩態的 S<sub>z</sub> 都是零，S² = S₋S₊ + S<sub>z</sub>² + S<sub>z</sub> 就給出上面的矩陣。</p>
+<p>特徵向量 (1,1)/√2 與 (1,−1)/√2 的特徵值為 0 與 2，對應 S(S+1) 中的 S = 0、1。此處只用 S² 來分辨總自旋，沒有把這兩張圖當作碳的完整原子能譜。</p></details>
+<h3>同一個 S²，換基後長什麼樣？</h3>
+<div class="pair"><figure><canvas id="s2a" width="384" height="384" aria-label="佔位基底的自旋平方矩陣"></canvas><figcaption>佔位基　S² / ℏ²，64 × 64</figcaption></figure><figure><canvas id="s2b" width="384" height="384" aria-label="Walsh 基底的自旋平方矩陣"></canvas><figcaption>Walsh 基　U(S² / ℏ²)U†，64 × 64</figcaption></figure></div>
+<p class="note">兩張圖固定取完整 p 空間，綠正、朱負、白零，共用同一色階。程式用費米升降算符逐欄生成左圖，再對兩軸做 Walsh 變換。右圖的座標已改變，算符的特徵值仍相同。</p>
+<div id="trace" class="eq"></div>
+<h3>回到碳，15 張圖怎樣分家？</h3>
+<p>碳的 2p² 在展開式裡是 15t²。先看自旋投影 M<sub>S</sub>。兩顆都朝上有 C(3,2) = 3 種，一上一下有 3 × 3 = 9 種，兩顆都朝下也有 3 種。</p>
+<p>每個三重態都要各取一個 M<sub>S</sub> = +1、0、−1 分量。於是有 3 組三重態，佔 3 × 3 = 9 維。中間那一層還剩 9 − 3 = 6 維，都是單重態。屯與解的相加、相減正好示範中間那層怎麼換基。</p>
+<div class="eq">C(6,2) = 15 = <b>9</b> + 6 = <b>9</b> + 5 + 1<br>p²　⟶　³P（9）＋ ¹D（5）＋ ¹S（1）</div>
+<details><summary>還要哪一個算符，才能把 6 分成 5 與 1？</summary>
+<p>還要總軌道角動量 L²。取 a、b、c 的軌道磁量子數為 −1、0、1。兩顆同向時只能選不同軌域，所以 M<sub>L</sub> = −1、0、1 各一次，得到 L = 1 的 ³P。</p>
+<p>在 M<sub>S</sub> = 0 層，(u⁻¹ + 1 + u)² 的係數為 1、2、3、2、1，對應 M<sub>L</sub> = −2 到 +2。扣掉 ³P 的 0、1、1、1、0，還有 1、1、2、1、1。取走一整列 L = 2 的五個分量，剩下 M<sub>L</sub> = 0 一個，故為 ¹D 與 ¹S。這裡採用 LS 耦合的分類，尚未討論精細結構。</p>
+</details>
+<div class="box"><div class="apart"><b id="sectorTitle"></b><button id="carbon">切換到碳 2p²</button></div>
+<table><thead><tr><th>總自旋 S</th><th>每組維數</th><th>組數</th><th>合計維數</th></tr></thead><tbody id="sector"></tbody></table>
+<div id="sectorSum" class="math"></div><p class="note">此表隨上方副殼層與電子數變動，統計該層的所有自旋子空間。它和目前這一個向量落在哪裡是兩個不同的問題。</p>
+<details><summary>直接用二項式係數求每種總自旋的組數</summary><p>有 q 個空間軌域、k 顆電子時，投影 M 的圖數是 d(M) = C(q,k/2 + M) C(q,k/2 − M)。每一組總自旋 S 都在 −S 到 +S 間各貢獻一次。因此總自旋恰為 S 的組數是 d(S) − d(S+1)，再乘上 2S+1 得維數。超出範圍的組合數取零。</p></details></div>
+<h3>最後才放入能量</h3>
+<p>令 c 是佔位振幅，d = Uc 是 Walsh 振幅。對任何厄米矩陣 H，只要同時變換狀態與算符，特徵值方程與期望值就能原樣保留。</p>
+<p>在固定 k 電子數時，從佔位基選出所有恰有 k 個陽爻的欄，組成矩陣 R。守恆粒子數的 H 在這一層寫作 R†HR。換到 Walsh 座標後改選 UR，得到 (UR)†(UHU†)(UR) = R†HR。這便把展開式裡的 C(m,k) 變成實際求解的矩陣階數。</p>
+<div class="eq">Hc = Ec　⇔　(UHU†)d = Ed<br>c† Hc = d† (UHU†) d</div>
+<p>例如在剛才的兩態子空間，取示範模型 H = E₀ I − J S²/ℏ²，單重態與三重態的能量分別是 E₀、E₀ − 2J。J 的數值與正負要由物理決定。這個例子說明非對角矩陣怎樣讓相位影響能量。</p>
+<details><summary>如何接回第一游離能與一般多電子哈密頓量？</summary>
+<p>對固定原子核，在選定的有限正交自旋軌域基底中，常見的一體與二體形式為</p>
+<div class="eq">Ĥ = ∑ᵢⱼ hᵢⱼ aᵢ†aⱼ + ½ ∑ᵢⱼₖₗ Vᵢⱼₖₗ aᵢ†aⱼ†aₗaₖ</div>
+<p>此處 V 用未反對稱化的二體積分。h 包含動能、核吸引等。把 H 分別限制在 N 與 N−1 電子子空間，取基態能量之差 I₁ = E₀(N−1) − E₀(N)，自由電子的能量零點取在無限遠。</p>
+<p>若已有每張圖的經驗能量 E(x)，可把對角模型寫為 ∑<sub>S</sub> Ê(S) ∏<sub>j∈S</sub> Zⱼ，其中 Ê(S) = D⁻¹∑ₓ E(x)χ<sub>S</sub>(x)。這精確重寫給定的對角表，並不自動補出不同圖之間的耦合。精確原子計算還涉及軌域選擇、電子關聯與近似誤差。</p></details>
+<aside class="src"><b>回到原來的課文</b><ul><li><a href="hexagram-1-carbon.html#s8">第一課第七節</a>：也拿屯和解排成 2 × 2 矩陣，算出 J − K 和 J ＋ K。<b>那裡相加是三重態，這裡相減才是。</b>兩邊都對，只是兩顆電子寫下的先後不同，其中一卦差一個負號。上面的示範模型取 E₀ ＝ J ＋ K，再把式中的 J 換成第一課的 K，就得到單重態 J ＋ K、三重態 J ＋ K − 2K ＝ J − K，和第一課相同。</li><li><a href="hexagram-1-carbon.html#s10">第一課第九節</a>和<a href="hexagram-2-nitrogen.html#s10">第二課第九節</a>：碳分成 9、5、1，氮分成 4、10、6，從矩陣一步步算出來。</li><li><a href="hexagram-3-symmetry.html#s10">第三課第九節</a>：翻自旋翻兩次，奇數顆電子會多出一個負號。</li><li><a href="walsh-64.html#mb">點一卦第十一節</a>和<a href="walsh-64.html#so">第十二節</a>：兩顆電子互相佔位、座位緊鬆，怎樣補進游離能。</li><li><a href="ionization-step-by-step.html">118 個元素的第一、第二游離能</a>：能量那一步用實測定尺，逐步算給你看。</li></ul></aside>
+</section>
+<section id="back"><div class="kicker">06　／　反變換</div><h2>走回第一張軌域圖</h2>
+<div class="dark" id="proof"></div>
+<div class="row controls" style="margin-top:16px"><button id="again" class="primary">用還原結果重畫軌域</button><button id="oxygen">回到氧原子</button></div>
+<h3>殊途同歸，絕招同路</h3>
+<p>帶標記的多項式記錄每一張圖的振幅。爻位把每張圖排成二進位索引。Walsh 基把它們改寫成一組奇偶問題的答案。矩陣力學則讓我們對這些振幅施加算符，計算可以測量的量。</p>
+<aside><b>閉環成立的條件</b>　保留每一位、每一項的複數振幅，並在換基時連算符一起換。只有總數的二項式係數、只剩機率的卦圖、或尚未指定作用規則的矩陣，都少了部分資訊。這個閉環證明的是表示之間的可逆性，物理定律仍須獨立給定和檢驗。</aside>
+</section></main>
+<footer><b>閱讀與核對</b><ol>
+<li><a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/3-4-electronic-structure-of-atoms-electron-configurations">OpenStax, Chemistry: Atoms First 2e, §3.4</a>　電子組態與軌域填入規則。圖與互動算例均重新繪製。</li>
+<li><a href="https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=text&amp;element=63">NIST　Eu</a>　銪的基態組態。</li>
+<li><a href="https://zh.wikisource.org/wiki/朱子語類/075">《朱子語類》卷七十五</a>　太極、兩儀、四象、八卦。爻位對自旋軌域是本課採用的現代約定。</li>
+<li><a href="https://people.csail.mit.edu/ronitt/COURSE/S22/NOTES/lec15-scribe.pdf">MIT 6.842　布林立方體的傅立葉分析</a>　／　<a href="https://eu-de.quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm">IBM Quantum　Hadamard 張量積</a>。</li>
+<li><a href="https://quantumai.google/openfermion/tutorials/jordan_wigner_and_bravyi_kitaev_transforms">Google Quantum AI　OpenFermion</a>　佔位表象與 Jordan–Wigner 轉換。自旋矩陣由文中升降算符直接推得。</li>
+<li><a href="https://scilearn.sydney.edu.au/fychemistry/chem2915/workshop_1_3.pdf">University of Sydney　CHEM2915</a>　p² 的原子項與 15 個微觀態。</li>
+<li><a href="https://buare.github.io/binomial-yao-orbitals/">Chi-Tsung Chen（buare）與 Claude 協作的《從二項式到週期表》</a>　延伸閱讀。卦序與係數規範沿用原有〈六十四卦 Walsh 完整係數矩陣〉。</li></ol>
+<p>所有計算均在本頁執行，不用連線也能算；站內課文和外部延伸閱讀需連線。　<a href="#fill">回到起點 ↑</a></p>
+<p>講義由作者與 ChatGPT（OpenAI 的 AI 模型）完成。站內連結與獨立核對由 Claude（Anthropic 的 AI 模型）協助。</p></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), set=(id,h)=>$(id).innerHTML=h, seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)), entries=[["乾",63],["坤",0],["屯",17],["蒙",34],["需",23],["訟",58],["師",2],["比",16],["小畜",55],["履",59],["泰",7],["否",56],["同人",61],["大有",47],["謙",4],["豫",8],["隨",25],["蠱",38],["臨",3],["觀",48],["噬嗑",41],["賁",37],["剝",32],["復",1],["無妄",57],["大畜",39],["頤",33],["大過",30],["坎",18],["離",45],["咸",28],["恆",14],["遯",60],["大壯",15],["晉",40],["明夷",5],["家人",53],["睽",43],["蹇",20],["解",10],["損",35],["益",49],["夬",31],["姤",62],["萃",24],["升",6],["困",26],["井",22],["革",29],["鼎",46],["震",9],["艮",36],["漸",52],["歸妹",11],["豐",13],["旅",44],["巽",54],["兌",27],["渙",50],["節",19],["中孚",51],["小過",12],["既濟",21],["未濟",42]];
+const hx=[];entries.forEach(([name,k],i)=>hx[k]={name,num:i+1});
+const kinds=['s','p','d','f'], Ls=[1,3,5,7], trig=['坤','震','坎','兌','艮','巽','離','乾'],colors=['#006a61','#ae4024'];
+const names='氫氦鋰鈹硼碳氮氧氟氖鈉鎂鋁矽磷硫氯氬鉀鈣鈧鈦釩鉻錳鐵鈷鎳銅鋅鎵鍺砷硒溴氪',els='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+function bit(x,j){return (x>>j)&1}
+function pop(x){let n=0;while(x){x&=x-1;n++}return n}
+function C(n,k){if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return Math.round(a)}
+const parity=(x,s)=>pop(x&s)%2?-1:1,sign=v=>v===1?'+1':'−1',clean=(v,d=6)=>Math.abs(v)<1e-10?'0':String(+v.toFixed(d)).replace('-','−'),ind=(m,x)=>seq(m,i=>bit(x,i)).join(''),sub=n=>String(n).split('').map(t=>'₀₁₂₃₄₅₆₇₈₉'[t]).join(''),sup=n=>String(n).split('').map(t=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[t]).join('');
+function cz(a,b,d=5){return Math.abs(b)<1e-10?clean(a,d):((Math.abs(a)<1e-10?'':clean(a,d)+(b>0?' + ':' − '))+(Math.abs(a)<1e-10&&b<0?'−':'')+clean(Math.abs(b),d)+'i')}
+function config(z){
+ if(z===63)return ['[Xe] 4f⁷ 6s²','4f',7];
+ let n=z,list=[],last;
+ for(let orbital of ['1s','2s','2p','3s','3p','4s','3d','4p']){
+ let f=Math.min(n,2*Ls[kinds.indexOf(orbital[1])]);if(orbital==='4s'&&[24,29].includes(z))f=1;
+ if(f){list.push(orbital+sup(f));n-=f;last=[orbital,f]}}
+ return [list.join(' '),...last]
+}
+let orb='2p',L=3,m=6,D=64,x=15,s=3,col=15,atom=8,mix=false,phi=0,re,im,dr,di,rr,ri,err,unit,base,spinCheck;
+function size(o){orb=o;L=Ls[kinds.indexOf(o[1])];m=L*2;D=1<<m;s&=D-1;col&=D-1}
+function chooseAtom(z){atom=z;let [_,o,k]=config(z);size(o);assign((1<<k)-1)}
+function assign(a){mix=false;x=a;col=x;render()}
+function chooseSub(i){atom=0;let k=Math.min(pop(x),Ls[i]*2);size(['1s','2p','3d','4f'][i]);assign((1<<k)-1)}
+function custom(a){atom=0;assign(a)}
+function demo(p){let top=$('phase').getBoundingClientRect().top,focus=top>0&&top<innerHeight;atom=0;size('2p');x=17;col=x;mix=true;phi=p;render();if(focus)scrollBy(0,$('phase').getBoundingClientRect().top-top)}
+function states(){return mix?[[17,Math.SQRT1_2,0],[10,Math.cos(phi*Math.PI/180)*Math.SQRT1_2,Math.sin(phi*Math.PI/180)*Math.SQRT1_2]]:[[x,1,0]]}
+function had(a){for(let b=1;b<a.length;b*=2)for(let i=0;i<a.length;i+=2*b)for(let j=i;j<i+b;j++){let u=a[j],v=a[j+b];a[j]=u+v;a[j+b]=u-v}let h=Math.sqrt(a.length);for(let i=0;i<a.length;i++)a[i]/=h;return a}
+function vectors(){re=new Float64Array(D);im=new Float64Array(D);for(let [a,b,c] of states()){re[a]=b;im[a]=c}dr=had(re.slice());di=had(im.slice());rr=had(dr.slice());ri=had(di.slice());err=unit=0;
+ for(let i=0;i<D;i++){err=Math.max(err,Math.hypot(rr[i]-re[i],ri[i]-im[i]));unit+=dr[i]**2+di[i]**2}}
+const btn=(t,data,hit)=>'<button data-v="'+data+'" aria-pressed="'+hit+'">'+t+'</button>';
+function label(z){return z===63?'63　銪 Eu':z+'　'+names[z-1]+' '+els[z-1]}
+set('atom','<option value="0" disabled>自由填入或疊加態</option>'+[...seq(36,i=>i+1),63].map(z=>'<option value="'+z+'">'+label(z)+'</option>').join(''));
+function bind(id,f){$(id).onclick=e=>{let a=e.target.closest('[data-v]');if(a)f(+a.dataset.v)}}
+$('atom').onchange=e=>chooseAtom(+e.target.value);bind('preset',chooseAtom);bind('sub',chooseSub);bind('bars',k=>custom((1<<k)-1));
+$('less').onclick=()=>custom((1<<(pop(x)-1))-1);$('more').onclick=()=>custom((1<<(pop(x)+1))-1);$('reset').onclick=()=>custom((1<<pop(x))-1);$('mix').onclick=()=>mix?chooseAtom(8):demo(0);
+function orbitals(a){
+ return '<div class="slots" style="--r:'+L+'">'+seq(L,j=>'<div class="slot"><small>'+('abcdefg'[j])+'</small><div class="orb">'+[j,j+L].map(i=>'<button data-v="'+i+'" aria-label="位置 '+(i+1)+(i<L?' 上自旋':' 下自旋')+'" aria-pressed="'+!!bit(a,i)+'" class="'+(bit(a,i)?'on ':'')+(i<L?'':'down')+'">'+(bit(a,i)?(i<L?'↑':'↓'):'·')+'</button>').join('')+'</div><small>'+(j+1)+' / '+(j+1+L)+'</small></div>').join('')+'</div>'
+}
+function drawFill(){let k=pop(x);$('atom').value=atom;
+set('preset',[1,6,7,8,15,16,24,26,29,63].map(z=>btn(z===63?'銪':names[z-1],z,z===atom)).join(''));
+set('config',atom?'<b>'+label(atom)+'</b>　<span class="math">'+config(atom)[0]+'</span>'+([24,29].includes(atom)?'　<span class="pill">遞建例外</span>':''):'<b>'+(mix?'p² 雙態示範':'自由填入')+'</b>　'+orb+sup(k)+'　<small>只追蹤這一個副殼層</small>');
+set('sub',kinds.map((a,i)=>btn(a,i,L===Ls[i])).join(''));$('less').disabled=k===0;$('more').disabled=k===m;
+set('orbit',mix?'<div class="pair"><div>屯 A'+orbitals(17)+'</div><div>解 B'+orbitals(10)+'</div></div>':orbitals(x));
+let u=x&((1<<L)-1),v=x>>L,n=pop(u&v),single=k-2*n;
+ set('instant','<div class="quick">'+states().map(([a])=>'<div class="chain"><span class="math">'+mon(a)+'</span> ↔ <span class="mono">'+ind(m,a)+'</span> ↔ '+chunks(L).map(js=>{let b=js.reduce((t,j,i)=>t+(bit(a,j)<<i),0);return '<div class="gwrap">'+gua(b,js.length)+'<b>'+(js.length===6?hx[b].name:ind(2,b))+'</b></div>'}).join(' × ')+'</div>').join('<span>與</span>')+'</div>');
+set('stateTitle','<div class="apart"><b>'+orb+sup(k)+'　'+(mix?'兩張圖各佔 ½':'單佔 '+single+' 格，雙佔 '+n+' 格')+'</b><span class="mono">'+states().map(([a])=>ind(m,a)).join(' ／ ')+'</span></div><p class="note">'+(mix?'相對相位 '+phi+'°。點任一軌域會離開疊加示範，從該張圖修改。':'框內左側是 ↑，右側是 ↓。下方為位置編號。點空位可加電子，點箭頭可移除。＋／− 按鈕會依標準順序重填。')+'</p>');
+$('mix').textContent=mix?'離開疊加，回氧原子':'試看兩卦疊加';
+}
+$('orbit').onclick=e=>{let b=e.target.closest('button');if(!b)return;let a=mix&&b.closest('.slots')===$('orbit').querySelectorAll('.slots')[1]?10:x;custom(a^(1<<Number(b.dataset.v)))};
+function mon(a){return seq(m,i=>bit(a,i)?'z'+sub(i+1):'').join('')||'1'}
+function drawPoly(){
+ set('pwalk',seq(6,j=>{let k=j+1,a=(1<<k)-1;return '<tr class="'+(m===6&&!mix&&x===a?'hi':'')+'"><td><button data-v="'+(5+j)+'">'+names[4+j]+'</button></td><td class="tinyorb">'+seq(3,i=>bit(a,i+3)?'↑↓':bit(a,i)?'↑':'·').join(' ｜ ')+'</td><td>'+seq(k,i=>'z'+sub(i+1)).join('')+'</td><td>'+C(6,k)+'</td><td>'+ind(6,a)+' '+hx[a].name+'</td></tr>'}).join(''));
+
+ const k=pop(x),u=pop(x&((1<<L)-1)),v=k-u,n=pop(x&(x>>L)&((1<<L)-1)),terms=seq(m+1,j=>C(m,j));
+ set('tagged','<div class="smallcaps">所有候選圖　／　各自帶標記</div><div class="math">'+(m<=6?seq(m,i=>'(1+z'+sub(i+1)+')').join(' '):'(1+z₁)(1+z₂) ⋯ (1+z'+sub(m)+')')+'　共 '+D+' 項</div><hr style="border:0;border-top:1px solid var(--line)"><div class="smallcaps">目前選出的狀態多項式</div><div class="math"><strong>P<sub>c</sub>(z) = '+(mix?'('+mon(17)+' + e<sup>i·'+phi+'°</sup> '+mon(10)+') / √2':mon(x))+'</strong></div><div class="note">'+(mix?'兩項分別記錄屯與解。':'從每個括號選 1 或 z。這次選中的位置為 '+(seq(m,i=>bit(x,i)?i+1:null).filter(Boolean).join('、')||'空集合')+'。')+'</div>');
+ set('binomial','(1+t)'+sup(m)+' = '+terms.map((a,i)=>'<span class="'+(i===k?'pill':'')+'">'+(a===1&&i?'':a)+(i?'t'+(i===1?'':sup(i)):'')+'</span>').join(' + '));
+ set('bars',terms.map((a,i)=>'<button class="'+(i===k?'active':'')+'" data-v="'+i+'" title="'+a+' 種"><span class="'+(a>99?'tagnum':'')+'">'+a+'</span><i style="height:'+85*a/Math.max(...terms)+'px"></i>'+i+'</button>').join(''));
+ set('binread','<b>'+orb+sup(k)+'　C('+m+', '+k+') = '+terms[k]+' 種</b>　'+(k===0||k===m?'這一層只有一張圖。':mix?'本次在其中選了兩張做疊加。':'畫面選了其中一張。'));
+ const N=C(L,n)*C(L-n,u-n)*C(L-u,v-n);
+ set('spinpoly','(1 + u + v + wuv)'+sup(L)+'　取 u'+sup(u)+'v'+sup(v)+'w'+sup(n)+' 的係數為 '+N+'。<br><small>先選雙佔，再挑單獨 ↑ 和單獨 ↓。共有 C('+L+','+n+') × C('+(L-n)+','+(u-n)+') × C('+(L-u)+','+(v-n)+') 種。</small>')
+}
+function gua(a,n=6){return '<span class="gua" role="img" aria-label="由下往上 '+ind(n,a)+'">'+seq(n,i=>'<i class="'+(bit(a,n-i-1)?'':'yin')+'"></i>').join('')+'</span>'}
+function chunks(l){let a=[],i=0;while(i<l){let n=l-i>=3?3:1;let ar=seq(n,j=>i+j);a.push([...ar,...ar.map(t=>t+l)]);i+=n}return a}
+function regroup(a){return chunks(L).map(js=>{let b=js.reduce((v,j,i)=>v+(bit(a,j)<<i),0),n=js.length;return '<div class="gwrap">'+gua(b,n)+'<b>'+(n===6?hx[b].name+'卦':'四象 '+ind(2,b))+'</b>'+(n===6?'<span>文王序 '+hx[b].num+' · 下'+trig[b&7]+'上'+trig[b>>3]+'</span>':'')+'<span class="mono">'+ind(n,b)+'</span><small>位 '+js.map(t=>t+1).join('、')+'</small></div>'}).join('<span>×</span>')}
+set('tree',[['太極',0],['兩儀',1],['四象',2],['八卦',3],['六十四卦',6]].map(([n,i])=>'<div><b>'+n+'</b><div style="height:70px;display:flex;align-items:center">'+(i?gua([0,1,1,5,0,0,21][i],i):'<span style="font:38px Georgia">○</span>')+'</div><small>'+i+' 位 · '+(1<<i)+' 種</small></div>').join('<span>→</span>'));
+set('all',seq(64,i=>'<button data-v="'+i+'" title="文王序 '+hx[i].num+'　'+ind(6,i)+'">'+gua(i)+hx[i].name+'</button>').join(''));
+bind('pwalk',i=>{chooseAtom(i);location.hash='fill'});bind('all',i=>{size('2p');custom(i);location.hash='fill'});
+function drawYi(){
+ set('guaView',states().map(([a])=>'<div class="multi">'+regroup(a)+'</div><p style="text-align:center"><span class="mono">'+ind(m,a)+'</span>　索引 '+a+'　'+(m===6?'初爻在左，讀圖由下而上':'全局依 ↑ 後接 ↓ 排序')+'</p>').join('<hr>')+'<p class="note">索引 x = x₁ + 2x₂ + 4x₃ + ⋯，初爻權重為 1。文王卦序只用來查名。分組圖標有全局位號，合併時按編號放回。</p>');
+ set('blocks',Ls.map((l,i)=>'<tr class="'+(l===L?'hi':'')+'"><td>'+kinds[i]+'</td><td>'+2*l+'</td><td>'+['四象','八卦 × 八卦','六爻卦 × 四象 × 四象','六爻卦 × 六爻卦 × 四象'][i]+'</td><td>'+['4','8² = 64','64 × 4² = 1,024','64² × 4 = 16,384'][i]+'</td></tr>').join(''));
+ [...$('all').children].forEach((b,i)=>b.className=m!==6?'':states().some(t=>t[0]===i)?'live':pop(i)===pop(x)?'same':'')
+}
+function drawBasis(){
+ set('mask',seq(m,i=>'<button data-v="'+i+'" aria-pressed="'+!!bit(s,i)+'"><span>位 '+(i+1)+'</span>'+(bit(s,i)?'−1':'+1')+'</button>').join(''));
+ set('parity','<p>選位 s = <span class="mono">'+ind(m,s)+'</span>　索引 '+s+'</p>'+states().map(([a])=>'<div class="math">x = '+ind(m,a)+'　相交 '+pop(a&s)+' 位　χ = <b class="'+(parity(a,s)<0?'red':'plus')+'">'+sign(parity(a,s))+'</b></div>').join('')+'<p>帶入目前振幅後，P<sub>c</sub> 的取值為 <strong>'+cz(dr[s]*Math.sqrt(D),di[s]*Math.sqrt(D))+'</strong>。</p>');
+ let r=pop(s),k=pop(x),sum=seq(k+1,j=>(j%2?-1:1)*C(r,j)*C(m-r,k-j)).reduce((a,b)=>a+b,0);
+ set('kraw','目前 m = '+m+'，k = '+k+'，r = '+r+'。同一層共有 '+C(m,k)+' 張圖，正號 '+((C(m,k)+sum)/2)+' 張，負號 '+((C(m,k)-sum)/2)+' 張，總和為 <b>'+sum+'</b>。')
+}
+bind('mask',i=>inspect(s^(1<<i),col));$('full').onclick=()=>inspect(D-1,col);$('empty').onclick=()=>inspect(0,col);$('two').onclick=()=>inspect(3,col);
+function windowData(){let n=Math.min(64,D);return [n,s-s%n,col-col%n]}
+function drawMatrix(){
+ let [n,r,c]=windowData(),a=$('wm'),g=a.getContext('2d'),h=512/n;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=colors[pop((i+r)&(j+c))%2];g.fillRect(j*h,i*h,h,h)}
+ g.fillStyle='#ffdc7766';g.fillRect(0,(s-r)*h,512,h);g.fillRect((col-c)*h,0,h,512);g.strokeStyle='#ffe083';g.lineWidth=2;g.strokeRect((col-c)*h+1,(s-r)*h+1,h-2,h-2);
+ set('wcaption','<b class="plus">■ +1</b>　<b class="minus">■ −1</b>　金框為選取格。<br>完整 '+D+' × '+D+'，顯示列 '+r+'–'+(r+n-1)+'、欄 '+c+'–'+(c+n-1)+'。'+(D>64?'調整索引可換區塊。':''));
+ $('ri').max=$('ci').max=D-1;$('ri').value=s;$('ci').value=col;
+ set('cell','<div class="nbox mono">s　'+ind(m,s)+'<br>x　'+ind(m,col)+(m===6?'　'+hx[col].name:'')+'</div><p>W['+s+', '+col+'] = <b>'+sign(parity(s,col))+'</b>　共有 '+pop(s&col)+' 位重合。</p>');
+ const hD=Math.sqrt(D);
+ set('norm','<table><thead><tr><th>當前狀態，第 '+s+' 列</th><th>定義</th><th>值</th></tr></thead><tbody>'+[['正負加總','Wc',hD],['函數展開','Wc / '+D,1/hD],['歸一振幅','Uc = Wc / '+hD,1]].map(([a,b,v])=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+cz(dr[s]*v,di[s]*v,8)+'</td></tr>').join('')+'</tbody></table>');
+ let k=$('spec').getContext('2d'),dx=960/n,mx=(mix?Math.SQRT2:1)/hD;k.fillStyle='#fffef9';k.fillRect(0,0,960,168);k.fillStyle='#a4b5ae';k.fillRect(0,83,960,2);
+ for(let j=0;j<n;j++){if(j+r===s){k.fillStyle='#ffda8577';k.fillRect(j*dx,0,dx,168)}[dr,di].forEach((v,i)=>{k.fillStyle=colors[i];k.fillRect(j*dx+dx*(i ? .51 : .07),84,.42*dx,-75*v[r+j]/mx)})}
+ set('specinfo','<b class="plus">■ 實部</b>　<b class="minus">■ 虛部</b>　列 '+r+'–'+(r+n-1)+'，中線為 0，黃底是選取列。全部 '+D+' 項中，非零振幅有 '+dr.reduce((v,t,i)=>v+(Math.hypot(t,di[i])>1e-10),0)+' 項。')
+}
+function inspect(r,c){s=Math.max(0,Math.min(D-1,Math.round(r)||0));col=Math.max(0,Math.min(D-1,Math.round(c)||0));drawBasis();drawMatrix()}
+$('ri').onchange=e=>inspect(+e.target.value,col);$('ci').onchange=e=>inspect(s,+e.target.value);
+$('wm').onclick=e=>{let b=e.target.getBoundingClientRect(),[n,r,c]=windowData();inspect(r+Math.floor(n*(e.clientY-b.top)/b.height),c+Math.floor(n*(e.clientX-b.left)/b.width))};
+$('wm').onkeydown=e=>{let d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){e.preventDefault();inspect(s+d[0],col+d[1])}};
+$('follow').onclick=()=>inspect(s,x);$('adopt').onclick=()=>custom(col);
+$('csv').onclick=()=>{let a=['subshell,index,first_bit_first,c_real,c_imag,Wc_real,Wc_imag,Walsh_function_real,Walsh_function_imag,unitary_real,unitary_imag,restored_real,restored_imag'];for(let i=0;i<D;i++)a.push([orb,i,ind(m,i),re[i],im[i],dr[i]*Math.sqrt(D),di[i]*Math.sqrt(D),dr[i]/Math.sqrt(D),di[i]/Math.sqrt(D),dr[i],di[i],rr[i],ri[i]].join(','));let b=document.createElement('a');b.href=URL.createObjectURL(new Blob([a.join('\r\n')],{type:'text/csv'}));b.download='Walsh-'+orb+'-'+(mix?'phi'+phi:x)+'.csv';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)};
+function move(a,i,j){if(!bit(a,i)||bit(a,j))return null;let b=a^(1<<i);return [b^(1<<j),parity(a,(1<<i)-1)*parity(b,(1<<j)-1)]}
+function spinCol(a,l){
+ let z=pop(a&((1<<l)-1))-pop(a)/2,out=new Map([[a,z*z+z]]);
+ for(let i=0;i<l;i++){let t=move(a,i+l,i);if(!t)continue;
+ for(let j=0;j<l;j++){let u=move(t[0],j,j+l);if(u)out.set(u[0],(out.get(u[0])||0)+t[1]*u[1])}}return out
+}
+function dot(A,v){let y=new Float64Array(v.length);for(let i=0;i<v.length;i++)if(v[i])for(let j=0;j<v.length;j++)y[j]+=A[j][i]*v[i];return y}
+function mean(A,v){let y=dot(A,v);return v.reduce((a,t,i)=>a+t*y[i],0)}
+function matrixSpin(){
+ let A=seq(64,()=>new Float64Array(64));for(let i=0;i<64;i++)for(let [j,v] of spinCol(i,3))A[j][i]=v;
+ let B=A.map(row=>had(row.slice()));for(let i=0;i<64;i++){let col=had(Float64Array.from(B,row=>row[i]));for(let j=0;j<64;j++)B[j][i]=col[j]}
+ [A,B].forEach((M,index)=>{let g=$(index?'s2b':'s2a').getContext('2d');g.fillStyle='#fffef9';g.fillRect(0,0,384,384);for(let i=0;i<64;i++)for(let j=0;j<64;j++){let v=M[i][j];if(!v)continue;g.fillStyle=colors[+(v<0)];g.globalAlpha=Math.sqrt(Math.abs(v)/3.75);g.fillRect(j*6,i*6,6,6)}g.globalAlpha=1});
+ base=A;spinCheck=B;let trace=M=>M.reduce((v,row,i)=>v+row[i],0);
+ set('trace','Tr(S² / ℏ²) = '+trace(A)+'　　Tr(U S² U† / ℏ²) = '+trace(B)+'<div class="note">跡是對角線元素的總和。相似變換保留全部特徵值，兩圖的跡相同是其中一項可驗算的結果。</div>')
+}
+function drawOp(){
+ let j=+$('opj').value;
+ set('opval',states().map(([a,t,v])=>{let n=pop(a&((1<<j)-1)),b=a^(1<<j),op=bit(a,j)?'湮滅':'產生',other=bit(a,j)?'產生':'湮滅';return '<div class="nbox">對 |'+ind(m,a)+'⟩　'+op+'第 '+(j+1)+' 位的電子<br>前面有 '+n+' 顆，符號 '+sign((-1)**n)+'。得到 <b>'+sign((-1)**n)+' |'+ind(m,b)+'⟩</b>'+(m===6?'（'+hx[b].name+'）':'')+'，'+other+'作用為零。</div>'}).join('')+(mix?'<small>逐項顯示基向量上的作用，組合結果還須乘回各自的振幅。</small>':''))
+}
+$('opj').onchange=drawOp;
+for(let i of [0,90,180])$('p'+i).onclick=()=>demo(i);
+$('phase').oninput=e=>demo(+e.target.value);
+function spinResult(){
+ let t=phi*Math.PI/180,p=(1+Math.cos(t))/2,vr=new Float64Array(64),vi=vr.slice();vr[17]=Math.SQRT1_2;vr[10]=Math.cos(t)*Math.SQRT1_2;vi[10]=Math.sin(t)*Math.SQRT1_2;
+ let a=mean(base,vr)+mean(base,vi),b=mean(spinCheck,had(vr))+mean(spinCheck,had(vi));
+ $('phase').value=phi;set('phout',phi+'°');
+ for(let i of [0,90,180])$('p'+i).setAttribute('aria-pressed',mix&&phi===i);
+ set('spinres','<div class="note">'+(mix?'此疊加態已套用至全頁。':'此處先預覽 p² 雙態，點按鈕或拖動相位即可套用至全頁。')+'</div><div class="prob"><i style="width:'+100*p+'%"></i></div><div class="apart"><strong>單重態　'+clean(p*100,2)+'%</strong><b class="red">三重態　'+clean((1-p)*100,2)+'%</b></div><div class="math">⟨S²⟩ / ℏ² = 1 − cos φ = '+clean(a)+'</div><p class="note">直接以兩個 64 階矩陣計算，佔位基得到 '+clean(a)+'，Walsh 基得到 '+clean(b)+'。'+(p>1e-9&&p<1-1e-9?'此為期望值。單次測量仍只會得到 0 或 2（以 ℏ² 為單位）。':'目前是 S² 的特徵態。')+'</p>')
+}
+function drawProof(){
+ let vals=[],meanS=0;for(let i=0;i<D;i++)if(Math.hypot(rr[i],ri[i])>1e-10){vals.push([i,rr[i],ri[i]]);for(let [j,v] of spinCol(i,L))meanS+=v*(rr[i]*rr[j]+ri[i]*ri[j])}
+ let k=pop(x);
+ set('proof','<h3>本次實算　／　'+orb+sup(k)+'</h3><div class="note">完整空間 '+D+' 維　·　固定 '+k+' 顆電子的子空間 '+C(m,k)+' 維</div><div class="eq">c′ = U†(Uc)</div>'+vals.map(([a,t,v])=>'<div class="mono">('+cz(t,v,7)+') |'+ind(m,a)+'⟩ '+(m===6?hx[a].name:'')+'　↔　'+mon(a)+'</div>').join('')+'<p>∑ |dₛ|² = '+clean(unit,10)+'　　最大振幅誤差 '+(err===0?'0':err.toExponential(2))+'<br>此副殼層的 ⟨S²⟩ / ℏ² = '+clean(meanS)+'</p><strong>'+(err<1e-10?'已還原每一項，包括相對相位。':'誤差超過容許值。')+'</strong><p class="note">採快速 Walsh–Hadamard 變換，對實部和虛部分開運算。畫面只列出絕對值大於 10⁻¹⁰ 的還原振幅。</p>')
+}
+$('again').onclick=()=>{let a=[];for(let i=0;i<D;i++)if(Math.hypot(rr[i],ri[i])>1e-10)a.push(i);if(a.length===1)assign(a[0]);else demo((Math.round(Math.atan2(ri[10],rr[10])*180/Math.PI)+360)%360);location.hash='fill'};
+$('oxygen').onclick=()=>{chooseAtom(8);location.hash='fill'};
+function sectors(l,k){let count=z=>C(l,(k+z)/2)*C(l,(k-z)/2),a=[];for(let z=k%2;z<=Math.min(k,2*l-k);z+=2){let n=count(z)-count(z+2);a.push([z%2?z+'/2':z/2,z+1,n,n*(z+1)])}return a.reverse()}
+function decomposition(){let k=pop(x),a=sectors(L,k);set('sectorTitle',orb+sup(k)+' 全層的自旋分解');set('sector',a.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''));set('sectorSum','C('+m+','+k+') = '+C(m,k)+(a.length>1?' = '+a.map(v=>v[3]).join(' + '):''))}
+$('carbon').onclick=()=>{let top=$('sectorTitle').getBoundingClientRect().top;chooseAtom(6);scrollBy(0,$('sectorTitle').getBoundingClientRect().top-top)};
+function render(){decomposition();vectors();drawFill();drawPoly();drawYi();drawBasis();drawMatrix();if($('opj').options.length!==m){set('opj',seq(m,i=>'<option value="'+i+'">'+(i+1)+' · '+'abcdefg'[i%L]+(i<L?'↑':'↓')+'</option>').join(''));$('opj').value=Math.min(m-1,L)}drawOp();spinResult();drawProof()}
+set('tun',gua(17));set('jie',gua(10));matrixSpin();chooseAtom(8);
+const links=[...document.querySelectorAll('nav a')];function nav(){let a=links.filter(b=>$(b.hash.slice(1)).getBoundingClientRect().top<120).pop()||links[0];if(!a.classList.contains('now')){links.forEach(l=>l.classList.toggle('now',a===l));let bar=a.parentElement;if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=a.offsetLeft-bar.offsetLeft-bar.clientWidth/2+a.offsetWidth/2}}
+addEventListener('scroll',nav,{passive:true});nav()
+</script></body></html>

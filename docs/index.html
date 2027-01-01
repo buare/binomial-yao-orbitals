@@ -17,6 +17,8 @@ li a{font-size:1.12rem;font-weight:700}
 a{color:var(--link);text-underline-offset:.2em}
 a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .sub{color:var(--sub);font-size:.95rem}
+.map{margin:1.6rem 0 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--link)}
+.map a{font-size:1.2rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -24,6 +26,7 @@ a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 <h1>從二項式到週期表</h1>
 <p>點開就能看，不用下載，手機也可以。</p>
 <p class="sub" lang="en">Open in the browser, nothing to download. Electron Cells is in Chinese and English; the other pages are in Chinese only.</p>
+<div class="map"><a href="pages/orbitals-walsh.html">總綱領：殊途同歸，絕招同路</a><br>電子軌域 ⟷ 多項式 ⟷ 六十四卦 ⟷ Walsh 基 ⟷ Walsh 矩陣 ⟷ 矩陣力學，再走回軌域。一頁串起全站，每一段都連回原來的課文。第一次來，可以先讀下面的第零課。</div>
 <ul>
 <li><a href="pages/lesson-zero.html">第零課：磷和硫，誰先放手？</a><br>第一次來從這裡開始。(x＋y)ⁿ 的 x、y、n 和指數怎麼對上填電子，再用它估兩個游離能。</li>
 <li><a href="pages/electron-cells.html">電子格子 Electron Cells</a><br>點格子放電子，看電子能撞到哪些卦、能階在哪裡。中英對照。</li>
@@ -37,7 +40,7 @@ a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 <li><a href="pages/hexagram-lessons.html">卦變圖與電子：七課</a><br>朱熹的卦變圖能讀出多少化學？從碳的 15 卦算到鑽石和石墨，每課附習題。<br><a style="font-size:1rem;font-weight:400" href="pages/hexagram-1-carbon.html">1．碳</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-2-nitrogen.html">2．氮</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-3-symmetry.html">3．倒過來看</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-4-overlay.html">4．疊圖數單身</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-5-tree.html">5．主幹樹和週期表</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-6-shape.html">6．分子形狀</a>、<a style="font-size:1rem;font-weight:400" href="pages/hexagram-7-carbon-bonds.html">7．碳的三種接法</a></li>
 </ul>
 <p>完整推導在 <a href="https://github.com/buare/binomial-yao-orbitals/blob/main/THEORY.md">THEORY</a>（<a href="https://github.com/buare/binomial-yao-orbitals/blob/main/THEORY.en.md">English</a>），程式和資料在 <a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a>。</p>
-<p class="sub">作者 Chi-Tsung Chen（buare）。計算與程式由 Claude（Anthropic 的 AI 模型）協助。MIT 授權。</p>
+<p class="sub">作者 Chi-Tsung Chen（buare）。計算與程式由 Claude（Anthropic 的 AI 模型）協助，總綱領由作者與 ChatGPT（OpenAI 的 AI 模型）完成。MIT 授權。</p>
 </main>
 </body>
 </html>

@@ -51,6 +51,7 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 
 **Read online, nothing to download** ([home page](https://buare.github.io/binomial-yao-orbitals/); every page but Electron Cells is in Chinese only):
 
+- [Overview: different roads, one destination](https://buare.github.io/binomial-yao-orbitals/pages/orbitals-walsh.html), from orbitals through polynomials, hexagrams and Walsh functions to matrix mechanics and back, with links to the lessons (in Chinese)
 - [Lesson zero: phosphorus or sulfur, which lets go first?](https://buare.github.io/binomial-yao-orbitals/pages/lesson-zero.html), the place to start: how (x+y)ⁿ matches the filling of electrons (in Chinese)
 - [Electron Cells](https://buare.github.io/binomial-yao-orbitals/pages/electron-cells.html), in Chinese and English
 - [Estimating first ionization energies with elementary algebra](https://buare.github.io/binomial-yao-orbitals/pages/first-ionization.html), from hydrogen to element 118 (in Chinese)
