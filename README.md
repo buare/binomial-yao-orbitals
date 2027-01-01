@@ -63,6 +63,8 @@
 - [可以轉的立體易](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html)：八卦站在立方體的八個角，對上沃爾什函數表 W(3)
 - [卦變圖與電子：七課](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html)：朱熹的卦變圖能讀出多少化學，從碳的 15 卦到鑽石和石墨
 
+姊妹專案：[六爻同構](https://buare.github.io/yao-binomial-walsh/)（[原始檔](https://github.com/buare/yao-binomial-walsh)），中英對照，把六十四卦、(x+y)⁶ 與 64×64 的 Walsh 矩陣逐項對上。
+
 想離線使用，就下載：
 
 1. [下載 ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) 並解壓縮。

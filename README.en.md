@@ -63,6 +63,8 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 - [The cube of trigrams, free to turn](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html), the eight trigrams on its corners matched with the Walsh table W(3) (in Chinese)
 - [Hexagram charts and electrons, seven lessons](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html), how much chemistry can be read from Zhu Xi's chart, from the carbon atom to diamond and graphite (in Chinese)
 
+Companion project: [Six Lines, One Structure](https://buare.github.io/yao-binomial-walsh/) ([source](https://github.com/buare/yao-binomial-walsh)), in Chinese and English, matches the 64 hexagrams, (x+y)⁶ and the 64×64 Walsh matrix term by term.
+
 To use it offline, download it:
 
 1. [Download the ZIP](https://github.com/buare/binomial-yao-orbitals/archive/refs/heads/main.zip) and unpack it.
