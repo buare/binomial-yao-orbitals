@@ -12,6 +12,14 @@
 
 **完整推導見 [`THEORY.md`](THEORY.md)。** 從[導讀](THEORY.md#導讀象理數)開始，一頁就能走完一個例子。
 
+## 閱讀鏈
+
+三個專案是同一條線，可以照順序讀，也可以從任何一篇進來。
+
+1. **[六爻同構](https://buare.github.io/yao-binomial-walsh/)**（[GitHub](https://github.com/buare/yao-binomial-walsh)）<br>語言：六十四卦、(x+y)⁶、Walsh 矩陣，逐項對上
+2. **[被遺忘的中國樸素古群論](https://buare.github.io/Group-Theory-in-the-Song-Dynasty/)**（[GitHub](https://github.com/buare/Group-Theory-in-the-Song-Dynasty)）<br>原典：朱熹 1186 年的三十二圖，是一張完整的 64×64 群表
+3. **[從二項式到週期表的電子](https://buare.github.io/binomial-yao-orbitals/)**（你在這裡）（[GitHub](https://github.com/buare/binomial-yao-orbitals)）<br>物質：同一套展開，用來讀電子軌域、游離能與週期表
+
 ## 算到哪裡
 
 | 問題 | 結果 | 詳見 |
@@ -62,8 +70,6 @@
 - [點一卦，看 64 個係數怎樣加成游離能](https://buare.github.io/binomial-yao-orbitals/pages/walsh-64.html)：沃爾什展開，加上最小平方、多電子和座位緊鬆的修正
 - [可以轉的立體易](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html)：八卦站在立方體的八個角，對上沃爾什函數表 W(3)
 - [卦變圖與電子：七課](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html)：朱熹的卦變圖能讀出多少化學，從碳的 15 卦到鑽石和石墨
-
-姊妹專案：[六爻同構](https://buare.github.io/yao-binomial-walsh/)（[原始檔](https://github.com/buare/yao-binomial-walsh)），中英對照，把六十四卦、(x+y)⁶ 與 64×64 的 Walsh 矩陣逐項對上。
 
 想離線使用，就下載：
 

@@ -12,6 +12,14 @@ The drawing is borrowed from the I Ching: 1 is a solid (yang) line and 0 is a br
 
 **The full derivation is in [`THEORY.en.md`](THEORY.en.md).** Start with the [guide](THEORY.en.md#guide-image-principle-number), which walks through one example on a single page.
 
+## Reading chain
+
+Three projects, one thread. Read them in order, or enter anywhere.
+
+1. **[Six Lines, One Structure](https://buare.github.io/yao-binomial-walsh/)** ([GitHub](https://github.com/buare/yao-binomial-walsh))<br>The language: 64 hexagrams, (x+y)⁶ and the Walsh matrix, matched term by term
+2. **[Group Theory in the Song Dynasty](https://buare.github.io/Group-Theory-in-the-Song-Dynasty/)** ([GitHub](https://github.com/buare/Group-Theory-in-the-Song-Dynasty))<br>The source: Zhu Xi’s 32 charts of 1186, a complete 64×64 group table
+3. **[From binomials to the electrons of the periodic table](https://buare.github.io/binomial-yao-orbitals/)** (you are here) ([GitHub](https://github.com/buare/binomial-yao-orbitals))<br>The matter: the same expansion read as orbitals, ionization energies and the periodic table
+
 ## What has been computed
 
 | Question | Result | Details |
@@ -62,8 +70,6 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 - [Pick a hexagram, see how 64 coefficients add up to an ionization energy](https://buare.github.io/binomial-yao-orbitals/pages/walsh-64.html), a Walsh expansion with least squares, many-electron and spin-orbit corrections (in Chinese)
 - [The cube of trigrams, free to turn](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html), the eight trigrams on its corners matched with the Walsh table W(3) (in Chinese)
 - [Hexagram charts and electrons, seven lessons](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html), how much chemistry can be read from Zhu Xi's chart, from the carbon atom to diamond and graphite (in Chinese)
-
-Companion project: [Six Lines, One Structure](https://buare.github.io/yao-binomial-walsh/) ([source](https://github.com/buare/yao-binomial-walsh)), in Chinese and English, matches the 64 hexagrams, (x+y)⁶ and the 64×64 Walsh matrix term by term.
 
 To use it offline, download it:
 
