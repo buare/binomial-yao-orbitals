@@ -19,6 +19,8 @@
 - 「卦變圖與電子」加上第七課「碳的三種接法」（`docs/pages/hexagram-7-carbon-bonds.html`，只有中文）：乙烷、乙烯、乙炔、鑽石、石墨與苯。鍵長、層距用實測；彎鍵、苯與石墨的算法都有前人，頁中列出。
 - 新增「第零課：磷和硫，誰先放手？」（`docs/pages/lesson-zero.html`，只有中文）：把 (x+y)ⁿ 的 x、y、n、指數與係數逐項對上填電子，分開列出展開式不知道的事（填入次序、洪德規則、例外、能量大小），再逐步手算磷與硫的第一游離能。這一頁用 x 記電子，THEORY 用 y。
 - 「卦變圖與電子」七課開頭各加一個小框「先和展開式對一對」，寫明這一課用到哪一條展開式、對到什麼，以及展開式不知道什麼。第零課折線圖的數字移開，不再碰到線。
+- 新增網頁「點一卦，看 64 個係數怎樣加成游離能」（`docs/pages/walsh-64.html`，只有中文）：把六十四卦上的游離能寫成沃爾什函數的和，逐步列出最小平方、多電子與座位緊鬆的修正。逐一蓋住再猜，122 個能量都在 10% 以內，平均 1.5%；釙的第二游離能是推估值，沒有放入，砷與硒的次序算反。
+- 新增網頁「可以轉的立體易」（`docs/pages/liti-yi-cube.html`，只有中文）：八卦站在立方體的八個角，和沃爾什函數表 W(3) 逐格對照，並標出第 2 到第 6 排的游離能。
 - Rule 6 now states its limit: when a term occurs more than once, such as the two ²D of d³, the diagonal sum gives only the total. An independent check is in `check_ls_traces.py`.
 - The hydrogen energy with three functions is corrected to −0.49698. Conditions are added to the statements on ionization energies, complementary spectra and the Gaussian limit.
 - `energy` accepts strings and checks that every line is 0 or 1; the string "0" used to count as a yang line. `code` rejects atomic numbers outside 1 to 118. `q_binomial_shape` no longer overflows for large m.
@@ -36,6 +38,8 @@
 - "Hexagram charts and electrons" gains a seventh lesson, "Three ways to join carbon" (`docs/pages/hexagram-7-carbon-bonds.html`, Chinese only): ethane, ethylene, acetylene, diamond, graphite and benzene. The single-bond length and the layer spacing are measured values; the bent-bond, benzene and graphite calculations follow earlier work, which the page names.
 - New: "Lesson zero: phosphorus or sulfur, which lets go first?" (`docs/pages/lesson-zero.html`, Chinese only). It matches x, y, n, the exponents and the coefficients of (x+y)ⁿ with the filling of electrons, lists what the expansion does not know (filling order, Hund's rule, exceptions, the size of the energies), and works out the first ionization energies of phosphorus and sulfur step by step. This page writes x for an electron; THEORY writes y.
 - Each of the seven lessons on hexagram charts now opens with a box that names the expansion it uses, what it matches, and what the expansion does not know. In lesson zero, the numbers in the line chart no longer touch the lines.
+- New page, "Pick a hexagram, see how 64 coefficients add up to an ionization energy" (`docs/pages/walsh-64.html`, Chinese only): ionization energies on the 64 hexagrams are written as sums of Walsh functions, with the least-squares, many-electron and spin-orbit corrections step by step. Predicted with each one left out in turn, all 122 energies fall within 10%, with a mean error of 1.5%. The second ionization energy of polonium is an estimate and is left out; the order of arsenic and selenium comes out reversed.
+- New page, "The cube of trigrams, free to turn" (`docs/pages/liti-yi-cube.html`, Chinese only): the eight trigrams on the corners of a cube are matched entry by entry with the Walsh table W(3), and the ionization energies of rows 2 to 6 are marked on it.
 
 ## 0.3.0（2026-12-28）
 

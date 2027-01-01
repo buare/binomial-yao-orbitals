@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可以轉的立體易：沃爾什函數表 W(3) 的八個角</title>
+<style>:root{--bg:#fbfaf7;--fg:#23211d;--mu:#665f54;--ln:#d9d4c8;--pn:#f1eee6;--a:#a8431b;--b:#1f6a8a;--pos:#fff0d7;--post:#8b4b09;--neg:#dfeef6;--negt:#155775;--sel:#ffe0b8;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8df;--mu:#aca598;--ln:#403d37;--pn:#262421;--a:#f0905f;--b:#74bfe0;--pos:#3d2f1b;--post:#f3c184;--neg:#1b333f;--negt:#9ad4ee;--sel:#5d3d1c;--card:#211f1c}}
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Noto Serif TC","Songti TC","PMingLiU",serif}
+main{max-width:1000px;margin:auto;padding:32px 18px 80px}
+main>p,main>ul,main>ol,main>h2,main>.eq,main>.tb{max-width:760px}
+h1{font-size:1.75rem;line-height:1.4;margin:0 0 .5em}h2{font-size:1.25rem;margin:2.6em 0 .6em;border-top:1px solid var(--ln);padding-top:1.1em}h3{font-size:1.05rem;margin:1.4em 0 .4em}
+ul,ol{padding-left:1.4em}li{margin:.3em 0}.mu{color:var(--mu)}
+.eq{background:var(--pn);padding:12px 14px;margin:12px 0;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:.95rem}
+.eq,button,select,input,td,th{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+.tool{border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:14px;margin:16px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}.two>*{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0}.bar>span{font-size:.9rem;color:var(--mu)}
+button,select,input{font-size:.95rem;min-height:42px;padding:6px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--fg)}button{cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--a);border-color:var(--a);color:var(--bg);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+svg.cube{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--bg);border-radius:10px}svg.cube:active{cursor:grabbing}
+svg text{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;text-anchor:middle;pointer-events:none}
+svg [data-g]{cursor:pointer}
+.ed{stroke:var(--mu);stroke-width:1.2;opacity:.55}.cp{stroke:var(--post);stroke-width:5;stroke-linecap:round}.cn{stroke:var(--b);stroke-width:4.5;stroke-dasharray:9 7}
+.fp{fill:var(--post);opacity:.17}.fn{fill:url(#hat);opacity:.75}
+.np{fill:var(--pos);stroke:var(--post);stroke-width:2.5}.nn{fill:var(--neg);stroke:var(--b);stroke-width:2.5;stroke-dasharray:5 4}
+.yy{fill:var(--fg)}.nm{fill:var(--fg);font-size:20px;font-weight:700}.sg{font-size:21px;font-weight:700}.sg.p{fill:var(--post)}.sg.n{fill:var(--negt)}
+.ring{fill:none;stroke:var(--a);stroke-width:4}.walk{stroke:var(--a);stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round;fill:none}.ax{fill:var(--mu);font-size:14px}
+table{border-collapse:collapse}.sc{overflow-x:auto}
+.wt{width:100%;table-layout:fixed;font-size:.95rem;line-height:1.3}.wt th,.wt td{border:1px solid var(--ln);padding:0;text-align:center}.wt th:first-child{width:23%}
+.wt button{border:0;border-radius:0;width:100%;min-height:40px;padding:3px 1px;background:transparent;font-weight:700;line-height:1.25}.wt small{display:block;font-weight:400;color:var(--mu);font-size:.74rem}
+.wt td button{font-size:1.15rem}.p{background:var(--pos);color:var(--post)}.n{background:var(--neg);color:var(--negt)}.p button{color:var(--post)}.n button{color:var(--negt)}
+.wt th.on{background:var(--sel)}.wt td.r{border-top:3px solid var(--a);border-bottom:3px solid var(--a)}.wt td.c{border-left:3px solid var(--a);border-right:3px solid var(--a)}
+.wt th:first-child button{text-align:left;padding-left:7px}
+.tb{width:100%;margin:12px 0;font-size:.95rem;line-height:1.55}.tb td,.tb th{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}.tb th{color:var(--mu)}.tb .k{text-align:center;white-space:nowrap}
+.tb tr.f td{background:var(--pn);font-weight:700}
+.say{margin:.5em 0;min-height:3.4em}
+.vals{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}.vals label{font-size:.9rem;text-align:center}.vals input{width:100%;text-align:center;padding:4px 2px}
+.kk{width:100%;table-layout:fixed;line-height:1.15;margin-top:8px}.kk td,.kk th{border:1px solid var(--ln);padding:0;text-align:center;font-size:.8rem}.kk th{padding:4px 1px;color:var(--mu);font-weight:400}.kk th b{display:block;font-size:1.05rem}.kk button{border:0;border-radius:0;background:transparent;width:100%;min-height:42px;padding:2px 0;font-weight:700;font-size:1.1rem;line-height:1.1;color:inherit}.kk small{display:block;font-weight:400;font-size:.72rem}.kk td.on{outline:3px solid var(--a);outline-offset:-3px}
+.hx{display:inline-block;vertical-align:middle;margin-right:12px}
+@media(max-width:760px){.tb .k{padding:6px 2px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){main{padding:22px 10px 60px}.tool{padding:10px 6px}.wt{font-size:.85rem}.wt small{font-size:.66rem}.vals{grid-template-columns:repeat(4,minmax(0,1fr))}.eq{padding:10px;font-size:.9rem}.tb{font-size:.88rem}.tb td,.tb th{padding:6px 4px}.kk small{font-size:.62rem}}
+.nw{white-space:nowrap}
+#cubeE .ed{opacity:.75;stroke-width:1.5}.dot{fill:var(--mu);opacity:.45}.bg{fill:var(--bg)}.me{fill:var(--post);stroke:var(--post);stroke-width:2.6}.mo{fill:var(--post);stroke:var(--mu);stroke-width:1.2;stroke-dasharray:3 3}
+.ev{fill:var(--fg);font-size:15px;font-weight:700}.ev.s{font-size:12.5px}.el{fill:var(--post);font-size:14px;font-weight:700}.halo{stroke:var(--bg);stroke-width:4px;fill:var(--bg)}.way{stroke:var(--b);stroke-width:5;stroke-linecap:round}.jump{stroke-dasharray:10 8;stroke-width:4}
+.own{stroke:var(--a);stroke-width:3}.tip{fill:var(--bg);stroke:var(--a);stroke-width:2.5}.tip.on{fill:var(--a)}.tn{fill:var(--fg);font-size:16px;font-weight:700}#cubeE .halo{fill:var(--bg)}
+svg [data-e]{cursor:pointer}.sm button{min-height:38px;padding:4px 10px;font-size:.9rem}
+.kb{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--mu);margin:6px 0}
+@media(max-width:520px){#eTen,#eTwo,#eSum,#eLay{font-size:.8rem}#eTen td,#eTen th,#eTwo td,#eTwo th,#eSum td,#eSum th{padding:5px 3px}}
+</style><style>.site{font:14px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--card);color:var(--mu)}.site a{color:var(--b);margin-right:1.2em}@media print{.site{display:none}}</style></head><body><nav class="site" aria-label="專案"><a href="../index.html">全部網頁</a><a href="https://github.com/buare/binomial-yao-orbitals">GitHub 專案</a><span>Chi-Tsung Chen（buare），MIT 授權</span></nav><main>
+<h1>可以轉的立體易：沃爾什函數表 W(3) 的八個角</h1>
+<p>「立體易」是作者的擺法：八卦站在立方體的八個角上。這一頁把兩樣東西接在一起：一邊是這個立方體，另一邊是書上的離散沃爾什函數表 W(3)，八列八行，只有 ＋ 和 −。點表的一列，立方體就切給你看；點一個角，表的那一直行就亮起來。<a href="#energy">第七節</a>把第 2 到第 6 排的游離能標到疊配的立方體上。</p>
+<noscript><p class="eq">這一頁的立方體要靠程式畫，現在看不到。請打開瀏覽器的 JavaScript 再重新整理。</p></noscript>
+
+<h2>一、先講定記號</h2>
+<table class="tb"><thead><tr><th>記號</th><th>意思</th></tr></thead><tbody>
+<tr><td class="nw">卦的寫法</td><td>初爻寫在最左邊，陽是 1、陰是 0。離是陽陰陽，寫成 101。</td></tr>
+<tr><td class="nw">三個方向</td><td>左右是初爻，上下是中爻，前後是上爻。陽在右、上、後。</td></tr>
+<tr><td class="nw">＋ 和 −</td><td>陰當作 ＋1，陽當作 −1。書上 000 那一直行全是 ＋，所以是這樣配。</td></tr>
+<tr><td class="nw">直行 i</td><td>哪一卦。000 到 111 依次是坤、艮、坎、巽、震、離、兌、乾。</td></tr>
+<tr><td class="nw">橫列 n</td><td>要看哪幾爻。初爻記 1、中爻記 2、上爻記 4，加起來就是列號。第 5 列＝1＋4，看初爻和上爻。</td></tr>
+</tbody></table>
+<p>直行的次序還藏著先天卦序（乾 1、兌 2、離 3、震 4、巽 5、坎 6、艮 7、坤 8）。把二進位換成十進位，離 101 是 4＋0＋1＝5，而 8−5＝3，正是離三。八卦都是 <b>8 減掉直行號碼</b>，所以這張表的直行就是先天卦序倒著排。</p>
+
+<h2>二、轉立方體，點橫列</h2>
+<div class="tool"><div class="two"><div>
+<svg id="cube" class="cube" viewBox="0 0 460 430" tabindex="0" role="application" aria-label="立體易立方體。拖曳或用方向鍵轉動，點一個角選那一卦"></svg>
+<div class="bar"><button data-turn="l" aria-label="向左轉">◀</button><button data-turn="r" aria-label="向右轉">▶</button><button data-turn="u" aria-label="往上翻">▲</button><button data-turn="d" aria-label="往下翻">▼</button><button data-turn="home">回到原位</button><button data-turn="diag">從乾看向坤</button></div>
+<div class="bar"><span>變爻：</span><button data-m="4">變初爻</button><button data-m="2">變中爻</button><button data-m="1">變上爻</button><button data-m="7" class="go">錯卦</button></div>
+<p id="step" aria-live="polite" style="margin:.3em 0;font-size:.95rem"></p>
+<p class="mu" style="font-size:.85rem;margin:.3em 0">電腦上可以拖曳，也可以點一下立方體再用方向鍵。手機上左右滑是轉，上下滑是捲頁，要上下翻請按 ▲▼。按「從乾看向坤」時，坤躲在乾的正後面，其他六卦圍成六角形。</p>
+</div><div>
+<div class="say" id="say" aria-live="polite"></div>
+<table class="wt" id="wt"></table>
+<p id="colsay" style="margin:.6em 0 0"></p>
+</div></div></div>
+<p>八列分成四種：</p>
+<ul><li><b>第 0 列：</b>不看爻，全是 ＋。</li>
+<li><b>第 1、2、4 列：</b>各看一爻，切成兩個相對的面，左右、上下、前後各一次。</li>
+<li><b>第 3、5、6 列：</b>兩爻相乘，切成兩對平行的稜。</li>
+<li><b>第 7 列：</b>三爻全乘，切成兩個正四面體，陰卦坤巽離兌是 ＋，陽卦乾震坎艮是 −。</li></ul>
+<p>種類的個數是 1、3、3、1，就是 (x＋y)³ 展開的係數：三爻裡挑 0、1、2、3 爻來看，各有幾種挑法。</p>
+
+<h2>三、變爻：整列一起變號</h2>
+<p>按立方體下面的四個變爻按鈕，橘圈會沿著虛線走過去，結果列在這裡。</p>
+<div class="tool" id="walk" aria-live="polite"></div>
+<p>道理只有一句：變一爻，那一爻的值乘上 −1。某一列用到的爻裡，變了單數個就整列變號，變了雙數個就負負得正，不動。</p>
+<p>這也接得上氮和氧。游離能的展開式裡，氮變成氧是五個同伴全部陰陽對調，也就是五爻的錯卦。只看一爻的項乘一次 −1，變號；看兩爻的項乘 (−1)×(−1)＝＋1，不動。表只管正負號，能量變多少，還要看各項係數的大小，第七節會標出來。</p>
+
+<h2>四、一格是怎麼算出來的</h2>
+<p>下面跟著點到的那一格走。剛打開時是第 5 列的離。</p>
+<div class="eq" id="cell"></div>
+<p>64 格都這樣算，和書上的表逐格對過，全部相同。</p>
+
+<h2>五、八個數拆開，再加回一個角</h2>
+<p>這張表真正的用處在這裡。在八個角各放一個數，每一列就給出一個係數，問的是「這種切法，兩邊差多少」。八個係數乘上某一直行的號再相加，就回到那一角的數。</p>
+<div class="tool"><div class="bar" id="sets"></div><div class="vals" id="vals"></div>
+<p class="mu" style="font-size:.88rem;margin:.2em 0">要換角，按上面立方體的角或表的直行。選「自己填」就能改數字。</p>
+<div class="eq" id="sum"></div></div>
+<p><b>先天卦序很乾淨。</b>選第一組，只剩四個係數：4.5、初爻 2、中爻 1、上爻 0.5，其他全是 0。先天卦序就是三爻各算各的，再加起來。</p>
+<p><b>配上洛書數以後，多了一個三爻全乘。</b>選第二組，剩下 5、初爻 −1、中爻 −0.5、三爻全乘 −2.5。開頭的 5 是八個數的平均，正好是洛書的中宮。第 7 列管陰陽卦，所以陽卦佔 6 到 9，陰卦佔 1 到 4。</p>
+<h3>錯卦合十為什麼成立</h3>
+<div class="eq" id="ten"></div>
+<p>這裡可以跳一步：<b>四對錯卦都合十，等於說平均是 5，而且第 3、5、6 列全是 0。</b>先天配洛書數正是這樣。換成後天，平均還是 5，但這三列變成 0.75、−0.5、−1.25，錯卦裡就只剩坎離這一對合十。先天對稱、後天打破對稱，在表上就是「兩爻相乘的項有沒有出現」。</p>
+<p>要說清楚的是，這些數是人放上去的。表只負責拆開和加回來，不會自己生出先天數或後天數。</p>
+
+<h2>六、疊配：兩顆立方體乘成六十四卦</h2>
+<p>疊配是下卦走一顆立方體，上卦再走一顆，疊成六爻。大立方體的每一個角上，再放一顆小立方體。大角是下卦，小角是上卦，8×8＝64 點。</p>
+<div class="tool"><div class="two"><div>
+<svg id="cube64" class="cube" viewBox="0 0 460 430" tabindex="0" role="application" aria-label="六十四卦的疊配。大立方體的角是下卦，角上小立方體的角是上卦。拖曳或用方向鍵轉動，點一點選那一卦"></svg>
+<div class="bar"><button data-turn="l" aria-label="向左轉">◀</button><button data-turn="r" aria-label="向右轉">▶</button><button data-turn="u" aria-label="往上翻">▲</button><button data-turn="d" aria-label="往下翻">▼</button><button data-turn="home">回到原位</button></div>
+<div class="bar"><span><label for="lo">下卦</label></span><select id="lo"></select><span><label for="up">上卦</label></span><select id="up"></select></div>
+</div><div>
+<p id="hexsay" style="margin:0" aria-live="polite"></p>
+<table class="kk" id="kk"></table>
+<p class="mu" style="font-size:.85rem;margin:.4em 0">上緣是下卦在第 0 到 7 列的號，左緣是上卦的號，格子是兩個號相乘。小字是作者的「六十四卦 × Walsh 64 基」表（以下叫「六十四卦表」）裡的基的次序，從 0 到 63。</p>
+</div></div><div class="eq" id="kksay"></div></div>
+<p>點格子換一個基，立體圖上 64 個點的 ＋− 就跟著換。64 卦、64 個基，一共 4096 個正負號，和六十四卦表逐一對過，全部相同，基的次序也一樣。</p>
+<p>有一個地方不同：<b>卦的次序。</b>書上的表把初爻當最大的位數，八卦排成坤艮坎巽震離兌乾。六十四卦表把初爻當最小的位數，八卦會排成坤震坎兌艮離巽乾。只是排隊的次序不同，每一卦自己的號沒有變。</p>
+
+<h2 id="energy">七、把游離能標上去</h2>
+<p>游離能是拿走一顆電子要付的能量，單位是 eV。這裡沿用<a href="walsh-64.html">〈點一卦，看 64 個係數怎樣加成游離能〉</a>那一頁的約定：六爻是原子最外面六個 p 電子的座位，陽爻有電子，陰爻是空的。初爻是要拿走的那一顆，二、三爻是和它自旋同向的同伴，四、五、上爻是反向的同伴。</p>
+<p>放到疊配上，大角的下卦就管同向，小角的上卦就管反向。</p>
+<h3>一個數屬於一條線，不屬於一個點</h3>
+<p>拿氮來看。泰 111000 是氮原子，三顆電子都在。拿走初爻，變成升 011000，是氮離子。那 14.53 eV 既不是泰的，也不是升的，是<b>泰走到升這一步</b>的。所以泰和升共用一個數，64 點配成 64÷2＝32 條線，每條線標一個數。</p>
+<p>初爻是大立方體的左右方向，所以 32 條線全是左右走的。我把數字寫在線的正中間，一眼看去，八顆小立方體就併成四顆，上下差的是二爻，前後差的是三爻。</p>
+<p>還有一件事要先分清楚：</p>
+<ul><li><b>變初爻是真的發生的事。</b>同一個原子核，拿走一顆電子。</li>
+<li><b>變其他爻是換一個原子來比。</b>多一個同伴，核也多一個質子。所以從一個數走到另一個數，是在週期表上走，不是同一個原子在變。</li></ul>
+<div class="tool"><div class="bar sm" id="eRows"></div>
+<div class="two"><div>
+<svg id="cubeE" class="cube" viewBox="0 0 520 520" tabindex="0" role="application" aria-label="疊配立方體上的三十二個游離能。拖曳或用方向鍵轉動，點一個數選那一條線"></svg>
+<div class="kb"><span>粗實圈：有實測</span><span>細虛圈：只有算出來的</span><span>底色越深，能量越高</span><span>元素旁有＊：牽涉激發態</span></div>
+<div class="bar"><button data-te="l" aria-label="向左轉">◀</button><button data-te="r" aria-label="向右轉">▶</button><button data-te="u" aria-label="往上翻">▲</button><button data-te="d" aria-label="往下翻">▼</button><button data-te="home">回到原位</button></div>
+</div><div>
+<p id="eName" style="margin:0" aria-live="polite"></p>
+<div class="bar sm"><span>圈裡寫</span><span id="eWhat" style="display:contents"></span></div>
+<div class="bar sm"><span>畫路線</span><span id="ePath" style="display:contents"></span></div>
+<div class="bar sm"><span>哪組尺</span><span id="eRul" style="display:contents"></span></div>
+<div class="bar sm"><span>變同伴</span><button data-y="2">變二爻</button><button data-y="4">變三爻</button><button data-y="8">變四爻</button><button data-y="16">變五爻</button><button data-y="32">變上爻</button><button data-y="62" class="go">同伴全變</button></div>
+<div class="eq" id="eStep" aria-live="polite"></div>
+</div></div>
+<div class="eq" id="eCalc"></div></div>
+<p>三組尺都是<a href="walsh-64.html">〈點一卦〉</a>那一頁定好的，這裡沒有重定。<b>最小平方</b>只有三個數，讓一排六個元素的誤差平方加起來最小（第十節）。<b>多電子</b>有十個數，把同伴互相佔位也算進去（第十一節）。<b>緊鬆</b>再補上座位高低，只有 12 條線定得出修正，其他 20 條就不標（第十二節）。</p>
+
+<h3>規律一：能量一層一層，每層的條數又是展開式</h3>
+<p>最小平方的尺只問兩件事：同向幾個、反向幾個。所以 32 條線只有 3×4＝12 種能量。第 <span class="rr"></span> 排是：</p>
+<table class="tb" id="eLay"></table>
+<p>二、三爻挑 0、1、2 個陽，有 1、2、1 種挑法，是 (陰＋陽)² 的係數。四、五、上爻挑 0 到 3 個，有 1、3、3、1 種，是 (陰＋陽)³ 的係數。兩個相乘，全部加起來 4×8＝32。</p>
+<p>在小立方體上看，同一層的數落在垂直於坤乾對角線的平面上：坤角最低，乾角最高，中間兩層各三個。</p>
+
+<h3>規律二：一排六個元素，是同一條路走兩次</h3>
+<p>在「畫路線」選「一排六個元素」。前三個元素走在四顆小立方體的坤角上，復→臨→泰。接著虛線跳到乾角，再走無妄→履→乾。</p>
+<p>如果每個反向同伴都加一樣多，前後兩段就該平行，三個相差的數要一樣。這可以<b>只用實測</b>來查。把 I ＝ 13.6057 × v² 倒過來，v ＝ √(I ÷ 13.6057)：</p>
+<table class="tb" id="eTwo"></table>
+<p>第 2 排是 0.2195、0.2219、0.2254，三個很接近。硼碳氮和氧氟氖，在立方體上是兩段平行的路。</p>
+<h3>氮到氧：掉下去的那一步</h3>
+<div class="eq" id="eNO"></div>
+<p>缺口會不會出現，就看兩樣誰大：<b>兩個同向，還是三個反向。</b>走一條面對角線下來，走一條體對角線上去，兩個幾乎抵消，所以氮和氧才會那麼接近。</p>
+
+<h3>規律三：速度也會「合十」</h3>
+<p>第五節說過，第 3、5、6 列都是 0，四對錯卦的和就一定相同。這裡可以再問一次：<b>初爻不動，五個同伴全變</b>，兩頭的 v 加起來，是不是也都一樣？</p>
+<p>有實測的線剛好排成一圈，每步只變一爻，走十步回到原點：復→臨→泰→大畜→小畜→乾→履→無妄→隨→震→復。圈上正對面的兩條線，就是同伴全變的一對，一共五對。（臨的對面是同人，同人和履只差二、三爻對調，是同一個原子、同一個數。）下面全用實測，沒有用到任何一組尺：</p>
+<table class="tb" id="eTen"></table>
+<p class="mu" id="eTenNote"></p>
+<p>五排一起看：</p>
+<table class="tb" id="eSum"></table>
+<p><b>第 2 到第 5 排，每排五對的和，離平均最遠只有 1% 左右。</b>可是同一排裡，v 從最小到最大差了四到六成。換成能量，1% 的 v 約是 2% 的 I。硼低氖高，碳低氟高，氮和氧不相上下，每一對加起來卻都差不多。</p>
+<p>會不會隨便配都這樣？十條線配成五對，一共有 9×7×5×3×1＝945 種配法，我全部試過。隨便配，離平均最遠的通常差 13% 到 16%。<b>第 2、3、4 排，945 種裡最整齊的正好就是錯卦這一種；第 5 排它排第三。</b></p>
+<p>這就是「合十」在原子上的樣子：<b>兩爻相乘、四爻相乘的項很小。</b>一爻的項在兩頭反號，加起來消掉；兩爻、四爻的項兩頭同號，會留下來。五對的和差不多，表示在這五對上，留下來的很小。</p>
+
+<h3>哪裡不通</h3>
+<ul><li><b>第 6 排不守規矩。</b>鉍和釙那一對的和比另外兩對低了約 3%，同一條路走兩次也不平行，差 0.117、0.089、0.157。鉍太重，座位分成緊和鬆，而且鉍不是單單一個泰卦，是泰、節、豐、隨四卦混在一起，泰卦大約只佔六成。標在泰上面的，其實是混合以後的能量。</li>
+<li><b>單看一步，並不平均。</b>第 2 排每加一個反向，v 依次多 0.076、0.088、0.056，不是一樣多。第 5 排從小畜到乾，實測幾乎沒有上升。要解釋這種起伏，得用多電子的尺。</li>
+<li><b>大部分的線沒有實測。</b>32 條裡只有 12 條對得到單獨一個實測值，第 6 排只有 10 條。這 12 條裡，臨和明夷、履和同人只是換方向，是同一個原子。其他的數都是算出來的，不能當成量到的。</li>
+<li><b>「合十」不是新的物理定律。</b>它和「每個同伴各自加一份速度」說的是同一件事，換成立方體的話來講。好處是不必定尺，拿實測就能查。</li></ul>
+
+
+<h2>八、哪裡相同，哪裡不在表裡</h2>
+<h3>相同的：骨架</h3>
+<ul><li>八個角、三爻各自變或不變，這兩樣完全相同。群論叫它 (Z₂)³，這張表叫它的特徵標表。</li>
+<li>「變爻接變爻」也相同。先變初爻再變中爻，等於一次變兩爻；在表上，就是兩個直行逐格相乘，得到第三個直行。</li></ul>
+<p>立體易說的是<b>站在哪裡、怎麼走</b>，表說的是<b>站在那裡，八把尺各量到什麼號</b>。知道一邊，另一邊就定了。</p>
+<h3>立體易有、表裡沒有的</h3>
+<ul><li><b>納甲、四化、星曜：</b>哪個天干、哪顆星站哪個角，是另外加上去的規則。表只認得陰陽，不認得這些。</li>
+<li><b>哪一步可以走：</b>表列出全部八種變法，不會說哪一條規則該走稜、哪一條該走對角。那是立體易另外說的。</li>
+<li><b>綜卦：</b>上下顛倒不是變爻，是把初爻和上爻對調。在表上不是變號，而是第 1 列和第 4 列互換、第 3 列和第 6 列互換。立方體 48 種對稱裡，變爻只佔 8 種，其餘要配上這種軸的對調。</li></ul>
+<h3>講不通、不能多說的</h3>
+<ul><li><b>這張表不能證明納甲或四化是對的。</b>任何三個「二選一」的東西都會得到同一張表，三個開關、三枚銅板也一樣。它證明的是骨架通用，不是配在骨架上的內容。</li>
+<li><b>陽是 − 只是約定。</b>改成陽 ＋ 陰 −，第 1、2、4、7 列會整列反號，道理不變。所以不能從這張表讀出陰陽的吉凶。</li>
+<li><b>表裡沒有長度和角度。</b>面、稜、四面體是畫成立方體以後才看得到的；表只記得差幾爻。</li></ul>
+</main>
+<script>const HEX=[[2,"坤"],[24,"復"],[7,"師"],[19,"臨"],[15,"謙"],[36,"明夷"],[46,"升"],[11,"泰"],[16,"豫"],[51,"震"],[40,"解"],[54,"歸妹"],[62,"小過"],[55,"豐"],[32,"恆"],[34,"大壯"],[8,"比"],[3,"屯"],[29,"坎"],[60,"節"],[39,"蹇"],[63,"既濟"],[48,"井"],[5,"需"],[45,"萃"],[17,"隨"],[47,"困"],[58,"兌"],[31,"咸"],[49,"革"],[28,"大過"],[43,"夬"],[23,"剝"],[27,"頤"],[4,"蒙"],[41,"損"],[52,"艮"],[22,"賁"],[18,"蠱"],[26,"大畜"],[35,"晉"],[21,"噬嗑"],[64,"未濟"],[38,"睽"],[56,"旅"],[30,"離"],[50,"鼎"],[14,"大有"],[20,"觀"],[42,"益"],[59,"渙"],[61,"中孚"],[53,"漸"],[37,"家人"],[57,"巽"],[9,"小畜"],[12,"否"],[25,"無妄"],[6,"訟"],[10,"履"],[33,"遯"],[13,"同人"],[44,"姤"],[1,"乾"]],EN={"NAMES":{"2":"硼碳氮氧氟氖","3":"鋁矽磷硫氯氬","4":"鎵鍺砷硒溴氪","5":"銦錫銻碲碘氙","6":"鉈鉛鉍釙砈氡"},"FIRST":{"2":[8.29802,11.26029,14.53413,13.61806,17.42282,21.56454],"3":[5.98577,8.15168,10.48669,10.36001,12.96763,15.75961],"4":[5.9993,7.89944,9.78855,9.75237,11.81381,13.99961],"5":[5.78636,7.34392,8.60839,9.00981,10.45124,12.12984],"6":[6.10829,7.41668,7.28552,8.41807,9.31751,10.7485]},"LEVEL":{"2":[10192.66,19227.95,26818.56,20873.4],"3":[6298.847,11370.39,14872.04,11653.58],"4":[7125.299,10785.76,13537.92,12089.1],"5":[8612.955,9317.26,11542.07,13727.2],"6":[21457.798,13830.12,null,null]},"GROUND":{"1":0,"3":1,"5":1,"7":2,"57":3,"59":4,"61":4,"63":5},"BLIND":{"9":[1,-1,0],"25":[2,-1,1],"39":[3,1,2],"55":[4,1,3]},"LS":{"2":[0.78065,0.12765,0.07393],"3":[0.66589,0.10545,0.06806],"4":[0.66834,0.08914,0.05802],"5":[0.65748,0.06944,0.05054],"6":[0.67299,0.03932,0.04028]},"MB":{"2":[0.77901,0.55545,-0.4465,-0.49909,-0.02946,-0.03258,-0.05262,0.02125,0.02916,-0.01688],"3":[0.66328,0.42585,-0.3383,-0.37564,-0.02757,-0.02991,-0.04076,0.02254,0.02766,-0.02207],"4":[0.6614,0.40899,-0.33268,-0.37521,-0.02446,-0.02606,-0.03825,0.024,0.03227,-0.03208],"5":[0.64354,0.38047,-0.31297,-0.36206,-0.01366,-0.02018,-0.03275,0.02074,0.03369,-0.03507],"6":[0.67032,0.37565,-0.34638,-0.48574,-0.05374,-0.02364,0.08001,0.03,0.03617,-0.04117]},"SOB":{"2":[0.77915,0.55522,-0.44667,-0.49894,-0.02989,-0.03279,-0.05245,0.02155,0.02912,-0.01689],"3":[0.66343,0.42513,-0.33821,-0.37455,-0.02883,-0.03061,-0.04072,0.02325,0.02752,-0.02202],"4":[0.66141,0.40537,-0.33072,-0.36791,-0.03011,-0.0298,-0.03926,0.02695,0.03153,-0.03161],"5":[0.64327,0.37172,-0.30798,-0.34227,-0.02273,-0.02922,-0.03614,0.02676,0.0319,-0.0337],"6":[0.63427,0.35985,-0.29767,-0.33715,-0.02994,-0.03437,-0.04288,0.02898,0.03684,-0.03629]},"CORR":{"2":{"1":[0.001264,0.0,0.001264],"3":[0.003801,0.005242,-0.001442],"5":[0.003801,0.005242,-0.001442],"7":[4e-05,0.011376,-0.011336],"57":[0.009677,0.000151,0.009526],"59":[0.016702,0.020991,-0.004289],"61":[0.016702,0.020991,-0.004289],"63":[0.0,0.03225,-0.03225],"9":[-6e-06,0.005242,-0.005248],"25":[5e-05,0.011376,-0.011326],"39":[0.009677,0.000188,0.009489],"55":[0.016702,-0.000357,0.017059]},"3":{"1":[0.009263,0.0,0.009263],"3":[0.018741,0.023742,-0.005001],"5":[0.018741,0.023742,-0.005001],"7":[0.000464,0.039703,-0.039239],"57":[0.02501,0.001225,0.023785],"59":[0.036466,0.044296,-0.00783],"61":[0.036466,0.044296,-0.00783],"63":[0.0,0.059165,-0.059165],"9":[-0.000225,0.023742,-0.023968],"25":[0.000578,0.039703,-0.039125],"39":[0.02501,0.001523,0.023486],"55":[0.036466,-0.002458,0.038924]},"4":{"1":[0.06829,0.0,0.06829],"3":[0.126087,0.146083,-0.019996],"5":[0.126087,0.146083,-0.019996],"7":[0.015227,0.23415,-0.218923],"57":[0.133455,0.031095,0.10236],"59":[0.152304,0.214304,-0.062],"61":[0.152304,0.214304,-0.062],"63":[0.0,0.221936,-0.221936],"9":[-0.009099,0.146083,-0.155182],"25":[0.017528,0.23415,-0.216621],"39":[0.133455,0.03419,0.099265],"55":[0.152304,-0.040948,0.193252]},"5":{"1":[0.182885,0.0,0.182885],"3":[0.346987,0.351412,-0.004425],"5":[0.346987,0.351412,-0.004425],"7":[0.089511,0.605692,-0.516181],"57":[0.340644,0.168355,0.172288],"59":[0.314223,0.5189,-0.204677],"61":[0.314223,0.5189,-0.204677],"63":[0.0,0.435474,-0.435474],"9":[-0.062281,0.351412,-0.413693],"25":[0.073489,0.605692,-0.532203],"39":[0.340644,0.118547,0.222096],"55":[0.314223,-0.161917,0.47614]},"6":{"1":[0.644114,0.0,0.644114],"3":[1.417289,1.163887,0.253402],"5":[1.417289,1.163887,0.253402],"7":[0.803704,2.368427,-1.564723],"57":[1.31668,1.455384,-0.138704],"59":[0.95069,1.970925,-1.020235],"61":[0.95069,1.970925,-1.020235],"63":[0.0,1.348406,-1.348406],"9":[-0.529236,1.163887,-1.693123],"25":[0.201939,2.368427,-2.166488],"39":[1.31668,0.270329,1.046351],"55":[0.95069,-0.847572,1.798262]}}};
+(()=>{
+const $=i=>document.getElementById(i);
+// 直行 i：初爻是最左邊的位元（4）、中爻 2、上爻 1；陽＝1、陰＝0。橫列 n：初＝1、中＝2、上＝4。
+const G=['坤','艮','坎','巽','震','離','兌','乾'],YAO=['初爻','中爻','上爻'],Y1=['初','中','上'];
+const bit=(i,k)=>i>>(2-k)&1;                       // 第 i 卦的第 k 爻（k＝0,1,2）
+const chi=(i,k)=>bit(i,k)?-1:1;                    // 陰＝＋1，陽＝−1
+const has=(n,k)=>n>>k&1;                           // 第 n 列有沒有用到第 k 爻
+const W=(n,i)=>[0,1,2].reduce((p,k)=>has(n,k)?p*chi(i,k):p,1);
+const rowName=n=>n?[0,1,2].filter(k=>has(n,k)).map(k=>Y1[k]).join('×'):'不看爻';
+const S=v=>v>0?'＋':'−',one=v=>v>0?'(＋1)':'(−1)',cn='零一二三'.split('');
+const order=n=>[0,1,2].filter(k=>has(n,k)).length;
+const f=x=>{const r=Math.round(x*1e6)/1e6;return (r<0?'−':'')+String(Math.abs(r))};
+const st={n:5,g:5,from:null,m:0,rx:-.5,ry:-.42,set:'B',L:7,U:0,b:9,own:[1,2,3,4,5,6,7,8]};
+const HOME=[-.5,-.42];
+// ---------- 投影：左右＝初爻、上下＝中爻、前後＝上爻（陽在右、上、後）
+const pt=(x,y,z)=>{z=-z;const cx=Math.cos(st.rx),sx=Math.sin(st.rx),cy=Math.cos(st.ry),sy=Math.sin(st.ry);
+ const X=x*cy+z*sy,Z=-x*sy+z*cy,Yy=y*cx+Z*sx,D=-y*sx+Z*cx,k=9/(9-D),s=100;return[230+X*s*k,215-Yy*s*k,D,k]};
+const v3=i=>[0,1,2].map(k=>bit(i,k)*2-1),dist=(a,b)=>[0,1,2].filter(k=>bit(a,k)!==bit(b,k)).length;
+const F=x=>x.toFixed(1);
+const gua=(i,x,y,w,h)=>[0,1,2].map(k=>{const yy=y+(2-k)*h;return bit(i,k)?`<rect class="yy" x="${F(x)}" y="${F(yy)}" width="${w}" height="4"/>`:`<rect class="yy" x="${F(x)}" y="${F(yy)}" width="${F(w*.41)}" height="4"/><rect class="yy" x="${F(x+w*.59)}" y="${F(yy)}" width="${F(w*.41)}" height="4"/>`}).join('');
+let anim=null;
+function draw(){
+ const n=st.n,P=G.map((_,i)=>pt(...v3(i))),o=[];
+ const ln=(a,b,c,dz=0)=>{const p=P[a],q=P[b];o.push([(p[2]+q[2])/2+dz,`<line class="${c}" x1="${F(p[0])}" y1="${F(p[1])}" x2="${F(q[0])}" y2="${F(q[1])}"/>`])};
+ for(let a=0;a<8;a++)for(let b=a+1;b<8;b++){const d=dist(a,b),same=W(n,a)===W(n,b),c=W(n,a)>0?'cp':'cn';
+  if(d===1)ln(a,b,'ed',-.02);
+  if(same&&(n===0?d===1:n===7?d===2:d===1))ln(a,b,c)}
+ if(order(n)===1){const k=[0,1,2].find(k=>has(n,k)),o2=[0,1,2].filter(j=>j!==k);
+  for(const s of[1,-1]){const cs=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>{const v=[0,0,0];v[k]=-s;v[o2[0]]=a;v[o2[1]]=b;return pt(...v)});
+   o.push([cs.reduce((t,c)=>t+c[2],0)/4-.05,`<polygon class="${s>0?'fp':'fn'}" points="${cs.map(c=>F(c[0])+','+F(c[1])).join(' ')}"/>`])}}
+ if(st.from!==null&&st.from!==st.g)ln(st.from,st.g,'walk',.03);
+ G.forEach((g,i)=>{const [x,y,z,k]=P[i],s=W(n,i),r=29*k;
+  o.push([z+10,`<g data-g="${i}" data-s="${s}"><circle class="${s>0?'np':'nn'}" cx="${F(x)}" cy="${F(y)}" r="${F(r)}"/>${gua(i,x-23*k,y-13*k,20,6.5)}<text class="nm" x="${F(x+11*k)}" y="${F(y+1)}">${g}</text><text class="sg ${s>0?'p':'n'}" x="${F(x)}" y="${F(y+22*k)}">${S(s)}</text></g>`])});
+ let c=v3(st.g);if(anim){const a=v3(anim.a),b=v3(anim.b);c=a.map((t,j)=>t+(b[j]-t)*anim.t)}
+ const q=pt(...c);o.push([q[2]+9.99,`<circle class="ring" cx="${F(q[0])}" cy="${F(q[1])}" r="${F(35*q[3])}"/>`]);
+ $('cube').innerHTML='<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="8" style="fill:var(--b)"/></pattern></defs>'+o.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
+ draw64();
+}
+// ---------- 疊配：大立方體的角＝下卦，角上的小立方體＝上卦
+const signs=(l,u,b)=>W(b&7,l)*W(b>>3,u);
+function draw64(){
+ const o=[];for(let l=0;l<8;l++){const big=v3(l);for(let a=0;a<8;a++)for(let c=a+1;c<8;c++)if(dist(a,c)===1){const pa=v3(a),pc=v3(c),p=pt(...big.map((t,j)=>t*.72+pa[j]*.27)),q=pt(...big.map((t,j)=>t*.72+pc[j]*.27));
+   o.push([(p[2]+q[2])/2-.01,`<line class="ed" x1="${F(p[0])}" y1="${F(p[1])}" x2="${F(q[0])}" y2="${F(q[1])}"/>`])}
+  for(let u=0;u<8;u++){const sm=v3(u),[x,y,z,k]=pt(...big.map((t,j)=>t*.72+sm[j]*.27)),s=signs(l,u,st.b),me=l===st.L&&u===st.U;
+   o.push([z+(me?.05:0),`<g data-h="${l*8+u}"><circle class="${s>0?'np':'nn'}" cx="${F(x)}" cy="${F(y)}" r="${F(9.5*k)}" style="stroke-width:1.6"/><text class="sg ${s>0?'p':'n'}" style="font-size:15px" x="${F(x)}" y="${F(y+5.3)}">${S(s)}</text>${me?`<circle class="ring" cx="${F(x)}" cy="${F(y)}" r="${F(14*k)}"/>`:''}</g>`])}}
+ $('cube64').innerHTML=o.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
+}
+// ---------- 沃爾什表
+function table(){
+ $('wt').innerHTML='<thead><tr><th><small>列＼卦</small></th>'+G.map((g,i)=>`<th class="${i===st.g?'on':''}"><button data-c="${i}" aria-pressed="${i===st.g}" style="${i===st.g?'color:var(--fg);background:transparent':''}">${g}<small>${[0,1,2].map(k=>bit(i,k)).join('')}</small></button></th>`).join('')+'</tr></thead><tbody>'+
+ [...Array(8).keys()].map(n=>`<tr><th class="${n===st.n?'on':''}"><button data-n="${n}" aria-pressed="${n===st.n}" style="${n===st.n?'color:var(--fg);background:transparent':''}">${n}<small>${rowName(n)}</small></button></th>${G.map((g,i)=>{const s=W(n,i);return`<td class="${s>0?'p':'n'}${n===st.n?' r':''}${i===st.g?' c':''}"><button data-cell="${n},${i}" tabindex="-1" aria-label="第${n}列 ${g} ${s>0?'正':'負'}">${S(s)}</button></td>`}).join('')}</tr>`).join('')+'</tbody>';
+}
+function say(){
+ const n=st.n,p=G.filter((_,i)=>W(n,i)>0).join('、'),m=G.filter((_,i)=>W(n,i)<0).join('、'),o=order(n),ks=[0,1,2].filter(k=>has(n,k));
+ $('say').innerHTML=n===0?'<b>第 0 列：不分。</b>八個角全是 ＋。':o===1?`<b>第 ${n} 列：只看${YAO[ks[0]]}，切成兩個面。</b>${YAO[ks[0]]}是陰的四卦 ＋（${p}），是陽的四卦 −（${m}）。`:
+ o===2?`<b>第 ${n} 列：${YAO[ks[0]]}乘${YAO[ks[1]]}，切成兩對平行的稜。</b>兩爻同陰或同陽是 ＋（${p}，粗實線），一陰一陽是 −（${m}，粗虛線）。`:
+ `<b>第 7 列：三爻全乘，切成兩個正四面體。</b>陰卦 ＋（${p}，粗實線），陽卦 −（${m}，粗虛線）。同一個四面體裡，任兩卦都差兩爻，這就是「陽尋陽、陰尋陰」走得到的範圍。`;
+ $('colsay').innerHTML=`<b>${G[st.g]}這一角的直行：</b>由第 0 列到第 7 列是 ${[...Array(8).keys()].map(n=>S(W(n,st.g))).join(' ')}`;
+}
+// ---------- 變爻
+function change(m){ // m：直行寫法的位元（初4 中2 上1）
+ st.from=st.g;st.m=m;st.g^=m;const a=st.from,b=st.g;
+ const slow=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ if(slow){const t0=performance.now(),me=anim={a,b,t:0};const go=t=>{if(anim!==me)return;me.t=Math.max(0,Math.min(1,(t-t0)/600));if(me.t>=1)anim=null;draw();if(anim)requestAnimationFrame(go)};requestAnimationFrame(go)}
+ all();
+}
+const mName=m=>m===7?'三爻全變（錯卦）':[0,1,2].filter(k=>bit(m,k)).map(k=>YAO[k]).join('、')+'變';
+function walk(){
+ if(st.from===null){$('step').textContent='';$('walk').innerHTML='<p class="mu">按上面「變初爻」「變中爻」「變上爻」或「錯卦」，這裡會列出每一列怎麼變。</p>';return}
+ const a=st.from,b=st.g,m=st.m,fl=[],ke=[];
+ const rows=[...Array(8).keys()].map(n=>{const fx=W(n,m),hit=[0,1,2].filter(k=>has(n,k)&&bit(m,k)).length;(fx<0?fl:ke).push(n);
+  return`<tr class="${fx<0?'f':''}"><td class="k">${n}</td><td>${rowName(n)}</td><td>${n===0?'沒用到爻':'變了 '+hit+' 個'}</td><td class="k">${S(W(n,a))}1 × ${one(fx)} ＝ ${S(W(n,b))}1</td><td class="k">${fx<0?'變號':'不動'}</td></tr>`}).join('');
+ $('step').innerHTML=`<b>${G[a]} → ${G[b]}</b>：第 ${fl.join('、')} 列變號，第 ${ke.join('、')} 列不動。算式在第三節。`;
+ $('walk').innerHTML=`<p><b>${G[a]} → ${G[b]}：${mName(m)}。</b>${dist(a,b)===3?'穿過立方體中心，走到對面的角。':'沿著一條稜走一步。'}</p>
+ <table class="tb"><thead><tr><th class="k">列</th><th>看哪幾爻</th><th>其中變了幾個</th><th class="k">${G[a]} × 倍數 ＝ ${G[b]}</th><th class="k">結果</th></tr></thead><tbody>${rows}</tbody></table>
+ <p>變號的是第 ${fl.join('、')} 列，不動的是第 ${ke.join('、')} 列。這不只對${G[a]}成立：從哪一個角出發都一樣，所以是<b>整列一起變號</b>。</p>
+ <p><b>倍數那一欄，由上往下讀，就是${G[m]}的直行。</b>「${mName(m)}」＝「乘上${G[m]}」。八個直行既是八個角，也是八種變爻的走法。</p>`;
+}
+// ---------- 一格怎麼算
+function cell(){
+ const n=st.n,g=st.g,ks=[0,1,2].filter(k=>has(n,k)),v=W(n,g);
+ $('cell').textContent=`選的是第 ${n} 列、${G[g]}。\n\n第一步，把${G[g]}的三爻換成數（陰＝＋1，陽＝−1）\n`+[0,1,2].map(k=>`  ${YAO[k]}是${bit(g,k)?'陽':'陰'}，值 ＝ ${bit(g,k)?'−1':'＋1'}`).join('\n')+
+ `\n\n第二步，看第 ${n} 列要用哪幾爻（初爻＝1、中爻＝2、上爻＝4，加起來是列號）\n  ${n} ＝ ${n?ks.map(k=>1<<k).join('＋'):'0'}，所以${n?'用'+ks.map(k=>YAO[k]).join('、'):'一爻都不用'}`+
+ `\n\n第三步，把用到的爻乘起來\n  ${n?ks.map(k=>one(chi(g,k))).join(' × '):'什麼都不乘，規定是 1'} ＝ ${v>0?'＋1':'−1'}\n\n表上第 ${n} 列、${G[g]}那一格是「${S(v)}」。`;
+}
+// ---------- 八個數拆開再加回來（次序同直行：坤艮坎巽震離兌乾）
+const SET={A:['先天卦序',[8,7,6,5,4,3,2,1]],B:['先天八卦配洛書數',[1,6,7,2,8,3,4,9]],C:['後天八卦配洛書數',[2,8,1,4,3,9,7,6]],D:['只挑一個角',null],E:['自己填',null]};
+const vals=()=>st.set==='D'?G.map((_,i)=>i===st.g?1:0):st.set==='E'?st.own.slice():SET[st.set][1];
+const coef=v=>[...Array(8).keys()].map(n=>v.reduce((t,x,i)=>t+x*W(n,i),0)/8);
+function sum(){
+ const v=vals(),a=coef(v),g=st.g,sub='₀₁₂₃₄₅₆₇',par=x=>x<0?`(${f(x)})`:f(x);
+ let t=`八個角放的數：${G.map((x,i)=>x+' '+f(v[i])).join('、')}\n\n第一步，每一列算一個係數：＋的角相加，減去 −的角相加，再除以 8\n`;
+ for(let n=0;n<8;n++){const p=v.filter((_,i)=>W(n,i)>0),m=v.filter((_,i)=>W(n,i)<0),sp=p.reduce((x,y)=>x+y,0),sm=m.reduce((x,y)=>x+y,0);
+  t+=`  a${sub[n]}（${rowName(n)}）＝ [(${p.map(par).join('＋')})${m.length?` − (${m.map(par).join('＋')})`:''}] ÷ 8\n      ＝ ${m.length?`(${f(sp)} − ${par(sm)}) ÷ 8 ＝ `:''}${f(sp-sm)} ÷ 8 ＝ ${f(a[n])}\n`}
+ t+=`\n第二步，乘上${G[g]}那一直行的號，一個一個加\n`;let run=0;
+ for(let n=0;n<8;n++){const was=run,x=a[n]*W(n,g);run+=x;t+=`  第 ${n} 列：${par(a[n])} × ${one(W(n,g))} ＝ ${f(x)}　　累計 ${n?`${f(was)} ＋ ${par(x)} ＝ `:''}${f(run)}\n`}
+ t+=`\n加完是 ${f(run)}，${G[g]}原來放的就是 ${f(v[g])}，${Math.abs(run-v[g])<1e-9?'回到原來的數。':'不相符！'}`;
+ $('sum').textContent=t;$('sum').dataset.ok=String(Math.abs(run-v[g])<1e-9);
+ const zero=[3,5,6].every(n=>Math.abs(a[n])<1e-9),e=7-g,s2=[3,5,6].reduce((x,n)=>x+a[n]*W(n,g),0);
+ $('ten').textContent=`${G[g]} ＋ 錯卦${G[e]} ＝ ${par(v[g])} ＋ ${par(v[e])} ＝ ${f(v[g]+v[e])}\n\n用係數算：第 1、2、4、7 列在兩個角的號相反，相加剛好消掉；第 0、3、5、6 列同號，留下兩倍\n  2 × [a₀ ＋ a₃×${one(W(3,g))} ＋ a₅×${one(W(5,g))} ＋ a₆×${one(W(6,g))}]\n  ＝ 2 × [${f(a[0])} ＋ ${par(a[3]*W(3,g))} ＋ ${par(a[5]*W(5,g))} ＋ ${par(a[6]*W(6,g))}]\n  ＝ 2 × ${par(a[0]+s2)} ＝ ${f(2*(a[0]+s2))}\n\n四對錯卦的和：${[7,6,5,4].map(i=>`${G[i]}${G[7-i]} ${f(v[i]+v[7-i])}`).join('、')}\n第 3、5、6 列的係數：${f(a[3])}、${f(a[5])}、${f(a[6])}${zero?'，全是 0，所以四對的和一定相同，都是 2 × 平均':'，不全是 0，所以四對的和不會全部相同'}`;
+ const box=$('vals');if(box.dataset.set!==st.set||st.set!=='E'){box.dataset.set=st.set;box.innerHTML=G.map((x,i)=>`<label>${x}<input data-v="${i}" inputmode="decimal" value="${v[i]}" ${st.set==='E'?'':'readonly tabindex="-1"'}></label>`).join('')}
+ [...$('sets').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===st.set));
+}
+// ---------- 疊配
+const mask6=(l,u)=>[0,1,2].reduce((t,k)=>t|bit(l,k)<<k|bit(u,k)<<(k+3),0);  // 初爻＝1、二爻＝2 … 上爻＝32，和六十四卦表相同
+const SN=b=>{const s=[0,1,2,3,4,5].filter(k=>b>>k&1).map(k=>k+1);return s.length?'{'+s.join(',')+'}':'∅'};
+const Y6=['初爻','二爻','三爻','四爻','五爻','上爻'];
+function stack(){
+ const {L,U,b}=st,h=HEX[mask6(L,U)];
+ $('lo').value=L;$('up').value=U;
+ $('hexsay').innerHTML=`<svg class="hx" width="44" height="62" viewBox="0 0 44 62" aria-hidden="true">${gua(U,2,4,40,9)}${gua(L,2,34,40,9)}</svg><b>${h[1]}（第 ${h[0]} 卦）</b>：下卦${G[L]}、上卦${G[U]}，六爻由初爻寫到上爻是 ${[0,1,2,3,4,5].map(k=>mask6(L,U)>>k&1).join('')}`;
+ $('kk').innerHTML=`<thead><tr><th><small>上卦＼下卦</small></th>${[...Array(8).keys()].map(n=>`<th><b>${S(W(n,L))}</b>${n}</th>`).join('')}</tr></thead><tbody>`+[...Array(8).keys()].map(m=>`<tr><th><b>${S(W(m,U))}</b>${m}</th>${[...Array(8).keys()].map(n=>{const c=m*8+n,s=signs(L,U,c);return`<td class="${s>0?'p':'n'}${c===b?' on':''}"><button data-b="${c}" aria-label="第${c}基 ${s>0?'正':'負'}">${S(s)}<small>${c}</small></button></td>`}).join('')}</tr>`).join('')+'</tbody>';
+ const n=b&7,m=b>>3,ks=[0,1,2,3,4,5].filter(k=>b>>k&1),val=k=>(mask6(L,U)>>k&1)?-1:1,s=signs(L,U,b);
+ $('kksay').textContent=`選的是第 ${b} 個基（從 0 數起）：${b} ＝ 8×${m} ＋ ${n}，上卦用第 ${m} 列，下卦用第 ${n} 列\n六十四卦表把它寫成 S＝${SN(b)}，爻位碼 ${[0,1,2,3,4,5].map(k=>b>>k&1).join('')}\n\n走法一，查兩張小表再相乘\n  下卦${G[L]}第 ${n} 列 ${one(W(n,L))} × 上卦${G[U]}第 ${m} 列 ${one(W(m,U))} ＝ ${s>0?'＋1':'−1'}\n\n走法二，直接把用到的爻乘起來\n  ${ks.length?ks.map(k=>`${Y6[k]}${one(val(k))}`).join(' × '):'一爻都不用'} ＝ ${ks.reduce((t,k)=>t*val(k),1)>0?'＋1':'−1'}\n\n六十四卦表上這一格是 ${S(s)}1/64，就是 (${S(W(n,L))}1/8) × (${S(W(m,U))}1/8)`;
+}
+function all(){table();say();walk();cell();sum();stack();draw()}
+// ---------- 操作
+const turn=(dx,dy)=>{st.ry+=dx;st.rx+=dy;draw()};
+function drag(el,pick){let d=null;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;d={x:e.clientX,y:e.clientY,X:e.clientX,Y:e.clientY,mv:false,t:e.target.closest&&e.target.closest('[data-g],[data-h]')};});
+ el.addEventListener('pointermove',e=>{if(!d)return;if(!d.mv&&Math.hypot(e.clientX-d.X,e.clientY-d.Y)<6)return;if(!d.mv){d.mv=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}
+  turn((e.clientX-d.x)*.009,e.pointerType==='touch'?0:-(e.clientY-d.y)*.009);d.x=e.clientX;d.y=e.clientY});
+ el.addEventListener('pointerup',()=>{const q=d;d=null;if(q&&!q.mv&&q.t)pick(q.t)});
+ el.addEventListener('pointercancel',()=>{d=null});
+ el.addEventListener('pointerleave',()=>{if(d&&!d.mv)d=null});
+ el.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){e.preventDefault();turn(...k)}});
+}
+const setG=g=>{st.g=g;st.from=null;st.m=0;anim=null;all()};
+drag($('cube'),t=>setG(+t.dataset.g));
+drag($('cube64'),t=>{st.L=+t.dataset.h>>3;st.U=+t.dataset.h&7;stack();draw()});
+document.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{const t=b.dataset.turn;if(t==='home')[st.rx,st.ry]=HOME;else if(t==='diag'){st.rx=-Math.atan(1/Math.SQRT2);st.ry=-3*Math.PI/4;}else{const k={l:[-.26,0],r:[.26,0],u:[0,.26],d:[0,-.26]}[t];st.ry+=k[0];st.rx+=k[1]}draw()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>change(+b.dataset.m));
+const keep=(sel,fn)=>{fn();const e=document.querySelector(sel);if(e)e.focus({preventScroll:true})};
+$('wt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.n!==undefined)keep(`[data-n="${d.n}"]`,()=>{st.n=+d.n;all()});else if(d.c!==undefined)keep(`[data-c="${d.c}"]`,()=>setG(+d.c));else{const[n,i]=d.cell.split(',').map(Number);st.n=n;setG(i)}};
+$('sets').innerHTML=Object.keys(SET).map(k=>`<button data-set="${k}">${SET[k][0]}</button>`).join('');
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.set==='E'&&st.set!=='E')st.own=vals().slice();st.set=b.dataset.set;sum()}};
+$('vals').oninput=e=>{if(st.set!=='E')return;const x=parseFloat(e.target.value.replace('−','-'));st.own[+e.target.dataset.v]=isFinite(x)?x:0;sum()};
+const opt=G.map((g,i)=>`<option value="${i}">${g}</option>`).join('');$('lo').innerHTML=opt;$('up').innerHTML=opt;
+$('lo').onchange=e=>{st.L=+e.target.value;stack();draw()};$('up').onchange=e=>{st.U=+e.target.value;stack();draw()};
+$('kk').onclick=e=>{const b=e.target.closest('button');if(b)keep(`[data-b="${b.dataset.b}"]`,()=>{st.b=+b.dataset.b;stack();draw()})};
+window.__t={W,G,st,signs,mask6,SET,coef,pt,v3};
+all();
+})();
+
+(()=>{ // 第七節：游離能標在疊配的立方體上。資料 EN 由 build.py 從〈點一卦〉那一頁抄來。
+const $=i=>document.getElementById(i),R=13.6057,CM=8065.543937,bit=(h,i)=>h>>(i-1)&1,pop=x=>{let n=0;while(x){x&=x-1;n++}return n};
+const f=(x,d)=>{const s=Math.abs(x).toFixed(d);return (x<0&&Number(s)?'−':'')+s},sg=(x,d)=>{const s=f(x,d);return s[0]==='−'?s:'＋'+s},pa=(x,d)=>{const s=f(x,d);return s[0]==='−'?`(${s})`:s};
+const nm=h=>HEX[h][1],Y6=['','初爻','二爻','三爻','四爻','五爻','上爻'];
+const BE=[...Array(32).keys()].map(i=>i*2+1);                      // 32 條線，用初爻是陽的那一卦代表
+const cnt=h=>[bit(h,2)+bit(h,3),bit(h,4)+bit(h,5)+bit(h,6)];
+const TEN=['沒有同伴的速度','核多露出的電荷','同向的個數','反向的個數','同向配同向的對數','同向配反向的對數','反向配反向的對數','核 × 同向','核 × 反向','核 × 核'];
+const feat=h=>{const[x,y]=cnt(h),u=x+y;return[1,u,x,y,x*(x-1)/2,x*y,y*(y-1)/2,u*x,u*y,u*(u-1)/2]};
+const RUL=[['ls','最小平方的尺'],['mb','多電子的尺'],['so','緊鬆的尺']];
+const speed=(h,r,u)=>{if(u==='ls'){const[x,y]=cnt(h),[a,t,b]=EN.LS[r];return a+x*t+y*b}const b=(u==='so'?EN.SOB:EN.MB)[r];return feat(h).reduce((s,F,i)=>s+F*b[i],0)};
+const fix=(h,r)=>EN.CORR[r][h]||null;                              // 緊鬆修正：[原子沉, 離子沉, 差]
+const calc=(h,r,u)=>{const v=speed(h,r,u),I=R*v*v;if(u!=='so')return I;const c=fix(h,r);return c?I+c[2]:null};
+const src=(h,r)=>{ // 實測從哪裡來
+ if(h in EN.GROUND){const e=EN.GROUND[h];return{e,M:EN.FIRST[r][e],t:`${f(EN.FIRST[r][e],3)} eV，${EN.NAMES[r][e]}的第一游離能，直接量到的`,g:1}}
+ if(h in EN.BLIND){const[e,s,l]=EN.BLIND[h],L=EN.LEVEL[r][l];if(L==null)return null;const M=EN.FIRST[r][e]+s*L/CM;return{e,M,g:0,t:`${EN.NAMES[r][e]}的第一游離能${s<0?'減掉原子的激發能':'加上離子的激發能'}：${f(EN.FIRST[r][e],4)} ${s<0?'−':'＋'} ${L}÷8065.54 ＝ ${f(EN.FIRST[r][e],4)} ${s<0?'−':'＋'} ${f(L/CM,4)} ＝ ${f(M,4)} eV`}}
+ return null};
+const HOME=[-.36,-1.13],st={h:7,r:2,u:'ls',w:'c',p:'n',from:null,rx:HOME[0],ry:HOME[1]};
+// ---- 投影：和前面兩張圖同樣的方向，只是小立方體畫大一點
+const pt=(x,y,z)=>{z=-z;const cx=Math.cos(st.rx),sx=Math.sin(st.rx),cy=Math.cos(st.ry),sy=Math.sin(st.ry),X=x*cy+z*sy,Z=-x*sy+z*cy,Yy=y*cx+Z*sx,D=-y*sx+Z*cx,k=9/(9-D),s=134;return[260+X*s*k,260-Yy*s*k,D,k]};
+const B=.69,A=.31,b1=(h,i)=>bit(h,i)*2-1;
+const bead=h=>[b1(h,4)*A,b1(h,2)*B+b1(h,5)*A,b1(h,3)*B+b1(h,6)*A];   // 初爻那一軸取正中間
+const end=h=>[b1(h,1)*B+b1(h,4)*A,b1(h,2)*B+b1(h,5)*A,b1(h,3)*B+b1(h,6)*A];
+const F1=x=>x.toFixed(1);
+const lab=(c,x,y,t)=>`<text class="${c} halo" x="${F1(x)}" y="${F1(y)}">${t}</text><text class="${c}" x="${F1(x)}" y="${F1(y)}">${t}</text>`;
+const ROW=[1,3,7,57,59,63],LOOP=[1,3,7,39,55,63,59,57,25,9,1];
+let anim=null;
+const range=r=>{const a=BE.map(h=>calc(h,r,'ls'));return[Math.min(...a),Math.max(...a)]};
+function draw(){
+ const o=[],{r,u}=st,[lo,hi]=range(r),P={};for(const h of BE)P[h]=pt(...bead(h));
+ for(let h=0;h<64;h++){const q=pt(...end(h));o.push([q[2]-.03,`<circle class="dot" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(2.4*q[3])}"/>`])}
+ const ln=(a,b,c,dz)=>o.push([(a[2]+b[2])/2+dz,`<line class="${c}" x1="${F1(a[0])}" y1="${F1(a[1])}" x2="${F1(b[0])}" y2="${F1(b[1])}"/>`]);
+ for(const h of BE)for(const i of[4,5,6]){const g=h^1<<i-1;if(g>h)ln(P[h],P[g],'ed',-.02)}
+ const path=st.p==='row'?ROW:st.p==='loop'?LOOP:[];
+ path.slice(1).forEach((h,i)=>ln(P[path[i]],P[h],pop(h^path[i])===1?'way':'way jump',.01));
+ const s=st.h,e1=pt(...end(s)),e0=pt(...end(s^1));ln(e0,e1,'own',9);
+ if(st.from!==null&&st.from!==s)ln(P[st.from],P[s],'walk',9.1);
+ for(const h of BE){const[x,y,z,k]=P[h],m=src(h,r),c=calc(h,r,u),q=Math.max(0,Math.min(1,((c??lo)-lo)/(hi-lo)));
+  let t=st.w==='c'?(c===null?'不標':f(c,1)):st.w==='m'?(m?f(m.M,1):'無'):st.w==='e'?(m&&c!==null?sg((c/m.M-1)*100,1):'無'):nm(h);
+  o.push([z+(h===s?20:10),`<g data-e="${h}"><circle class="bg" cx="${F1(x)}" cy="${F1(y)}" r="${F1(19*k)}"/><circle class="${m?'me':'mo'}" cx="${F1(x)}" cy="${F1(y)}" r="${F1(19*k)}" style="fill-opacity:${(c===null?0:.05+.4*q).toFixed(2)}"/><text class="ev${t.length>4?' s':''}" x="${F1(x)}" y="${F1(y+5)}">${t}</text>${h in EN.GROUND||h in EN.BLIND?lab('el',x,y+31*k,EN.NAMES[r][pop(h)-1]+(h in EN.BLIND?'＊':'')):''}</g>`])}
+ let c=bead(s);if(anim){const a=bead(anim.a),b=bead(anim.b);c=a.map((t,j)=>t+(b[j]-t)*anim.t)}
+ const q=pt(...c);o.push([30,`<circle class="ring" cx="${F1(q[0])}" cy="${F1(q[1])}" r="${F1(23*q[3])}"/>`]);
+ for(const[p,h]of[[e1,s],[e0,s^1]])o.push([31,`<circle class="tip${h&1?' on':''}" cx="${F1(p[0])}" cy="${F1(p[1])}" r="6"/>${lab('tn',p[0],p[1]-11,nm(h))}`]);
+ $('cubeE').innerHTML=o.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
+}
+const who=(h,r)=>`${nm(h)}→${nm(h^1)}`;
+function ten(h,r){const F=feat(h),b=(st.u==='so'?EN.SOB:EN.MB)[r],[x,y]=cnt(h);let c=0;return `  核多露出的電荷 ＝ 核露出的電荷 − 1 ＝ ${x+y}\n  十個項，每一項是「尺 × 個數」：\n`+F.map((q,i)=>{c+=q*b[i];return`  ${TEN[i]}　${pa(b[i],5)} × ${q} ＝ ${f(q*b[i],5)}　　累計 ${f(c,5)}`}).join('\n')+`\n  v ＝ ${f(c,5)}`}
+function vtext(h,r){if(st.u!=='ls')return ten(h,r);const[x,y]=cnt(h),[a,t,b]=EN.LS[r];return `  v ＝ 沒有同伴的速度 ＋ 同向個數 × 每個同向加多少 ＋ 反向個數 × 每個反向加多少\n  ＝ ${f(a,5)} ＋ ${x}×${f(t,5)} ＋ ${y}×${f(b,5)}\n  ＝ ${f(a,5)} ＋ ${f(x*t,5)} ＋ ${f(y*b,5)} ＝ ${f(a+x*t+y*b,5)}`}
+function text(){
+ const{h,r,u}=st,[x,y]=cnt(h),Q=1+x+y,el=EN.NAMES[r][Q-1],v=speed(h,r,u),I=R*v*v,m=src(h,r),c=calc(h,r,u),cf=fix(h,r);
+ $('eName').innerHTML=`<b>${nm(h)}→${nm(h^1)}：${el}，${c===null?'這組尺不標':f(c,2)+' eV'}</b>${m?`（實測 ${f(m.M,2)}）`:'（沒有單獨的實測）'}`;
+ let t=`選的是第 ${r} 排，${nm(h)}→${nm(h^1)} 這條線。\n\n第一步，數陽爻\n  二、三爻有 ${x} 個陽爻，同向同伴 ${x} 個；四、五、上爻有 ${y} 個陽爻，反向同伴 ${y} 個\n  核露出的電荷 ＝ 要拿走的 1 顆 ＋ ${x} ＋ ${y} ＝ ${Q}，第 ${r} 排的第 ${Q} 個元素是${el}\n\n第二步，算要拿走那一顆的速度 v（氫原子的電子是 1）\n${vtext(h,r)}\n\n第三步，換成能量（13.6057 是氫原子的游離能，單位 eV）\n  I ＝ 13.6057 × v² ＝ 13.6057 × ${f(v,5)}² ＝ ${f(I,3)} eV`;
+ if(u==='so')t+=cf?`\n\n第四步，加上座位緊鬆的修正（算法在〈點一卦〉第十二節）\n  修正 ＝ 原子沉下去的 − 離子沉下去的 ＝ ${f(cf[0],3)} − ${pa(cf[1],3)} ＝ ${f(cf[2],3)}\n  ${f(I,3)} ＋ ${pa(cf[2],3)} ＝ ${f(c,3)} eV`:'\n\n這一條線混了好幾個能階，每個能階的緊鬆修正都不同，沒有一個數可以加。所以用這組尺時，這裡不標數字。';
+ if(m){t+=`\n\n對答案\n  實測：${m.t}\n  誤差 ＝ ${f(c,3)} ÷ ${f(m.M,3)} − 1 ＝ ${sg((c/m.M-1)*100,1)}%\n  `+(u==='ls'?(m.g?'這個實測參加過定尺，所以誤差小是應該的。':'這個實測沒有參加定尺，是真的考試。'):'這個實測參加過定尺，所以誤差小是應該的。')}
+ else t+=`\n\n對答案\n  ${h in EN.BLIND?'這一排的光譜能階我沒有查到，不能對。':'這種排法自己或拿走一顆以後，是幾個能階混在一起，沒有單獨一個實測值。這個數字只是算出來的。'}`;
+ if(r>=5&&h===7)t+=`\n\n要小心：${r===6?'鉍':'銻'}不是單單一個泰卦，是泰、節、豐、隨四卦混在一起。${r===6?'鉍裡面泰卦大約只佔六成。':''}標在這裡的是混合以後的原子的能量，不是泰卦一卦的能量。`;
+ $('eCalc').textContent=t;
+ const g=st.from;
+ if(g===null)$('eStep').textContent='按「變二爻」到「變上爻」，看能量升還是降；按「同伴全變」，就是氮變氧那一步。';
+ else{const d=[2,3,4,5,6].filter(i=>bit(g,i)!==bit(h,i)),v0=speed(g,r,u),c0=calc(g,r,u);let s=`${nm(g)} → ${nm(h)}：變了${d.map(i=>Y6[i]).join('、')}，核由${EN.NAMES[r][pop(g)-1]}換成${el}\n`;
+  if(u==='ls'){const[a,q,b]=EN.LS[r],ps=d.map(i=>[bit(h,i)?1:-1,i<4?q:b]);s+=`v 的變化 ＝ ${ps.map(([k,z])=>`${k>0?'＋':'−'}${f(z,5)}`).join(' ')} ＝ ${sg(v-v0,5)}\n  （同向一個 ${f(q,5)}，反向一個 ${f(b,5)}；陰變陽是 ＋，陽變陰是 −）\nI 的變化 ＝ 13.6057 × (v後² − v前²) ＝ 13.6057 × (v後 − v前) × (v後 ＋ v前)\n  ＝ 13.6057 × ${pa(v-v0,5)} × ${f(v+v0,5)} ＝ ${sg(R*(v*v-v0*v0),3)} eV`}
+  else s+=c===null||c0===null?'這組尺有一頭沒有標數字，不能相減。':`I 的變化 ＝ ${f(c,3)} − ${f(c0,3)} ＝ ${sg(c-c0,3)} eV`;
+  const m0=src(g,r);if(m&&m0)s+=`\n實測的變化 ＝ ${f(m.M,3)} − ${f(m0.M,3)} ＝ ${sg(m.M-m0.M,3)} eV${c!==null&&c0!==null&&(c-c0)*(m.M-m0.M)<0?'，升降和算出的相反':''}`;
+  $('eStep').textContent=s}
+}
+const PAIR=[[1,63],[3,61],[7,57],[39,25],[55,9]];
+const vm=(h,r)=>{const m=src(h,r);return m?Math.sqrt(m.M/R):null};
+const sums=r=>PAIR.filter(([a,b])=>src(a,r)&&src(b,r)).map(([a,b])=>[a,b,vm(a,r),vm(b,r)]);
+function tables(){
+ const r=st.r,C2=[1,2,1],C3=[1,3,3,1],[a,t,b]=EN.LS[r];
+ $('eLay').innerHTML=`<thead><tr><th>同向＼反向</th>${[0,1,2,3].map(y=>`<th class="k">${y} 個</th>`).join('')}</tr></thead><tbody>`+[0,1,2].map(x=>`<tr><td>${x} 個</td>${[0,1,2,3].map(y=>`<td class="k"><b>${f(R*(a+x*t+y*b)**2,2)}</b><br><span class="mu">${C2[x]}×${C3[y]}＝${C2[x]*C3[y]} 條</span></td>`).join('')}</tr>`).join('')+'</tbody>';
+ const v=ROW.map(h=>vm(h,r)),N=EN.NAMES[r];
+ $('eTwo').innerHTML=`<thead><tr><th>同向同伴</th><th>沒有反向（坤角）</th><th>三個反向（乾角）</th><th>v 相差</th></tr></thead><tbody>`+[0,1,2].map(i=>`<tr><td>${i} 個</td><td>${nm(ROW[i])} ${N[i]}<br>√(${f(EN.FIRST[r][i],3)}÷<wbr>13.6057)<br>＝ ${f(v[i],4)}</td><td>${nm(ROW[i+3])} ${N[i+3]}<br>√(${f(EN.FIRST[r][i+3],3)}÷<wbr>13.6057)<br>＝ ${f(v[i+3],4)}</td><td><b>${f(v[i+3]-v[i],4)}</b></td></tr>`).join('')+'</tbody>';
+ const S=sums(r),av=S.reduce((q,[,,x,y])=>q+x+y,0)/S.length;
+ $('eTen').innerHTML=`<thead><tr><th>一對</th><th>兩頭的實測（eV）</th><th>兩頭的 v</th><th>相加</th><th>離平均</th></tr></thead><tbody>`+S.map(([a,b,x,y])=>`<tr><td>${nm(a)}、${nm(b)}</td><td>${f(src(a,r).M,3)}、${f(src(b,r).M,3)}</td><td>${f(x,4)} ＋ ${f(y,4)}</td><td><b>${f(x+y,4)}</b></td><td>${sg(((x+y)/av-1)*100,1)}%</td></tr>`).join('')+`<tr class="f"><td>平均</td><td></td><td></td><td>${f(av,4)}</td><td></td></tr></tbody>`;
+ $('eTenNote').textContent=(S.length<5?`第 ${r} 排缺了 ${PAIR.filter(([a,b])=>!(src(a,r)&&src(b,r))).map(p=>p.map(nm).join('、')).join('；')} 這幾對，因為${EN.NAMES[r][3]}和${EN.NAMES[r][4]}的離子能階沒有查到。`:'');
+ document.querySelectorAll('.rr').forEach(e=>e.textContent=r);
+ $('eNO').textContent=(()=>{const n=vm(7,r),o=vm(57,r),t2=2*t,b3=3*b,[p,q]=[EN.NAMES[r][2],EN.NAMES[r][3]],A=EN.FIRST[r][2],Z=EN.FIRST[r][3];return `泰 111000 → 無妄 100111，初爻不動，其他五爻全變\n  大角：下卦乾 111 → 震 100，變二、三爻，走面對角線\n  小角：上卦坤 000 → 乾 111，三爻全變，走體對角線\n\n第 ${r} 排，${p} → ${q}（最小平方的尺）\n  少兩個同向：−2 × ${f(t,5)} ＝ −${f(t2,5)}\n  多三個反向：＋3 × ${f(b,5)} ＝ ＋${f(b3,5)}\n  合起來 ${sg(b3-t2,5)}，所以${b3<t2?`${q}應該比${p}低`:`${q}應該比${p}高`}\n\n實測：${p} ${f(A,3)}、${q} ${f(Z,3)}，${Z<A?`${q}比${p}低`:`${q}比${p}高`}${(Z<A)===(b3<t2)?'，方向相同。':'，方向相反！'}`})();
+}
+function summary(){$('eSum').innerHTML='<thead><tr><th>排</th><th>一對的 v 相加，各是多少</th><th>離平均最遠</th><th>同一條路走兩次，v 各差多少</th></tr></thead><tbody>'+[2,3,4,5,6].map(r=>{const S=sums(r).map(q=>q[2]+q[3]),a=S.reduce((x,y)=>x+y)/S.length,v=ROW.map(h=>vm(h,r));return`<tr><td class="k">${r}</td><td>${S.map(x=>f(x,3)).join('、')}</td><td>${f(Math.max(...S.map(x=>Math.abs(x/a-1)))*100,1)}%</td><td>${[0,1,2].map(i=>f(v[i+3]-v[i],3)).join('、')}</td></tr>`}).join('')+'</tbody>'}
+const press=()=>{for(const[i,a,k]of[['eRows','r','r'],['eRul','u','u'],['eWhat','w','w'],['ePath','p','p']])[...$(i).querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===String(st[k])))};
+function all(){press();text();tables();draw()}
+function go(h){if(h===st.h)return;st.from=st.h;st.h=h;
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){const t0=performance.now(),me=anim={a:st.from,b:h,t:0},step=t=>{if(anim!==me)return;me.t=Math.max(0,Math.min(1,(t-t0)/600));if(me.t>=1)anim=null;draw();if(anim)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ all()}
+const bt=(a,L)=>L.map(([k,t])=>`<button data-${a}="${k}">${t}</button>`).join('');
+$('eRows').innerHTML=bt('r',[2,3,4,5,6].map(r=>[r,`第 ${r} 排 ${EN.NAMES[r][0]}～${EN.NAMES[r][5]}`]));
+$('eRul').innerHTML=bt('u',RUL);$('eWhat').innerHTML=bt('w',[['c','算出'],['m','實測'],['e','誤差 %'],['g','卦名']]);
+$('ePath').innerHTML=bt('p',[['n','不畫'],['row','一排六個元素'],['loop','十步一圈']]);
+for(const[i,a,k]of[['eRows','r','r'],['eRul','u','u'],['eWhat','w','w'],['ePath','p','p']])$(i).onclick=e=>{const b=e.target.closest('button');if(b){st[k]=k==='r'?+b.dataset[a]:b.dataset[a];all()}};
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>go(st.h^+b.dataset.y));
+document.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>{const t=b.dataset.te;if(t==='home')[st.rx,st.ry]=HOME;else{const k={l:[-.26,0],r:[.26,0],u:[0,.26],d:[0,-.26]}[t];st.ry+=k[0];st.rx+=k[1]}draw()});
+const turn=(x,y)=>{st.ry+=x;st.rx+=y;draw()},el=$('cubeE');let d=null;
+el.addEventListener('pointerdown',e=>{if(e.button)return;d={x:e.clientX,y:e.clientY,X:e.clientX,Y:e.clientY,mv:false,t:e.target.closest&&e.target.closest('[data-e]')}});
+el.addEventListener('pointermove',e=>{if(!d)return;if(!d.mv&&Math.hypot(e.clientX-d.X,e.clientY-d.Y)<6)return;if(!d.mv){d.mv=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}turn((e.clientX-d.x)*.009,e.pointerType==='touch'?0:-(e.clientY-d.y)*.009);d.x=e.clientX;d.y=e.clientY});
+el.addEventListener('pointerup',()=>{const q=d;d=null;if(q&&!q.mv&&q.t)go(+q.t.dataset.e)});
+el.addEventListener('pointercancel',()=>{d=null});el.addEventListener('pointerleave',()=>{if(d&&!d.mv)d=null});
+el.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k){e.preventDefault();turn(...k)}});
+window.__e={st,calc,src,vm,sums,pt,bead,end,BE};
+summary();all();
+})();
+</script></body></html>

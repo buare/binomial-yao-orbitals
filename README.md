@@ -58,6 +58,8 @@
 - [118 個元素的第一、第二游離能，每一步都寫清楚](https://buare.github.io/binomial-yao-orbitals/pages/ionization-step-by-step.html)：二項式係數加最小平方，每個數都寫來歷
 - [第一、第二游離能：三把尺，三級展開](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html)
 - [骨董車加渦輪](https://buare.github.io/binomial-yao-orbitals/pages/retro.html)：不用量子力學能算到哪裡，研究紀錄
+- [點一卦，看 64 個係數怎樣加成游離能](https://buare.github.io/binomial-yao-orbitals/pages/walsh-64.html)：沃爾什展開，加上最小平方、多電子和座位緊鬆的修正
+- [可以轉的立體易](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html)：八卦站在立方體的八個角，對上沃爾什函數表 W(3)
 - [卦變圖與電子：七課](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html)：朱熹的卦變圖能讀出多少化學，從碳的 15 卦到鑽石和石墨
 
 想離線使用，就下載：

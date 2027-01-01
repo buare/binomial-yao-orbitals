@@ -58,6 +58,8 @@ A code is where the electrons stand, an arrow is a collision of two electrons, a
 - [First and second ionization energies of 118 elements, every step written out](https://buare.github.io/binomial-yao-orbitals/pages/ionization-step-by-step.html), binomial coefficients and least squares (in Chinese)
 - [First and second ionization energies: three rulers, three levels of expansion](https://buare.github.io/binomial-yao-orbitals/pages/two-ionizations.html) (in Chinese)
 - [Vintage car with a turbocharger](https://buare.github.io/binomial-yao-orbitals/pages/retro.html), how far one gets without quantum mechanics, a research log (in Chinese)
+- [Pick a hexagram, see how 64 coefficients add up to an ionization energy](https://buare.github.io/binomial-yao-orbitals/pages/walsh-64.html), a Walsh expansion with least squares, many-electron and spin-orbit corrections (in Chinese)
+- [The cube of trigrams, free to turn](https://buare.github.io/binomial-yao-orbitals/pages/liti-yi-cube.html), the eight trigrams on its corners matched with the Walsh table W(3) (in Chinese)
 - [Hexagram charts and electrons, seven lessons](https://buare.github.io/binomial-yao-orbitals/pages/hexagram-lessons.html), how much chemistry can be read from Zhu Xi's chart, from the carbon atom to diamond and graphite (in Chinese)
 
 To use it offline, download it:
